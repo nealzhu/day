@@ -44,6 +44,7 @@ export const giscusClientFixture = `
   url.searchParams.set('origin', location.href);
   const frame = document.createElement('iframe');
   frame.className = 'giscus-frame';
+  frame.style.width = '100%';
   frame.src = url.href;
   document.querySelector('.giscus').append(frame);
   window.addEventListener('message', event => {
@@ -76,15 +77,16 @@ export function giscusWidgetFixture({ error, discussion, signedIn = false, ready
       `<button class="gsc-direct-reaction-button gsc-social-reaction-summary-item" type="button" data-emoji="${emoji}" ${disabled}><span class="gsc-direct-reaction-button-emoji">${emoji}</span><span class="gsc-social-reaction-summary-item-count">${count}</span></button>`).join('')}</div>`;
   const avatar = (initial, background) => `data:image/svg+xml,${encodeURIComponent(
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 30 30"><rect width="30" height="30" fill="${background}"/><text x="15" y="20" text-anchor="middle" fill="white" font-size="13" font-family="sans-serif">${initial}</text></svg>`)}`;
+  const association = label => `<div class="hidden sm:inline-flex"><span class="color-box-border-info">${label}</span></div>`;
   const profile = (account, name, initial, color, age) => {
     const url = `https://github.com/${account}`;
     return `<header class="gsc-comment-header"><div class="gsc-comment-author">
       <a class="gsc-comment-author-avatar" href="${url}"><img src="${avatar(initial,color)}" alt="">${name}</a>
-      <a href="#"><time>${age}</time></a></div></header>`;
+      <a href="#"><time>${age}</time></a>${association(account === 'nealzhu' ? '所有者' : '贡献者')}</div></header>`;
   };
   const reply = (text, age) => `<div class="gsc-reply"><div class="fixture-reply-layout">
     <div class="gsc-reply-author-avatar"><img src="${avatar('骞','#82503c')}" alt=""></div>
-    <div><header class="gsc-reply-header"><div class="gsc-reply-author"><a href="https://github.com/nealzhu">骞言碎语</a><a href="#"><time>${age}</time></a></div></header>
+    <div><header class="gsc-reply-header"><div class="gsc-reply-author"><a href="https://github.com/nealzhu">骞言碎语</a><a href="#"><time>${age}</time></a>${association('所有者')}</div></header>
     <p class="gsc-reply-content">${text}</p><div class="gsc-reply-footer"><div class="gsc-reply-reactions">${reactions('top')}</div></div></div>
     </div></div>`;
   const replyBox = signedIn ? `<div class="gsc-reply-box"><button type="button" class="form-control w-full px-2 py-1">回复</button></div>${composer(true)}` : '';
@@ -100,8 +102,12 @@ export function giscusWidgetFixture({ error, discussion, signedIn = false, ready
       .gsc-main, .gsc-comments { display: flex; flex-direction: column; }
       .gsc-reactions > div, .gsc-header, .gsc-comment-reactions, .gsc-reply-reactions, .gsc-direct-reaction-buttons { display: flex; align-items: center; gap: 8px; }
       .gsc-right-header { display: flex; list-style: none; margin: 0; padding: 0; }
-      .BtnGroup-item { border: 1px solid transparent; }
+      #__next .BtnGroup-item { border: 1px solid transparent; padding: 2px 4px; }
       .BtnGroup-item.BtnGroup-item--selected { border-color: var(--color-segmented-control-button-selected-border, var(--color-border-default)); }
+      #__next .BtnGroup-item .btn:hover { background: var(--color-btn-hover-bg); }
+      #__next .BtnGroup-item--selected .btn:hover { background: var(--line); }
+      #__next .hidden { display: none; }
+      @media (min-width: 640px) { #__next .sm\\:inline-flex { display: inline-flex; } }
       .gsc-comment-footer, .gsc-reply-box { display: flex; }
       #__next .justify-center { justify-content: center; }
       #__next .mt-2 { margin-top: 8px; }

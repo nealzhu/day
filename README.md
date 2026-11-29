@@ -100,7 +100,7 @@ PR 的 `validate` 使用 Node.js 24 LTS 和只读仓库权限执行媒体校验�
 
 生产配置沿用仓库变量 `R2_BUCKET=website` 及 Actions secrets `CLOUDFLARE_ACCOUNT_ID`、`CLOUDFLARE_API_TOKEN`、`R2_ACCESS_KEY_ID`、`R2_SECRET_ACCESS_KEY`。R2 凭据需能列出对象、条件创建缺失对象，以及在全量重验前删除对应清单的旧验收标记。标记位于字体版本目录的 `_cdn-acceptance/` 下。
 
-**Cloudflare 跨域配置。** 已在 R2 → `website` → Settings → CORS Policy 核实允许 `https://qians.day`、`https://qians-day.pages.dev` 和 `http://localhost:4632` 发起 `GET` 和 `HEAD`。Pages 分支预览自带字体。以后若新增直接读取 CDN 的固定入口，将其精确 Origin 加入允许列表。若改规则后 CDN 仍返回旧响应，可刷新受影响的字体 URL 再验证。项目目前没有配置 CSP；若由边缘规则另行下发 CSP，有效的 `style-src`（或 `style-src-elem`）和 `font-src` 均需允许 `https://site-cdn.qians.day`。[本次响应头实测](docs/acceptance/font-migration/cloudflare.json) · [Cloudflare R2 CORS 文档](https://developers.cloudflare.com/r2/buckets/cors/)
+**Cloudflare 跨域配置。** R2 的 `website` 桶为正文和 Giscus 允许 `https://qians.day` 与 `https://giscus.app`。Pages 分支预览自带字体。修改 CORS 后，如果同一对象的原始 URL 缺少授权头，而带新查询参数的请求在缓存未命中时返回正确的头，可按版本目录前缀刷新 CDN 缓存。用 `pnpm run verify:cdn-fonts` 与 `pnpm run verify:cdn-fonts --comments` 对原始 URL 分别复核两个 Origin。项目目前没有配置 CSP。若由边缘规则另行下发 CSP，有效的 `style-src`（或 `style-src-elem`）和 `font-src` 均需允许 `https://site-cdn.qians.day`。 [Cloudflare R2 CORS 文档](https://developers.cloudflare.com/r2/buckets/cors/) · [按前缀清除缓存](https://developers.cloudflare.com/cache/how-to/purge-cache/purge_by_prefix/)
 
 ## M4.1 阅读排版实验
 

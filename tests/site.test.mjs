@@ -131,6 +131,7 @@ import Site from '../layouts/Site.astro';
     });
 
     await reader.goto(`${site}/posts/pictured/`);
+    await reader.evaluate(async () => { await document.fonts.ready; });
     const comments = reader.getByRole('region', { name: '欢迎留下你的想法' });
     const frame = comments.locator('iframe');
     const heading = comments.locator('#comments-heading');
@@ -144,6 +145,7 @@ import Site from '../layouts/Site.astro';
     await reader.keyboard.press('i');
     await reader.keyboard.press('End');
     assert.ok(await comments.isHidden());
+    await reader.waitForFunction(() => scrollY + innerHeight >= document.documentElement.scrollHeight - 1);
     assert.equal(requests.length, 0);
     await reader.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
     await reader.keyboard.press('i');

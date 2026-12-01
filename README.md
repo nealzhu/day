@@ -63,13 +63,13 @@ Remark 在 Astro 收集静态资源前将图片地址改写为 `https://site-cdn
 
 ## 字体托管与构建
 
-霞鹜文楷 Regular v1.530 的原始发布材料保存在 `labs/typography/fonts/v1.530/`。321 个 WOFF2 合计 13,333,240 字节。版本化的 `faces.css` 使用相对 URL、原有的 `unicode-range` 和 `font-display: swap`。校验器锁定样式表和 OFL 许可的 SHA-256，逐一检查分包文件签名、内容哈希和引用完整性。[字体清单校验](scripts/font-assets.mjs)
+站点使用霞鹜文楷 Regular v1.530。当前分包修订 `v1.530-r1` 有 575 个 WOFF2，合计 11,970,376 字节。版本化的 `faces.css` 使用相对 URL、每包的 `unicode-range` 和 `font-display: swap`。原版 `v1.530/` 的 321 个 WOFF2 仍供排版实验室和回滚使用。校验器锁定样式表和 OFL 许可的 SHA-256，逐一检查分包文件签名、内容哈希和引用完整性。 [字体清单校验](scripts/font-assets.mjs) · [M6.2 实验与回滚](docs/acceptance/m6/FONT-OPTIMIZATION.md)
 
 | 场景 | 命令 | 浏览器的字体来源 |
 | --- | --- | --- |
 | 本地开发 | `pnpm dev` | Vite 提供仓库内的实验室字体 |
-| 本地静态预览、PR 浏览器测试、Pages 分支预览 | `pnpm run build:preview` | 将同一组文件复制到预览产物的 `fonts/lxgw-wenkai/v1.530/`。运行 `pnpm preview` 会重新生成并启动这种预览 |
-| 正式 Pages | `pnpm run build` | 六个页面共用 CDN 样式表，生产 `dist/` 只保存站点文件。[字体样式表](https://site-cdn.qians.day/fonts/lxgw-wenkai/v1.530/faces.css) |
+| 本地静态预览、PR 浏览器测试、Pages 分支预览 | `pnpm run build:preview` | 将启用的字体修订复制到预览产物的 `fonts/lxgw-wenkai/v1.530-r1/`。运行 `pnpm preview` 会重新生成并启动这种预览 |
+| 正式 Pages | `pnpm run build` | 正文和评论使用 CDN 上同一修订的字体 CSS，生产 `dist/` 只保存站点文件 |
 | 排版实验室 | `pnpm run lab:typography` | 本机 4601 端口提供页面、4602 端口提供字体，可独立复现跨域加载 |
 
 两种静态构建都生成 `dist/`。部署时从对应命令的全新产物上传。哈希 WOFF2 的媒体类型为 `font/woff2`，缓存为 `public, max-age=31536000, immutable`。版本化 CSS 为 `text/css`，CSS 和 OFL 均设置 `public, no-cache` 以便重新校验。
@@ -92,8 +92,8 @@ PR 的 `validate` 使用 Node.js 24 LTS 和只读仓库权限执行媒体校验�
 
 1. `verify:media` 校验文章、图片和全部字体，确认目标桶为 `website`。
 2. `sync:media --verify-fonts` 按前缀分页列出 R2 对象，仅以条件写入补齐缺失资源。每个字体版本的样式表最后上传，重跑复用已成功上传的对象。
-3. 首次验收、字体清单或策略变化、R2 字体对象缺失或变化、冒烟失败时，从公网 CDN 逐个 GET 全部 323 个字体对象。校验使用正式 Origin，并比对 SHA-256、MIME、缓存策略和 CORS。全量通过且 R2 字体清单在校验期间保持一致后，才写入验收标记。同一清单和策略的标记失效后，全量校验失败会阻止发布，重跑会再次全量校验。
-4. 验收标记匹配且 R2 字体对象完整时，校验样式表和三个 WOFF2 子集。阶段日志记录分页请求、CDN GET 尝试次数和耗时。
+3. 首次验收、字体清单或策略变化、R2 字体对象缺失或变化、冒烟失败时，从公网 CDN 对正式站点与 Giscus 两个 Origin 分别 GET 全部 577 个字体对象，比对 SHA-256、MIME、缓存策略和 CORS。两组全量通过且 R2 字体清单在校验期间保持一致后才写入验收标记。全量校验失败会阻止发布，重跑时再次校验。
+4. 验收标记匹配且 R2 字体对象完整时，按站点 Origin 校验样式表、公共汉字包、拉丁字母与标点包及一个低频包。阶段日志记录分页请求、CDN GET 尝试次数和耗时。
 5. 前序步骤全部成功后，Astro 构建生产站点，Wrangler 发布到 `qians-day` 的 `main`。
 
 在 GitHub Actions 手动运行 **Production Deploy** 时，可勾选 `full_cdn_font_check` 强制全量验收。单独运行 `pnpm run verify:cdn-fonts` 可对生产 CDN 执行全量检查。变更 CDN 校验规则或抽样规则时，更新 `scripts/verify-font-delivery.mjs` 中的 `fontVerificationPolicy`。

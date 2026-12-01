@@ -1,0 +1,5006 @@
+[
+  {
+    "device": "desktop",
+    "colorScheme": "light",
+    "role": "cards",
+    "layout": {
+      "overflow": 0,
+      "height": 1696,
+      "boxes": {
+        ".brand": {
+          "width": 116.640625,
+          "height": 49.9375,
+          "top": 24,
+          "family": "\"Day Reading\", \"PingFang SC\", \"Microsoft YaHei\", serif",
+          "size": "27px",
+          "lineHeight": "49.95px"
+        },
+        "h1": {
+          "width": 1,
+          "height": 1,
+          "top": 142.125,
+          "family": "\"Day Reading\", \"PingFang SC\", \"Microsoft YaHei\", serif",
+          "size": "36px",
+          "lineHeight": "50.4px"
+        }
+      }
+    },
+    "fonts": {
+      "header a[href=\"/\"]": [
+        {
+          "familyName": "霞鶩文楷",
+          "postScriptName": "LXGWWenKai-Regular",
+          "isCustomFont": true,
+          "glyphCount": 4
+        }
+      ],
+      "h1": [
+        {
+          "familyName": "霞鶩文楷",
+          "postScriptName": "LXGWWenKai-Regular",
+          "isCustomFont": true,
+          "glyphCount": 4
+        }
+      ]
+    },
+    "extra": [],
+    "screenshot": "desktop-light-cards.png"
+  },
+  {
+    "device": "desktop",
+    "colorScheme": "light",
+    "role": "tech",
+    "layout": {
+      "overflow": 0,
+      "height": 3126,
+      "boxes": {
+        ".brand": {
+          "width": 116.640625,
+          "height": 49.9375,
+          "top": 24,
+          "family": "\"Day Reading\", \"PingFang SC\", \"Microsoft YaHei\", serif",
+          "size": "27px",
+          "lineHeight": "49.95px"
+        },
+        "h1": {
+          "width": 700,
+          "height": 100.78125,
+          "top": 222.9375,
+          "family": "\"Day Reading\", \"PingFang SC\", \"Microsoft YaHei\", serif",
+          "size": "36px",
+          "lineHeight": "50.4px"
+        },
+        ".prose p": {
+          "width": 700,
+          "height": 99.890625,
+          "top": 372.71875,
+          "family": "\"Day Reading\", \"PingFang SC\", \"Microsoft YaHei\", serif",
+          "size": "18px",
+          "lineHeight": "33.3px"
+        },
+        ".prose pre": {
+          "width": 700,
+          "height": 55.828125,
+          "top": 1069.40625,
+          "family": "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
+          "size": "15.3px",
+          "lineHeight": "25.245px"
+        },
+        ".prose p:nth-of-type(2)": {
+          "width": 700,
+          "height": 99.890625,
+          "top": 558.09375,
+          "family": "\"Day Reading\", \"PingFang SC\", \"Microsoft YaHei\", serif",
+          "size": "18px",
+          "lineHeight": "33.3px"
+        }
+      }
+    },
+    "fonts": {
+      "header a[href=\"/\"]": [
+        {
+          "familyName": "霞鶩文楷",
+          "postScriptName": "LXGWWenKai-Regular",
+          "isCustomFont": true,
+          "glyphCount": 4
+        }
+      ],
+      "h1": [
+        {
+          "familyName": "霞鶩文楷",
+          "postScriptName": "LXGWWenKai-Regular",
+          "isCustomFont": true,
+          "glyphCount": 22
+        }
+      ],
+      ".prose p": [
+        {
+          "familyName": "霞鶩文楷",
+          "postScriptName": "LXGWWenKai-Regular",
+          "isCustomFont": true,
+          "glyphCount": 97
+        }
+      ],
+      "article pre code": []
+    },
+    "extra": [
+      {
+        "familyName": "霞鶩文楷",
+        "postScriptName": "LXGWWenKai-Regular",
+        "isCustomFont": true,
+        "glyphCount": 121
+      }
+    ],
+    "screenshot": "desktop-light-tech.png"
+  },
+  {
+    "device": "desktop",
+    "colorScheme": "light",
+    "role": "rare",
+    "layout": {
+      "overflow": 0,
+      "height": 1526,
+      "boxes": {
+        ".brand": {
+          "width": 116.640625,
+          "height": 49.9375,
+          "top": 24,
+          "family": "\"Day Reading\", \"PingFang SC\", \"Microsoft YaHei\", serif",
+          "size": "27px",
+          "lineHeight": "49.95px"
+        },
+        "h1": {
+          "width": 700,
+          "height": 50.390625,
+          "top": 222.9375,
+          "family": "\"Day Reading\", \"PingFang SC\", \"Microsoft YaHei\", serif",
+          "size": "36px",
+          "lineHeight": "50.4px"
+        },
+        ".prose p": {
+          "width": 700,
+          "height": 133.1875,
+          "top": 407.8125,
+          "family": "\"Day Reading\", \"PingFang SC\", \"Microsoft YaHei\", serif",
+          "size": "18px",
+          "lineHeight": "33.3px"
+        },
+        ".prose pre": {
+          "width": 700,
+          "height": 81.0625,
+          "top": 1237.5,
+          "family": "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
+          "size": "15.3px",
+          "lineHeight": "25.245px"
+        },
+        ".prose p:nth-of-type(2)": {
+          "width": 700,
+          "height": 133.1875,
+          "top": 558.09375,
+          "family": "\"Day Reading\", \"PingFang SC\", \"Microsoft YaHei\", serif",
+          "size": "18px",
+          "lineHeight": "33.3px"
+        }
+      }
+    },
+    "fonts": {
+      "header a[href=\"/\"]": [
+        {
+          "familyName": "霞鶩文楷",
+          "postScriptName": "LXGWWenKai-Regular",
+          "isCustomFont": true,
+          "glyphCount": 4
+        }
+      ],
+      "h1": [
+        {
+          "familyName": "霞鶩文楷",
+          "postScriptName": "LXGWWenKai-Regular",
+          "isCustomFont": true,
+          "glyphCount": 8
+        }
+      ],
+      ".prose p": [
+        {
+          "familyName": "霞鶩文楷",
+          "postScriptName": "LXGWWenKai-Regular",
+          "isCustomFont": true,
+          "glyphCount": 117
+        }
+      ],
+      "article pre code": []
+    },
+    "extra": [
+      {
+        "familyName": "霞鶩文楷",
+        "postScriptName": "LXGWWenKai-Regular",
+        "isCustomFont": true,
+        "glyphCount": 138
+      }
+    ],
+    "graphemes": [
+      {
+        "segment": "样",
+        "x": 370,
+        "y": 781.765625,
+        "width": 18
+      },
+      {
+        "segment": "方",
+        "x": 388,
+        "y": 781.765625,
+        "width": 18
+      },
+      {
+        "segment": " ",
+        "x": 406,
+        "y": 781.765625,
+        "width": 6.3125
+      },
+      {
+        "segment": "A",
+        "x": 412.296875,
+        "y": 781.765625,
+        "width": 12.4375
+      },
+      {
+        "segment": "（",
+        "x": 424.71875,
+        "y": 781.765625,
+        "width": 18.015625
+      },
+      {
+        "segment": "1",
+        "x": 442.71875,
+        "y": 781.765625,
+        "width": 10.8125
+      },
+      {
+        "segment": "8",
+        "x": 453.515625,
+        "y": 781.765625,
+        "width": 10.8125
+      },
+      {
+        "segment": ".",
+        "x": 464.3125,
+        "y": 781.765625,
+        "width": 6.3125
+      },
+      {
+        "segment": "4",
+        "x": 470.609375,
+        "y": 781.765625,
+        "width": 10.8125
+      },
+      {
+        "segment": " ",
+        "x": 481.40625,
+        "y": 781.765625,
+        "width": 6.328125
+      },
+      {
+        "segment": "m",
+        "x": 487.71875,
+        "y": 781.765625,
+        "width": 14.703125
+      },
+      {
+        "segment": "²",
+        "x": 502.40625,
+        "y": 781.765625,
+        "width": 6.84375
+      },
+      {
+        "segment": "）",
+        "x": 509.234375,
+        "y": 781.765625,
+        "width": 18.015625
+      },
+      {
+        "segment": "表",
+        "x": 527.234375,
+        "y": 781.765625,
+        "width": 18.015625
+      },
+      {
+        "segment": "层",
+        "x": 545.234375,
+        "y": 781.765625,
+        "width": 18.015625
+      },
+      {
+        "segment": "偏",
+        "x": 563.234375,
+        "y": 781.765625,
+        "width": 18.015625
+      },
+      {
+        "segment": "咸",
+        "x": 581.234375,
+        "y": 781.765625,
+        "width": 18.015625
+      },
+      {
+        "segment": "，",
+        "x": 599.234375,
+        "y": 781.765625,
+        "width": 18.015625
+      },
+      {
+        "segment": "表",
+        "x": 617.234375,
+        "y": 781.765625,
+        "width": 18.015625
+      },
+      {
+        "segment": "中",
+        "x": 635.234375,
+        "y": 781.765625,
+        "width": 18.015625
+      },
+      {
+        "segment": "用",
+        "x": 653.234375,
+        "y": 781.765625,
+        "width": 18.015625
+      },
+      {
+        "segment": " ",
+        "x": 671.234375,
+        "y": 781.765625,
+        "width": 6.328125
+      },
+      {
+        "segment": "‰",
+        "x": 677.546875,
+        "y": 781.765625,
+        "width": 18.015625
+      },
+      {
+        "segment": " ",
+        "x": 695.546875,
+        "y": 781.765625,
+        "width": 6.3125
+      },
+      {
+        "segment": "表",
+        "x": 701.84375,
+        "y": 781.765625,
+        "width": 18.015625
+      },
+      {
+        "segment": "示",
+        "x": 719.84375,
+        "y": 781.765625,
+        "width": 18.015625
+      },
+      {
+        "segment": "盐",
+        "x": 737.84375,
+        "y": 781.765625,
+        "width": 18.015625
+      },
+      {
+        "segment": "度",
+        "x": 755.84375,
+        "y": 781.765625,
+        "width": 18.015625
+      },
+      {
+        "segment": "。",
+        "x": 773.84375,
+        "y": 781.765625,
+        "width": 18.015625
+      },
+      {
+        "segment": "第",
+        "x": 791.84375,
+        "y": 781.765625,
+        "width": 18.015625
+      },
+      {
+        "segment": "二",
+        "x": 809.84375,
+        "y": 781.765625,
+        "width": 18.015625
+      },
+      {
+        "segment": "粒",
+        "x": 827.84375,
+        "y": 781.765625,
+        "width": 18.015625
+      },
+      {
+        "segment": "测",
+        "x": 845.84375,
+        "y": 781.765625,
+        "width": 18.015625
+      },
+      {
+        "segment": "站",
+        "x": 863.84375,
+        "y": 781.765625,
+        "width": 18.015625
+      },
+      {
+        "segment": "靠",
+        "x": 881.84375,
+        "y": 781.765625,
+        "width": 18.015625
+      },
+      {
+        "segment": "近",
+        "x": 899.84375,
+        "y": 781.765625,
+        "width": 18.015625
+      },
+      {
+        "segment": "排",
+        "x": 917.84375,
+        "y": 781.765625,
+        "width": 18.015625
+      },
+      {
+        "segment": "水",
+        "x": 935.84375,
+        "y": 781.765625,
+        "width": 18.015625
+      },
+      {
+        "segment": "渠",
+        "x": 953.84375,
+        "y": 781.765625,
+        "width": 18.015625
+      },
+      {
+        "segment": "，",
+        "x": 971.84375,
+        "y": 781.765625,
+        "width": 18.015625
+      },
+      {
+        "segment": "记",
+        "x": 989.84375,
+        "y": 781.765625,
+        "width": 18.015625
+      },
+      {
+        "segment": "录",
+        "x": 1007.84375,
+        "y": 781.765625,
+        "width": 18.015625
+      },
+      {
+        "segment": "时",
+        "x": 1025.84375,
+        "y": 781.765625,
+        "width": 18.015625
+      },
+      {
+        "segment": "间",
+        "x": 1043.84375,
+        "y": 781.765625,
+        "width": 18.015625
+      },
+      {
+        "segment": "是",
+        "x": 370,
+        "y": 815.0625,
+        "width": 18
+      },
+      {
+        "segment": " ",
+        "x": 388,
+        "y": 815.0625,
+        "width": 6.3125
+      },
+      {
+        "segment": "0",
+        "x": 394.296875,
+        "y": 815.0625,
+        "width": 10.8125
+      },
+      {
+        "segment": "6",
+        "x": 405.09375,
+        "y": 815.0625,
+        "width": 10.8125
+      },
+      {
+        "segment": ":",
+        "x": 415.890625,
+        "y": 815.0625,
+        "width": 6.3125
+      },
+      {
+        "segment": "3",
+        "x": 422.1875,
+        "y": 815.0625,
+        "width": 10.8125
+      },
+      {
+        "segment": "5",
+        "x": 432.984375,
+        "y": 815.0625,
+        "width": 10.828125
+      },
+      {
+        "segment": " ",
+        "x": 443.796875,
+        "y": 815.0625,
+        "width": 6.3125
+      },
+      {
+        "segment": "U",
+        "x": 450.09375,
+        "y": 815.0625,
+        "width": 12.796875
+      },
+      {
+        "segment": "T",
+        "x": 462.875,
+        "y": 815.0625,
+        "width": 10.40625
+      },
+      {
+        "segment": "C",
+        "x": 473.265625,
+        "y": 815.0625,
+        "width": 12.65625
+      },
+      {
+        "segment": "+",
+        "x": 485.90625,
+        "y": 815.0625,
+        "width": 10.828125
+      },
+      {
+        "segment": "8",
+        "x": 496.71875,
+        "y": 815.0625,
+        "width": 10.8125
+      },
+      {
+        "segment": "。",
+        "x": 507.515625,
+        "y": 815.0625,
+        "width": 18.015625
+      },
+      {
+        "segment": "本",
+        "x": 525.515625,
+        "y": 815.0625,
+        "width": 18.015625
+      },
+      {
+        "segment": "地",
+        "x": 543.515625,
+        "y": 815.0625,
+        "width": 18.015625
+      },
+      {
+        "segment": "读",
+        "x": 561.515625,
+        "y": 815.0625,
+        "width": 18.015625
+      },
+      {
+        "segment": "数",
+        "x": 579.515625,
+        "y": 815.0625,
+        "width": 18.015625
+      },
+      {
+        "segment": "转",
+        "x": 597.515625,
+        "y": 815.0625,
+        "width": 18.015625
+      },
+      {
+        "segment": "换",
+        "x": 615.515625,
+        "y": 815.0625,
+        "width": 18.015625
+      },
+      {
+        "segment": "成",
+        "x": 633.515625,
+        "y": 815.0625,
+        "width": 18.015625
+      },
+      {
+        "segment": " ",
+        "x": 651.515625,
+        "y": 815.0625,
+        "width": 6.3125
+      },
+      {
+        "segment": "G",
+        "x": 657.8125,
+        "y": 815.0625,
+        "width": 13.546875
+      },
+      {
+        "segment": "e",
+        "x": 671.34375,
+        "y": 815.0625,
+        "width": 9.796875
+      },
+      {
+        "segment": "o",
+        "x": 681.125,
+        "y": 815.0625,
+        "width": 10.125
+      },
+      {
+        "segment": "J",
+        "x": 691.234375,
+        "y": 815.0625,
+        "width": 8.875
+      },
+      {
+        "segment": "S",
+        "x": 700.09375,
+        "y": 815.0625,
+        "width": 11.125
+      },
+      {
+        "segment": "O",
+        "x": 711.203125,
+        "y": 815.0625,
+        "width": 13.421875
+      },
+      {
+        "segment": "N",
+        "x": 724.609375,
+        "y": 815.0625,
+        "width": 13.296875
+      },
+      {
+        "segment": " ",
+        "x": 737.890625,
+        "y": 815.0625,
+        "width": 6.3125
+      },
+      {
+        "segment": "后",
+        "x": 744.1875,
+        "y": 815.0625,
+        "width": 18.015625
+      },
+      {
+        "segment": "写",
+        "x": 762.1875,
+        "y": 815.0625,
+        "width": 18.015625
+      },
+      {
+        "segment": "入",
+        "x": 780.1875,
+        "y": 815.0625,
+        "width": 18.015625
+      },
+      {
+        "segment": "独",
+        "x": 798.1875,
+        "y": 815.0625,
+        "width": 18.015625
+      },
+      {
+        "segment": "立",
+        "x": 816.1875,
+        "y": 815.0625,
+        "width": 18.015625
+      },
+      {
+        "segment": "校",
+        "x": 834.1875,
+        "y": 815.0625,
+        "width": 18.015625
+      },
+      {
+        "segment": "验",
+        "x": 852.1875,
+        "y": 815.0625,
+        "width": 18.015625
+      },
+      {
+        "segment": "脚",
+        "x": 870.1875,
+        "y": 815.0625,
+        "width": 18.015625
+      },
+      {
+        "segment": "本",
+        "x": 888.1875,
+        "y": 815.0625,
+        "width": 18.015625
+      },
+      {
+        "segment": "。",
+        "x": 906.1875,
+        "y": 815.0625,
+        "width": 18.015625
+      },
+      {
+        "segment": "英",
+        "x": 924.1875,
+        "y": 815.0625,
+        "width": 18.015625
+      },
+      {
+        "segment": "法",
+        "x": 942.1875,
+        "y": 815.0625,
+        "width": 18.015625
+      },
+      {
+        "segment": "文",
+        "x": 960.1875,
+        "y": 815.0625,
+        "width": 18.015625
+      },
+      {
+        "segment": "混",
+        "x": 978.1875,
+        "y": 815.0625,
+        "width": 18.015625
+      },
+      {
+        "segment": "排",
+        "x": 996.1875,
+        "y": 815.0625,
+        "width": 18.015625
+      },
+      {
+        "segment": "用",
+        "x": 1014.1875,
+        "y": 815.0625,
+        "width": 18.015625
+      },
+      {
+        "segment": " ",
+        "x": 1032.1875,
+        "y": 815.0625,
+        "width": 0
+      },
+      {
+        "segment": "c",
+        "x": 370,
+        "y": 848.359375,
+        "width": 9.546875
+      },
+      {
+        "segment": "a",
+        "x": 379.53125,
+        "y": 848.359375,
+        "width": 10.359375
+      },
+      {
+        "segment": "f",
+        "x": 389.875,
+        "y": 848.359375,
+        "width": 6.6875
+      },
+      {
+        "segment": "é",
+        "x": 396.546875,
+        "y": 848.359375,
+        "width": 9.78125
+      },
+      {
+        "segment": "、",
+        "x": 406.3125,
+        "y": 848.359375,
+        "width": 18.015625
+      },
+      {
+        "segment": "r",
+        "x": 424.3125,
+        "y": 848.359375,
+        "width": 7.765625
+      },
+      {
+        "segment": "é",
+        "x": 432.0625,
+        "y": 848.359375,
+        "width": 9.78125
+      },
+      {
+        "segment": "s",
+        "x": 441.828125,
+        "y": 848.359375,
+        "width": 9.203125
+      },
+      {
+        "segment": "u",
+        "x": 451.015625,
+        "y": 848.359375,
+        "width": 10.625
+      },
+      {
+        "segment": "m",
+        "x": 461.625,
+        "y": 848.359375,
+        "width": 14.703125
+      },
+      {
+        "segment": "é",
+        "x": 476.3125,
+        "y": 848.359375,
+        "width": 9.796875
+      },
+      {
+        "segment": "、",
+        "x": 486.09375,
+        "y": 848.359375,
+        "width": 18.015625
+      },
+      {
+        "segment": "Å",
+        "x": 504.09375,
+        "y": 848.359375,
+        "width": 12.4375
+      },
+      {
+        "segment": "n",
+        "x": 516.515625,
+        "y": 848.359375,
+        "width": 10.59375
+      },
+      {
+        "segment": "g",
+        "x": 527.09375,
+        "y": 848.359375,
+        "width": 10.453125
+      },
+      {
+        "segment": "s",
+        "x": 537.53125,
+        "y": 848.359375,
+        "width": 9.203125
+      },
+      {
+        "segment": "t",
+        "x": 546.71875,
+        "y": 848.359375,
+        "width": 6.5
+      },
+      {
+        "segment": "r",
+        "x": 553.203125,
+        "y": 848.359375,
+        "width": 7.75
+      },
+      {
+        "segment": "ö",
+        "x": 560.9375,
+        "y": 848.359375,
+        "width": 10.125
+      },
+      {
+        "segment": "m",
+        "x": 571.046875,
+        "y": 848.359375,
+        "width": 14.703125
+      },
+      {
+        "segment": " ",
+        "x": 585.734375,
+        "y": 848.359375,
+        "width": 6.328125
+      },
+      {
+        "segment": "和",
+        "x": 592.046875,
+        "y": 848.359375,
+        "width": 18.015625
+      },
+      {
+        "segment": " ",
+        "x": 610.046875,
+        "y": 848.359375,
+        "width": 6.3125
+      },
+      {
+        "segment": "n",
+        "x": 616.34375,
+        "y": 848.359375,
+        "width": 10.59375
+      },
+      {
+        "segment": "a",
+        "x": 626.921875,
+        "y": 848.359375,
+        "width": 10.375
+      },
+      {
+        "segment": "ï",
+        "x": 637.28125,
+        "y": 848.359375,
+        "width": 4.75
+      },
+      {
+        "segment": "v",
+        "x": 642.015625,
+        "y": 848.359375,
+        "width": 8.828125
+      },
+      {
+        "segment": "e",
+        "x": 650.828125,
+        "y": 848.359375,
+        "width": 9.796875
+      },
+      {
+        "segment": " ",
+        "x": 660.609375,
+        "y": 848.359375,
+        "width": 6.3125
+      },
+      {
+        "segment": "复",
+        "x": 666.90625,
+        "y": 848.359375,
+        "width": 18.015625
+      },
+      {
+        "segment": "核",
+        "x": 684.90625,
+        "y": 848.359375,
+        "width": 18.015625
+      },
+      {
+        "segment": "，",
+        "x": 702.90625,
+        "y": 848.359375,
+        "width": 18.015625
+      },
+      {
+        "segment": "另",
+        "x": 720.90625,
+        "y": 848.359375,
+        "width": 18.015625
+      },
+      {
+        "segment": "保",
+        "x": 738.90625,
+        "y": 848.359375,
+        "width": 18.015625
+      },
+      {
+        "segment": "留",
+        "x": 756.90625,
+        "y": 848.359375,
+        "width": 18.015625
+      },
+      {
+        "segment": "全",
+        "x": 774.90625,
+        "y": 848.359375,
+        "width": 18.015625
+      },
+      {
+        "segment": "角",
+        "x": 792.90625,
+        "y": 848.359375,
+        "width": 18.015625
+      },
+      {
+        "segment": " ",
+        "x": 810.90625,
+        "y": 848.359375,
+        "width": 6.3125
+      },
+      {
+        "segment": "Ａ",
+        "x": 817.203125,
+        "y": 848.359375,
+        "width": 18.015625
+      },
+      {
+        "segment": "Ｂ",
+        "x": 835.203125,
+        "y": 848.359375,
+        "width": 18.015625
+      },
+      {
+        "segment": "Ｃ",
+        "x": 853.203125,
+        "y": 848.359375,
+        "width": 18.015625
+      },
+      {
+        "segment": "、",
+        "x": 871.203125,
+        "y": 848.359375,
+        "width": 18.015625
+      },
+      {
+        "segment": "数",
+        "x": 889.203125,
+        "y": 848.359375,
+        "width": 18.015625
+      },
+      {
+        "segment": "学",
+        "x": 907.203125,
+        "y": 848.359375,
+        "width": 18.015625
+      },
+      {
+        "segment": "符",
+        "x": 925.203125,
+        "y": 848.359375,
+        "width": 18.015625
+      },
+      {
+        "segment": "号",
+        "x": 943.203125,
+        "y": 848.359375,
+        "width": 18.015625
+      },
+      {
+        "segment": " ",
+        "x": 961.203125,
+        "y": 848.359375,
+        "width": 6.3125
+      },
+      {
+        "segment": "Ⅲ",
+        "x": 967.5,
+        "y": 848.359375,
+        "width": 18.015625
+      },
+      {
+        "segment": "、",
+        "x": 985.5,
+        "y": 848.359375,
+        "width": 18.015625
+      },
+      {
+        "segment": "Ω",
+        "x": 1003.5,
+        "y": 848.359375,
+        "width": 13.609375
+      },
+      {
+        "segment": "、",
+        "x": 1017.09375,
+        "y": 848.359375,
+        "width": 18.015625
+      },
+      {
+        "segment": "√",
+        "x": 1035.09375,
+        "y": 848.359375,
+        "width": 11.53125
+      },
+      {
+        "segment": "，",
+        "x": 1046.609375,
+        "y": 848.359375,
+        "width": 18.015625
+      },
+      {
+        "segment": "以",
+        "x": 370,
+        "y": 881.65625,
+        "width": 18
+      },
+      {
+        "segment": "及",
+        "x": 388,
+        "y": 881.65625,
+        "width": 18
+      },
+      {
+        "segment": " ",
+        "x": 406,
+        "y": 881.65625,
+        "width": 6.3125
+      },
+      {
+        "segment": "𠮷",
+        "x": 412.296875,
+        "y": 881.65625,
+        "width": 18.015625
+      },
+      {
+        "segment": "野",
+        "x": 430.296875,
+        "y": 881.65625,
+        "width": 18.015625
+      },
+      {
+        "segment": " ",
+        "x": 448.296875,
+        "y": 881.65625,
+        "width": 6.3125
+      },
+      {
+        "segment": "/",
+        "x": 454.59375,
+        "y": 881.65625,
+        "width": 6.3125
+      },
+      {
+        "segment": " ",
+        "x": 460.890625,
+        "y": 881.65625,
+        "width": 6.3125
+      },
+      {
+        "segment": "臺",
+        "x": 467.1875,
+        "y": 881.65625,
+        "width": 18.015625
+      },
+      {
+        "segment": "灣",
+        "x": 485.1875,
+        "y": 881.65625,
+        "width": 18.015625
+      },
+      {
+        "segment": "两",
+        "x": 503.1875,
+        "y": 881.65625,
+        "width": 18.015625
+      },
+      {
+        "segment": "种",
+        "x": 521.1875,
+        "y": 881.65625,
+        "width": 18.015625
+      },
+      {
+        "segment": "地",
+        "x": 539.1875,
+        "y": 881.65625,
+        "width": 18.015625
+      },
+      {
+        "segment": "名",
+        "x": 557.1875,
+        "y": 881.65625,
+        "width": 18.015625
+      },
+      {
+        "segment": "拼",
+        "x": 575.1875,
+        "y": 881.65625,
+        "width": 18.015625
+      },
+      {
+        "segment": "写",
+        "x": 593.1875,
+        "y": 881.65625,
+        "width": 18.015625
+      },
+      {
+        "segment": "。",
+        "x": 611.1875,
+        "y": 881.65625,
+        "width": 18.015625
+      }
+    ],
+    "screenshot": "desktop-light-rare.png"
+  },
+  {
+    "device": "desktop",
+    "colorScheme": "light",
+    "role": "search",
+    "layout": {
+      "overflow": 0,
+      "height": 1696,
+      "boxes": {
+        ".brand": {
+          "width": 116.640625,
+          "height": 49.9375,
+          "top": 24,
+          "family": "\"Day Reading\", \"PingFang SC\", \"Microsoft YaHei\", serif",
+          "size": "27px",
+          "lineHeight": "49.95px"
+        },
+        "h1": {
+          "width": 1,
+          "height": 1,
+          "top": 142.125,
+          "family": "\"Day Reading\", \"PingFang SC\", \"Microsoft YaHei\", serif",
+          "size": "36px",
+          "lineHeight": "50.4px"
+        },
+        "#search-results a[href=\"/posts/m62-estuary/\"]": {
+          "width": 574,
+          "height": 123.984375,
+          "top": 259,
+          "family": "\"Day Reading\", \"PingFang SC\", \"Microsoft YaHei\", serif",
+          "size": "16px",
+          "lineHeight": "25.6px"
+        }
+      }
+    },
+    "fonts": {
+      "header a[href=\"/\"]": [
+        {
+          "familyName": "霞鶩文楷",
+          "postScriptName": "LXGWWenKai-Regular",
+          "isCustomFont": true,
+          "glyphCount": 4
+        }
+      ],
+      "h1": [
+        {
+          "familyName": "霞鶩文楷",
+          "postScriptName": "LXGWWenKai-Regular",
+          "isCustomFont": true,
+          "glyphCount": 4
+        }
+      ]
+    },
+    "extra": [
+      {
+        "familyName": "霞鶩文楷",
+        "postScriptName": "LXGWWenKai-Regular",
+        "isCustomFont": true,
+        "glyphCount": 39
+      }
+    ],
+    "screenshot": "desktop-light-search.png"
+  },
+  {
+    "device": "desktop",
+    "colorScheme": "dark",
+    "role": "cards",
+    "layout": {
+      "overflow": 0,
+      "height": 1696,
+      "boxes": {
+        ".brand": {
+          "width": 116.640625,
+          "height": 49.9375,
+          "top": 24,
+          "family": "\"Day Reading\", \"PingFang SC\", \"Microsoft YaHei\", serif",
+          "size": "27px",
+          "lineHeight": "49.95px"
+        },
+        "h1": {
+          "width": 1,
+          "height": 1,
+          "top": 142.125,
+          "family": "\"Day Reading\", \"PingFang SC\", \"Microsoft YaHei\", serif",
+          "size": "36px",
+          "lineHeight": "50.4px"
+        }
+      }
+    },
+    "fonts": {
+      "header a[href=\"/\"]": [
+        {
+          "familyName": "霞鶩文楷",
+          "postScriptName": "LXGWWenKai-Regular",
+          "isCustomFont": true,
+          "glyphCount": 4
+        }
+      ],
+      "h1": [
+        {
+          "familyName": "霞鶩文楷",
+          "postScriptName": "LXGWWenKai-Regular",
+          "isCustomFont": true,
+          "glyphCount": 4
+        }
+      ]
+    },
+    "extra": [],
+    "screenshot": "desktop-dark-cards.png"
+  },
+  {
+    "device": "desktop",
+    "colorScheme": "dark",
+    "role": "tech",
+    "layout": {
+      "overflow": 0,
+      "height": 3126,
+      "boxes": {
+        ".brand": {
+          "width": 116.640625,
+          "height": 49.9375,
+          "top": 24,
+          "family": "\"Day Reading\", \"PingFang SC\", \"Microsoft YaHei\", serif",
+          "size": "27px",
+          "lineHeight": "49.95px"
+        },
+        "h1": {
+          "width": 700,
+          "height": 100.78125,
+          "top": 222.9375,
+          "family": "\"Day Reading\", \"PingFang SC\", \"Microsoft YaHei\", serif",
+          "size": "36px",
+          "lineHeight": "50.4px"
+        },
+        ".prose p": {
+          "width": 700,
+          "height": 99.890625,
+          "top": 372.71875,
+          "family": "\"Day Reading\", \"PingFang SC\", \"Microsoft YaHei\", serif",
+          "size": "18px",
+          "lineHeight": "33.3px"
+        },
+        ".prose pre": {
+          "width": 700,
+          "height": 55.828125,
+          "top": 1069.40625,
+          "family": "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
+          "size": "15.3px",
+          "lineHeight": "25.245px"
+        },
+        ".prose p:nth-of-type(2)": {
+          "width": 700,
+          "height": 99.890625,
+          "top": 558.09375,
+          "family": "\"Day Reading\", \"PingFang SC\", \"Microsoft YaHei\", serif",
+          "size": "18px",
+          "lineHeight": "33.3px"
+        }
+      }
+    },
+    "fonts": {
+      "header a[href=\"/\"]": [
+        {
+          "familyName": "霞鶩文楷",
+          "postScriptName": "LXGWWenKai-Regular",
+          "isCustomFont": true,
+          "glyphCount": 4
+        }
+      ],
+      "h1": [
+        {
+          "familyName": "霞鶩文楷",
+          "postScriptName": "LXGWWenKai-Regular",
+          "isCustomFont": true,
+          "glyphCount": 22
+        }
+      ],
+      ".prose p": [
+        {
+          "familyName": "霞鶩文楷",
+          "postScriptName": "LXGWWenKai-Regular",
+          "isCustomFont": true,
+          "glyphCount": 97
+        }
+      ],
+      "article pre code": []
+    },
+    "extra": [
+      {
+        "familyName": "霞鶩文楷",
+        "postScriptName": "LXGWWenKai-Regular",
+        "isCustomFont": true,
+        "glyphCount": 121
+      }
+    ],
+    "screenshot": "desktop-dark-tech.png"
+  },
+  {
+    "device": "desktop",
+    "colorScheme": "dark",
+    "role": "rare",
+    "layout": {
+      "overflow": 0,
+      "height": 1526,
+      "boxes": {
+        ".brand": {
+          "width": 116.640625,
+          "height": 49.9375,
+          "top": 24,
+          "family": "\"Day Reading\", \"PingFang SC\", \"Microsoft YaHei\", serif",
+          "size": "27px",
+          "lineHeight": "49.95px"
+        },
+        "h1": {
+          "width": 700,
+          "height": 50.390625,
+          "top": 222.9375,
+          "family": "\"Day Reading\", \"PingFang SC\", \"Microsoft YaHei\", serif",
+          "size": "36px",
+          "lineHeight": "50.4px"
+        },
+        ".prose p": {
+          "width": 700,
+          "height": 133.1875,
+          "top": 407.8125,
+          "family": "\"Day Reading\", \"PingFang SC\", \"Microsoft YaHei\", serif",
+          "size": "18px",
+          "lineHeight": "33.3px"
+        },
+        ".prose pre": {
+          "width": 700,
+          "height": 81.0625,
+          "top": 1237.5,
+          "family": "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
+          "size": "15.3px",
+          "lineHeight": "25.245px"
+        },
+        ".prose p:nth-of-type(2)": {
+          "width": 700,
+          "height": 133.1875,
+          "top": 558.09375,
+          "family": "\"Day Reading\", \"PingFang SC\", \"Microsoft YaHei\", serif",
+          "size": "18px",
+          "lineHeight": "33.3px"
+        }
+      }
+    },
+    "fonts": {
+      "header a[href=\"/\"]": [
+        {
+          "familyName": "霞鶩文楷",
+          "postScriptName": "LXGWWenKai-Regular",
+          "isCustomFont": true,
+          "glyphCount": 4
+        }
+      ],
+      "h1": [
+        {
+          "familyName": "霞鶩文楷",
+          "postScriptName": "LXGWWenKai-Regular",
+          "isCustomFont": true,
+          "glyphCount": 8
+        }
+      ],
+      ".prose p": [
+        {
+          "familyName": "霞鶩文楷",
+          "postScriptName": "LXGWWenKai-Regular",
+          "isCustomFont": true,
+          "glyphCount": 117
+        }
+      ],
+      "article pre code": []
+    },
+    "extra": [
+      {
+        "familyName": "霞鶩文楷",
+        "postScriptName": "LXGWWenKai-Regular",
+        "isCustomFont": true,
+        "glyphCount": 138
+      }
+    ],
+    "graphemes": [
+      {
+        "segment": "样",
+        "x": 370,
+        "y": 781.765625,
+        "width": 18
+      },
+      {
+        "segment": "方",
+        "x": 388,
+        "y": 781.765625,
+        "width": 18
+      },
+      {
+        "segment": " ",
+        "x": 406,
+        "y": 781.765625,
+        "width": 6.3125
+      },
+      {
+        "segment": "A",
+        "x": 412.296875,
+        "y": 781.765625,
+        "width": 12.4375
+      },
+      {
+        "segment": "（",
+        "x": 424.71875,
+        "y": 781.765625,
+        "width": 18.015625
+      },
+      {
+        "segment": "1",
+        "x": 442.71875,
+        "y": 781.765625,
+        "width": 10.8125
+      },
+      {
+        "segment": "8",
+        "x": 453.515625,
+        "y": 781.765625,
+        "width": 10.8125
+      },
+      {
+        "segment": ".",
+        "x": 464.3125,
+        "y": 781.765625,
+        "width": 6.3125
+      },
+      {
+        "segment": "4",
+        "x": 470.609375,
+        "y": 781.765625,
+        "width": 10.8125
+      },
+      {
+        "segment": " ",
+        "x": 481.40625,
+        "y": 781.765625,
+        "width": 6.328125
+      },
+      {
+        "segment": "m",
+        "x": 487.71875,
+        "y": 781.765625,
+        "width": 14.703125
+      },
+      {
+        "segment": "²",
+        "x": 502.40625,
+        "y": 781.765625,
+        "width": 6.84375
+      },
+      {
+        "segment": "）",
+        "x": 509.234375,
+        "y": 781.765625,
+        "width": 18.015625
+      },
+      {
+        "segment": "表",
+        "x": 527.234375,
+        "y": 781.765625,
+        "width": 18.015625
+      },
+      {
+        "segment": "层",
+        "x": 545.234375,
+        "y": 781.765625,
+        "width": 18.015625
+      },
+      {
+        "segment": "偏",
+        "x": 563.234375,
+        "y": 781.765625,
+        "width": 18.015625
+      },
+      {
+        "segment": "咸",
+        "x": 581.234375,
+        "y": 781.765625,
+        "width": 18.015625
+      },
+      {
+        "segment": "，",
+        "x": 599.234375,
+        "y": 781.765625,
+        "width": 18.015625
+      },
+      {
+        "segment": "表",
+        "x": 617.234375,
+        "y": 781.765625,
+        "width": 18.015625
+      },
+      {
+        "segment": "中",
+        "x": 635.234375,
+        "y": 781.765625,
+        "width": 18.015625
+      },
+      {
+        "segment": "用",
+        "x": 653.234375,
+        "y": 781.765625,
+        "width": 18.015625
+      },
+      {
+        "segment": " ",
+        "x": 671.234375,
+        "y": 781.765625,
+        "width": 6.328125
+      },
+      {
+        "segment": "‰",
+        "x": 677.546875,
+        "y": 781.765625,
+        "width": 18.015625
+      },
+      {
+        "segment": " ",
+        "x": 695.546875,
+        "y": 781.765625,
+        "width": 6.3125
+      },
+      {
+        "segment": "表",
+        "x": 701.84375,
+        "y": 781.765625,
+        "width": 18.015625
+      },
+      {
+        "segment": "示",
+        "x": 719.84375,
+        "y": 781.765625,
+        "width": 18.015625
+      },
+      {
+        "segment": "盐",
+        "x": 737.84375,
+        "y": 781.765625,
+        "width": 18.015625
+      },
+      {
+        "segment": "度",
+        "x": 755.84375,
+        "y": 781.765625,
+        "width": 18.015625
+      },
+      {
+        "segment": "。",
+        "x": 773.84375,
+        "y": 781.765625,
+        "width": 18.015625
+      },
+      {
+        "segment": "第",
+        "x": 791.84375,
+        "y": 781.765625,
+        "width": 18.015625
+      },
+      {
+        "segment": "二",
+        "x": 809.84375,
+        "y": 781.765625,
+        "width": 18.015625
+      },
+      {
+        "segment": "粒",
+        "x": 827.84375,
+        "y": 781.765625,
+        "width": 18.015625
+      },
+      {
+        "segment": "测",
+        "x": 845.84375,
+        "y": 781.765625,
+        "width": 18.015625
+      },
+      {
+        "segment": "站",
+        "x": 863.84375,
+        "y": 781.765625,
+        "width": 18.015625
+      },
+      {
+        "segment": "靠",
+        "x": 881.84375,
+        "y": 781.765625,
+        "width": 18.015625
+      },
+      {
+        "segment": "近",
+        "x": 899.84375,
+        "y": 781.765625,
+        "width": 18.015625
+      },
+      {
+        "segment": "排",
+        "x": 917.84375,
+        "y": 781.765625,
+        "width": 18.015625
+      },
+      {
+        "segment": "水",
+        "x": 935.84375,
+        "y": 781.765625,
+        "width": 18.015625
+      },
+      {
+        "segment": "渠",
+        "x": 953.84375,
+        "y": 781.765625,
+        "width": 18.015625
+      },
+      {
+        "segment": "，",
+        "x": 971.84375,
+        "y": 781.765625,
+        "width": 18.015625
+      },
+      {
+        "segment": "记",
+        "x": 989.84375,
+        "y": 781.765625,
+        "width": 18.015625
+      },
+      {
+        "segment": "录",
+        "x": 1007.84375,
+        "y": 781.765625,
+        "width": 18.015625
+      },
+      {
+        "segment": "时",
+        "x": 1025.84375,
+        "y": 781.765625,
+        "width": 18.015625
+      },
+      {
+        "segment": "间",
+        "x": 1043.84375,
+        "y": 781.765625,
+        "width": 18.015625
+      },
+      {
+        "segment": "是",
+        "x": 370,
+        "y": 815.0625,
+        "width": 18
+      },
+      {
+        "segment": " ",
+        "x": 388,
+        "y": 815.0625,
+        "width": 6.3125
+      },
+      {
+        "segment": "0",
+        "x": 394.296875,
+        "y": 815.0625,
+        "width": 10.8125
+      },
+      {
+        "segment": "6",
+        "x": 405.09375,
+        "y": 815.0625,
+        "width": 10.8125
+      },
+      {
+        "segment": ":",
+        "x": 415.890625,
+        "y": 815.0625,
+        "width": 6.3125
+      },
+      {
+        "segment": "3",
+        "x": 422.1875,
+        "y": 815.0625,
+        "width": 10.8125
+      },
+      {
+        "segment": "5",
+        "x": 432.984375,
+        "y": 815.0625,
+        "width": 10.828125
+      },
+      {
+        "segment": " ",
+        "x": 443.796875,
+        "y": 815.0625,
+        "width": 6.3125
+      },
+      {
+        "segment": "U",
+        "x": 450.09375,
+        "y": 815.0625,
+        "width": 12.796875
+      },
+      {
+        "segment": "T",
+        "x": 462.875,
+        "y": 815.0625,
+        "width": 10.40625
+      },
+      {
+        "segment": "C",
+        "x": 473.265625,
+        "y": 815.0625,
+        "width": 12.65625
+      },
+      {
+        "segment": "+",
+        "x": 485.90625,
+        "y": 815.0625,
+        "width": 10.828125
+      },
+      {
+        "segment": "8",
+        "x": 496.71875,
+        "y": 815.0625,
+        "width": 10.8125
+      },
+      {
+        "segment": "。",
+        "x": 507.515625,
+        "y": 815.0625,
+        "width": 18.015625
+      },
+      {
+        "segment": "本",
+        "x": 525.515625,
+        "y": 815.0625,
+        "width": 18.015625
+      },
+      {
+        "segment": "地",
+        "x": 543.515625,
+        "y": 815.0625,
+        "width": 18.015625
+      },
+      {
+        "segment": "读",
+        "x": 561.515625,
+        "y": 815.0625,
+        "width": 18.015625
+      },
+      {
+        "segment": "数",
+        "x": 579.515625,
+        "y": 815.0625,
+        "width": 18.015625
+      },
+      {
+        "segment": "转",
+        "x": 597.515625,
+        "y": 815.0625,
+        "width": 18.015625
+      },
+      {
+        "segment": "换",
+        "x": 615.515625,
+        "y": 815.0625,
+        "width": 18.015625
+      },
+      {
+        "segment": "成",
+        "x": 633.515625,
+        "y": 815.0625,
+        "width": 18.015625
+      },
+      {
+        "segment": " ",
+        "x": 651.515625,
+        "y": 815.0625,
+        "width": 6.3125
+      },
+      {
+        "segment": "G",
+        "x": 657.8125,
+        "y": 815.0625,
+        "width": 13.546875
+      },
+      {
+        "segment": "e",
+        "x": 671.34375,
+        "y": 815.0625,
+        "width": 9.796875
+      },
+      {
+        "segment": "o",
+        "x": 681.125,
+        "y": 815.0625,
+        "width": 10.125
+      },
+      {
+        "segment": "J",
+        "x": 691.234375,
+        "y": 815.0625,
+        "width": 8.875
+      },
+      {
+        "segment": "S",
+        "x": 700.09375,
+        "y": 815.0625,
+        "width": 11.125
+      },
+      {
+        "segment": "O",
+        "x": 711.203125,
+        "y": 815.0625,
+        "width": 13.421875
+      },
+      {
+        "segment": "N",
+        "x": 724.609375,
+        "y": 815.0625,
+        "width": 13.296875
+      },
+      {
+        "segment": " ",
+        "x": 737.890625,
+        "y": 815.0625,
+        "width": 6.3125
+      },
+      {
+        "segment": "后",
+        "x": 744.1875,
+        "y": 815.0625,
+        "width": 18.015625
+      },
+      {
+        "segment": "写",
+        "x": 762.1875,
+        "y": 815.0625,
+        "width": 18.015625
+      },
+      {
+        "segment": "入",
+        "x": 780.1875,
+        "y": 815.0625,
+        "width": 18.015625
+      },
+      {
+        "segment": "独",
+        "x": 798.1875,
+        "y": 815.0625,
+        "width": 18.015625
+      },
+      {
+        "segment": "立",
+        "x": 816.1875,
+        "y": 815.0625,
+        "width": 18.015625
+      },
+      {
+        "segment": "校",
+        "x": 834.1875,
+        "y": 815.0625,
+        "width": 18.015625
+      },
+      {
+        "segment": "验",
+        "x": 852.1875,
+        "y": 815.0625,
+        "width": 18.015625
+      },
+      {
+        "segment": "脚",
+        "x": 870.1875,
+        "y": 815.0625,
+        "width": 18.015625
+      },
+      {
+        "segment": "本",
+        "x": 888.1875,
+        "y": 815.0625,
+        "width": 18.015625
+      },
+      {
+        "segment": "。",
+        "x": 906.1875,
+        "y": 815.0625,
+        "width": 18.015625
+      },
+      {
+        "segment": "英",
+        "x": 924.1875,
+        "y": 815.0625,
+        "width": 18.015625
+      },
+      {
+        "segment": "法",
+        "x": 942.1875,
+        "y": 815.0625,
+        "width": 18.015625
+      },
+      {
+        "segment": "文",
+        "x": 960.1875,
+        "y": 815.0625,
+        "width": 18.015625
+      },
+      {
+        "segment": "混",
+        "x": 978.1875,
+        "y": 815.0625,
+        "width": 18.015625
+      },
+      {
+        "segment": "排",
+        "x": 996.1875,
+        "y": 815.0625,
+        "width": 18.015625
+      },
+      {
+        "segment": "用",
+        "x": 1014.1875,
+        "y": 815.0625,
+        "width": 18.015625
+      },
+      {
+        "segment": " ",
+        "x": 1032.1875,
+        "y": 815.0625,
+        "width": 0
+      },
+      {
+        "segment": "c",
+        "x": 370,
+        "y": 848.359375,
+        "width": 9.546875
+      },
+      {
+        "segment": "a",
+        "x": 379.53125,
+        "y": 848.359375,
+        "width": 10.359375
+      },
+      {
+        "segment": "f",
+        "x": 389.875,
+        "y": 848.359375,
+        "width": 6.6875
+      },
+      {
+        "segment": "é",
+        "x": 396.546875,
+        "y": 848.359375,
+        "width": 9.78125
+      },
+      {
+        "segment": "、",
+        "x": 406.3125,
+        "y": 848.359375,
+        "width": 18.015625
+      },
+      {
+        "segment": "r",
+        "x": 424.3125,
+        "y": 848.359375,
+        "width": 7.765625
+      },
+      {
+        "segment": "é",
+        "x": 432.0625,
+        "y": 848.359375,
+        "width": 9.78125
+      },
+      {
+        "segment": "s",
+        "x": 441.828125,
+        "y": 848.359375,
+        "width": 9.203125
+      },
+      {
+        "segment": "u",
+        "x": 451.015625,
+        "y": 848.359375,
+        "width": 10.625
+      },
+      {
+        "segment": "m",
+        "x": 461.625,
+        "y": 848.359375,
+        "width": 14.703125
+      },
+      {
+        "segment": "é",
+        "x": 476.3125,
+        "y": 848.359375,
+        "width": 9.796875
+      },
+      {
+        "segment": "、",
+        "x": 486.09375,
+        "y": 848.359375,
+        "width": 18.015625
+      },
+      {
+        "segment": "Å",
+        "x": 504.09375,
+        "y": 848.359375,
+        "width": 12.4375
+      },
+      {
+        "segment": "n",
+        "x": 516.515625,
+        "y": 848.359375,
+        "width": 10.59375
+      },
+      {
+        "segment": "g",
+        "x": 527.09375,
+        "y": 848.359375,
+        "width": 10.453125
+      },
+      {
+        "segment": "s",
+        "x": 537.53125,
+        "y": 848.359375,
+        "width": 9.203125
+      },
+      {
+        "segment": "t",
+        "x": 546.71875,
+        "y": 848.359375,
+        "width": 6.5
+      },
+      {
+        "segment": "r",
+        "x": 553.203125,
+        "y": 848.359375,
+        "width": 7.75
+      },
+      {
+        "segment": "ö",
+        "x": 560.9375,
+        "y": 848.359375,
+        "width": 10.125
+      },
+      {
+        "segment": "m",
+        "x": 571.046875,
+        "y": 848.359375,
+        "width": 14.703125
+      },
+      {
+        "segment": " ",
+        "x": 585.734375,
+        "y": 848.359375,
+        "width": 6.328125
+      },
+      {
+        "segment": "和",
+        "x": 592.046875,
+        "y": 848.359375,
+        "width": 18.015625
+      },
+      {
+        "segment": " ",
+        "x": 610.046875,
+        "y": 848.359375,
+        "width": 6.3125
+      },
+      {
+        "segment": "n",
+        "x": 616.34375,
+        "y": 848.359375,
+        "width": 10.59375
+      },
+      {
+        "segment": "a",
+        "x": 626.921875,
+        "y": 848.359375,
+        "width": 10.375
+      },
+      {
+        "segment": "ï",
+        "x": 637.28125,
+        "y": 848.359375,
+        "width": 4.75
+      },
+      {
+        "segment": "v",
+        "x": 642.015625,
+        "y": 848.359375,
+        "width": 8.828125
+      },
+      {
+        "segment": "e",
+        "x": 650.828125,
+        "y": 848.359375,
+        "width": 9.796875
+      },
+      {
+        "segment": " ",
+        "x": 660.609375,
+        "y": 848.359375,
+        "width": 6.3125
+      },
+      {
+        "segment": "复",
+        "x": 666.90625,
+        "y": 848.359375,
+        "width": 18.015625
+      },
+      {
+        "segment": "核",
+        "x": 684.90625,
+        "y": 848.359375,
+        "width": 18.015625
+      },
+      {
+        "segment": "，",
+        "x": 702.90625,
+        "y": 848.359375,
+        "width": 18.015625
+      },
+      {
+        "segment": "另",
+        "x": 720.90625,
+        "y": 848.359375,
+        "width": 18.015625
+      },
+      {
+        "segment": "保",
+        "x": 738.90625,
+        "y": 848.359375,
+        "width": 18.015625
+      },
+      {
+        "segment": "留",
+        "x": 756.90625,
+        "y": 848.359375,
+        "width": 18.015625
+      },
+      {
+        "segment": "全",
+        "x": 774.90625,
+        "y": 848.359375,
+        "width": 18.015625
+      },
+      {
+        "segment": "角",
+        "x": 792.90625,
+        "y": 848.359375,
+        "width": 18.015625
+      },
+      {
+        "segment": " ",
+        "x": 810.90625,
+        "y": 848.359375,
+        "width": 6.3125
+      },
+      {
+        "segment": "Ａ",
+        "x": 817.203125,
+        "y": 848.359375,
+        "width": 18.015625
+      },
+      {
+        "segment": "Ｂ",
+        "x": 835.203125,
+        "y": 848.359375,
+        "width": 18.015625
+      },
+      {
+        "segment": "Ｃ",
+        "x": 853.203125,
+        "y": 848.359375,
+        "width": 18.015625
+      },
+      {
+        "segment": "、",
+        "x": 871.203125,
+        "y": 848.359375,
+        "width": 18.015625
+      },
+      {
+        "segment": "数",
+        "x": 889.203125,
+        "y": 848.359375,
+        "width": 18.015625
+      },
+      {
+        "segment": "学",
+        "x": 907.203125,
+        "y": 848.359375,
+        "width": 18.015625
+      },
+      {
+        "segment": "符",
+        "x": 925.203125,
+        "y": 848.359375,
+        "width": 18.015625
+      },
+      {
+        "segment": "号",
+        "x": 943.203125,
+        "y": 848.359375,
+        "width": 18.015625
+      },
+      {
+        "segment": " ",
+        "x": 961.203125,
+        "y": 848.359375,
+        "width": 6.3125
+      },
+      {
+        "segment": "Ⅲ",
+        "x": 967.5,
+        "y": 848.359375,
+        "width": 18.015625
+      },
+      {
+        "segment": "、",
+        "x": 985.5,
+        "y": 848.359375,
+        "width": 18.015625
+      },
+      {
+        "segment": "Ω",
+        "x": 1003.5,
+        "y": 848.359375,
+        "width": 13.609375
+      },
+      {
+        "segment": "、",
+        "x": 1017.09375,
+        "y": 848.359375,
+        "width": 18.015625
+      },
+      {
+        "segment": "√",
+        "x": 1035.09375,
+        "y": 848.359375,
+        "width": 11.53125
+      },
+      {
+        "segment": "，",
+        "x": 1046.609375,
+        "y": 848.359375,
+        "width": 18.015625
+      },
+      {
+        "segment": "以",
+        "x": 370,
+        "y": 881.65625,
+        "width": 18
+      },
+      {
+        "segment": "及",
+        "x": 388,
+        "y": 881.65625,
+        "width": 18
+      },
+      {
+        "segment": " ",
+        "x": 406,
+        "y": 881.65625,
+        "width": 6.3125
+      },
+      {
+        "segment": "𠮷",
+        "x": 412.296875,
+        "y": 881.65625,
+        "width": 18.015625
+      },
+      {
+        "segment": "野",
+        "x": 430.296875,
+        "y": 881.65625,
+        "width": 18.015625
+      },
+      {
+        "segment": " ",
+        "x": 448.296875,
+        "y": 881.65625,
+        "width": 6.3125
+      },
+      {
+        "segment": "/",
+        "x": 454.59375,
+        "y": 881.65625,
+        "width": 6.3125
+      },
+      {
+        "segment": " ",
+        "x": 460.890625,
+        "y": 881.65625,
+        "width": 6.3125
+      },
+      {
+        "segment": "臺",
+        "x": 467.1875,
+        "y": 881.65625,
+        "width": 18.015625
+      },
+      {
+        "segment": "灣",
+        "x": 485.1875,
+        "y": 881.65625,
+        "width": 18.015625
+      },
+      {
+        "segment": "两",
+        "x": 503.1875,
+        "y": 881.65625,
+        "width": 18.015625
+      },
+      {
+        "segment": "种",
+        "x": 521.1875,
+        "y": 881.65625,
+        "width": 18.015625
+      },
+      {
+        "segment": "地",
+        "x": 539.1875,
+        "y": 881.65625,
+        "width": 18.015625
+      },
+      {
+        "segment": "名",
+        "x": 557.1875,
+        "y": 881.65625,
+        "width": 18.015625
+      },
+      {
+        "segment": "拼",
+        "x": 575.1875,
+        "y": 881.65625,
+        "width": 18.015625
+      },
+      {
+        "segment": "写",
+        "x": 593.1875,
+        "y": 881.65625,
+        "width": 18.015625
+      },
+      {
+        "segment": "。",
+        "x": 611.1875,
+        "y": 881.65625,
+        "width": 18.015625
+      }
+    ],
+    "screenshot": "desktop-dark-rare.png"
+  },
+  {
+    "device": "desktop",
+    "colorScheme": "dark",
+    "role": "search",
+    "layout": {
+      "overflow": 0,
+      "height": 1696,
+      "boxes": {
+        ".brand": {
+          "width": 116.640625,
+          "height": 49.9375,
+          "top": 24,
+          "family": "\"Day Reading\", \"PingFang SC\", \"Microsoft YaHei\", serif",
+          "size": "27px",
+          "lineHeight": "49.95px"
+        },
+        "h1": {
+          "width": 1,
+          "height": 1,
+          "top": 142.125,
+          "family": "\"Day Reading\", \"PingFang SC\", \"Microsoft YaHei\", serif",
+          "size": "36px",
+          "lineHeight": "50.4px"
+        },
+        "#search-results a[href=\"/posts/m62-estuary/\"]": {
+          "width": 574,
+          "height": 123.984375,
+          "top": 259,
+          "family": "\"Day Reading\", \"PingFang SC\", \"Microsoft YaHei\", serif",
+          "size": "16px",
+          "lineHeight": "25.6px"
+        }
+      }
+    },
+    "fonts": {
+      "header a[href=\"/\"]": [
+        {
+          "familyName": "霞鶩文楷",
+          "postScriptName": "LXGWWenKai-Regular",
+          "isCustomFont": true,
+          "glyphCount": 4
+        }
+      ],
+      "h1": [
+        {
+          "familyName": "霞鶩文楷",
+          "postScriptName": "LXGWWenKai-Regular",
+          "isCustomFont": true,
+          "glyphCount": 4
+        }
+      ]
+    },
+    "extra": [
+      {
+        "familyName": "霞鶩文楷",
+        "postScriptName": "LXGWWenKai-Regular",
+        "isCustomFont": true,
+        "glyphCount": 39
+      }
+    ],
+    "screenshot": "desktop-dark-search.png"
+  },
+  {
+    "device": "mobile",
+    "colorScheme": "light",
+    "role": "cards",
+    "layout": {
+      "overflow": 0,
+      "height": 3717,
+      "boxes": {
+        ".brand": {
+          "width": 103.6875,
+          "height": 44.390625,
+          "top": 17.515625,
+          "family": "\"Day Reading\", \"PingFang SC\", \"Microsoft YaHei\", serif",
+          "size": "24px",
+          "lineHeight": "44.4px"
+        },
+        "h1": {
+          "width": 1,
+          "height": 1,
+          "top": 100.4375,
+          "family": "\"Day Reading\", \"PingFang SC\", \"Microsoft YaHei\", serif",
+          "size": "29px",
+          "lineHeight": "40.6px"
+        }
+      }
+    },
+    "fonts": {
+      "header a[href=\"/\"]": [
+        {
+          "familyName": "霞鶩文楷",
+          "postScriptName": "LXGWWenKai-Regular",
+          "isCustomFont": true,
+          "glyphCount": 4
+        }
+      ],
+      "h1": [
+        {
+          "familyName": "霞鶩文楷",
+          "postScriptName": "LXGWWenKai-Regular",
+          "isCustomFont": true,
+          "glyphCount": 4
+        }
+      ]
+    },
+    "extra": [],
+    "screenshot": "mobile-light-cards.png"
+  },
+  {
+    "device": "mobile",
+    "colorScheme": "light",
+    "role": "tech",
+    "layout": {
+      "overflow": 0,
+      "height": 4287,
+      "boxes": {
+        ".brand": {
+          "width": 103.6875,
+          "height": 44.390625,
+          "top": 17.515625,
+          "family": "\"Day Reading\", \"PingFang SC\", \"Microsoft YaHei\", serif",
+          "size": "24px",
+          "lineHeight": "44.4px"
+        },
+        "h1": {
+          "width": 350,
+          "height": 81.1875,
+          "top": 164.4375,
+          "family": "\"Day Reading\", \"PingFang SC\", \"Microsoft YaHei\", serif",
+          "size": "29px",
+          "lineHeight": "40.6px"
+        },
+        ".prose p": {
+          "width": 350,
+          "height": 157.1875,
+          "top": 294.625,
+          "family": "\"Day Reading\", \"PingFang SC\", \"Microsoft YaHei\", serif",
+          "size": "17px",
+          "lineHeight": "31.45px"
+        },
+        ".prose pre": {
+          "width": 350,
+          "height": 52.71875,
+          "top": 1263.640625,
+          "family": "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
+          "size": "14.45px",
+          "lineHeight": "23.8425px"
+        },
+        ".prose p:nth-of-type(2)": {
+          "width": 350,
+          "height": 188.625,
+          "top": 530.4375,
+          "family": "\"Day Reading\", \"PingFang SC\", \"Microsoft YaHei\", serif",
+          "size": "17px",
+          "lineHeight": "31.45px"
+        }
+      }
+    },
+    "fonts": {
+      "header a[href=\"/\"]": [
+        {
+          "familyName": "霞鶩文楷",
+          "postScriptName": "LXGWWenKai-Regular",
+          "isCustomFont": true,
+          "glyphCount": 4
+        }
+      ],
+      "h1": [
+        {
+          "familyName": "霞鶩文楷",
+          "postScriptName": "LXGWWenKai-Regular",
+          "isCustomFont": true,
+          "glyphCount": 22
+        }
+      ],
+      ".prose p": [
+        {
+          "familyName": "霞鶩文楷",
+          "postScriptName": "LXGWWenKai-Regular",
+          "isCustomFont": true,
+          "glyphCount": 97
+        }
+      ],
+      "article pre code": []
+    },
+    "extra": [
+      {
+        "familyName": "霞鶩文楷",
+        "postScriptName": "LXGWWenKai-Regular",
+        "isCustomFont": true,
+        "glyphCount": 120
+      }
+    ],
+    "screenshot": "mobile-light-tech.png"
+  },
+  {
+    "device": "mobile",
+    "colorScheme": "light",
+    "role": "rare",
+    "layout": {
+      "overflow": 0,
+      "height": 1792,
+      "boxes": {
+        ".brand": {
+          "width": 103.6875,
+          "height": 44.390625,
+          "top": 17.515625,
+          "family": "\"Day Reading\", \"PingFang SC\", \"Microsoft YaHei\", serif",
+          "size": "24px",
+          "lineHeight": "44.4px"
+        },
+        "h1": {
+          "width": 350,
+          "height": 40.59375,
+          "top": 164.4375,
+          "family": "\"Day Reading\", \"PingFang SC\", \"Microsoft YaHei\", serif",
+          "size": "29px",
+          "lineHeight": "40.6px"
+        },
+        ".prose p": {
+          "width": 350,
+          "height": 188.625,
+          "top": 308.65625,
+          "family": "\"Day Reading\", \"PingFang SC\", \"Microsoft YaHei\", serif",
+          "size": "17px",
+          "lineHeight": "31.45px"
+        },
+        ".prose pre": {
+          "width": 350,
+          "height": 76.5625,
+          "top": 1463.109375,
+          "family": "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
+          "size": "14.45px",
+          "lineHeight": "23.8425px"
+        },
+        ".prose p:nth-of-type(2)": {
+          "width": 350,
+          "height": 220.0625,
+          "top": 513.421875,
+          "family": "\"Day Reading\", \"PingFang SC\", \"Microsoft YaHei\", serif",
+          "size": "17px",
+          "lineHeight": "31.45px"
+        }
+      }
+    },
+    "fonts": {
+      "header a[href=\"/\"]": [
+        {
+          "familyName": "霞鶩文楷",
+          "postScriptName": "LXGWWenKai-Regular",
+          "isCustomFont": true,
+          "glyphCount": 4
+        }
+      ],
+      "h1": [
+        {
+          "familyName": "霞鶩文楷",
+          "postScriptName": "LXGWWenKai-Regular",
+          "isCustomFont": true,
+          "glyphCount": 8
+        }
+      ],
+      ".prose p": [
+        {
+          "familyName": "霞鶩文楷",
+          "postScriptName": "LXGWWenKai-Regular",
+          "isCustomFont": true,
+          "glyphCount": 117
+        }
+      ],
+      "article pre code": []
+    },
+    "extra": [
+      {
+        "familyName": "霞鶩文楷",
+        "postScriptName": "LXGWWenKai-Regular",
+        "isCustomFont": true,
+        "glyphCount": 138
+      }
+    ],
+    "graphemes": [
+      {
+        "segment": "样",
+        "x": 20,
+        "y": 817.109375,
+        "width": 17
+      },
+      {
+        "segment": "方",
+        "x": 37,
+        "y": 817.109375,
+        "width": 17
+      },
+      {
+        "segment": " ",
+        "x": 54,
+        "y": 817.109375,
+        "width": 5.953125
+      },
+      {
+        "segment": "A",
+        "x": 59.9375,
+        "y": 817.109375,
+        "width": 11.75
+      },
+      {
+        "segment": "（",
+        "x": 71.671875,
+        "y": 817.109375,
+        "width": 17.015625
+      },
+      {
+        "segment": "1",
+        "x": 88.671875,
+        "y": 817.109375,
+        "width": 10.21875
+      },
+      {
+        "segment": "8",
+        "x": 98.875,
+        "y": 817.109375,
+        "width": 10.21875
+      },
+      {
+        "segment": ".",
+        "x": 109.078125,
+        "y": 817.109375,
+        "width": 5.953125
+      },
+      {
+        "segment": "4",
+        "x": 115.015625,
+        "y": 817.109375,
+        "width": 10.21875
+      },
+      {
+        "segment": " ",
+        "x": 125.21875,
+        "y": 817.109375,
+        "width": 5.96875
+      },
+      {
+        "segment": "m",
+        "x": 131.171875,
+        "y": 817.109375,
+        "width": 13.890625
+      },
+      {
+        "segment": "²",
+        "x": 145.046875,
+        "y": 817.109375,
+        "width": 6.46875
+      },
+      {
+        "segment": "）",
+        "x": 151.5,
+        "y": 817.109375,
+        "width": 17.015625
+      },
+      {
+        "segment": "表",
+        "x": 168.5,
+        "y": 817.109375,
+        "width": 17.015625
+      },
+      {
+        "segment": "层",
+        "x": 185.5,
+        "y": 817.109375,
+        "width": 17.015625
+      },
+      {
+        "segment": "偏",
+        "x": 202.5,
+        "y": 817.109375,
+        "width": 17.015625
+      },
+      {
+        "segment": "咸",
+        "x": 219.5,
+        "y": 817.109375,
+        "width": 17.015625
+      },
+      {
+        "segment": "，",
+        "x": 236.5,
+        "y": 817.109375,
+        "width": 17.015625
+      },
+      {
+        "segment": "表",
+        "x": 253.5,
+        "y": 817.109375,
+        "width": 17.015625
+      },
+      {
+        "segment": "中",
+        "x": 270.5,
+        "y": 817.109375,
+        "width": 17.015625
+      },
+      {
+        "segment": "用",
+        "x": 287.5,
+        "y": 817.109375,
+        "width": 17.015625
+      },
+      {
+        "segment": " ",
+        "x": 304.5,
+        "y": 817.109375,
+        "width": 5.96875
+      },
+      {
+        "segment": "‰",
+        "x": 310.453125,
+        "y": 817.109375,
+        "width": 17.015625
+      },
+      {
+        "segment": " ",
+        "x": 327.453125,
+        "y": 817.109375,
+        "width": 5.96875
+      },
+      {
+        "segment": "表",
+        "x": 333.40625,
+        "y": 817.109375,
+        "width": 17.015625
+      },
+      {
+        "segment": "示",
+        "x": 350.40625,
+        "y": 817.109375,
+        "width": 17.015625
+      },
+      {
+        "segment": "盐",
+        "x": 20,
+        "y": 848.546875,
+        "width": 17
+      },
+      {
+        "segment": "度",
+        "x": 37,
+        "y": 848.546875,
+        "width": 17
+      },
+      {
+        "segment": "。",
+        "x": 54,
+        "y": 848.546875,
+        "width": 17
+      },
+      {
+        "segment": "第",
+        "x": 71,
+        "y": 848.546875,
+        "width": 17
+      },
+      {
+        "segment": "二",
+        "x": 88,
+        "y": 848.546875,
+        "width": 17
+      },
+      {
+        "segment": "粒",
+        "x": 105,
+        "y": 848.546875,
+        "width": 17
+      },
+      {
+        "segment": "测",
+        "x": 122,
+        "y": 848.546875,
+        "width": 17
+      },
+      {
+        "segment": "站",
+        "x": 139,
+        "y": 848.546875,
+        "width": 17
+      },
+      {
+        "segment": "靠",
+        "x": 156,
+        "y": 848.546875,
+        "width": 17
+      },
+      {
+        "segment": "近",
+        "x": 173,
+        "y": 848.546875,
+        "width": 17
+      },
+      {
+        "segment": "排",
+        "x": 190,
+        "y": 848.546875,
+        "width": 17
+      },
+      {
+        "segment": "水",
+        "x": 207,
+        "y": 848.546875,
+        "width": 17
+      },
+      {
+        "segment": "渠",
+        "x": 224,
+        "y": 848.546875,
+        "width": 17
+      },
+      {
+        "segment": "，",
+        "x": 241,
+        "y": 848.546875,
+        "width": 17
+      },
+      {
+        "segment": "记",
+        "x": 258,
+        "y": 848.546875,
+        "width": 17
+      },
+      {
+        "segment": "录",
+        "x": 275,
+        "y": 848.546875,
+        "width": 17
+      },
+      {
+        "segment": "时",
+        "x": 292,
+        "y": 848.546875,
+        "width": 17
+      },
+      {
+        "segment": "间",
+        "x": 309,
+        "y": 848.546875,
+        "width": 17
+      },
+      {
+        "segment": "是",
+        "x": 326,
+        "y": 848.546875,
+        "width": 17
+      },
+      {
+        "segment": " ",
+        "x": 343,
+        "y": 848.546875,
+        "width": 0
+      },
+      {
+        "segment": "0",
+        "x": 20,
+        "y": 879.984375,
+        "width": 10.203125
+      },
+      {
+        "segment": "6",
+        "x": 30.1875,
+        "y": 879.984375,
+        "width": 10.21875
+      },
+      {
+        "segment": ":",
+        "x": 40.390625,
+        "y": 879.984375,
+        "width": 5.96875
+      },
+      {
+        "segment": "3",
+        "x": 46.34375,
+        "y": 879.984375,
+        "width": 10.21875
+      },
+      {
+        "segment": "5",
+        "x": 56.546875,
+        "y": 879.984375,
+        "width": 10.203125
+      },
+      {
+        "segment": " ",
+        "x": 66.734375,
+        "y": 879.984375,
+        "width": 5.96875
+      },
+      {
+        "segment": "U",
+        "x": 72.6875,
+        "y": 879.984375,
+        "width": 12.09375
+      },
+      {
+        "segment": "T",
+        "x": 84.765625,
+        "y": 879.984375,
+        "width": 9.828125
+      },
+      {
+        "segment": "C",
+        "x": 94.578125,
+        "y": 879.984375,
+        "width": 11.953125
+      },
+      {
+        "segment": "+",
+        "x": 106.515625,
+        "y": 879.984375,
+        "width": 10.21875
+      },
+      {
+        "segment": "8",
+        "x": 116.71875,
+        "y": 879.984375,
+        "width": 10.21875
+      },
+      {
+        "segment": "。",
+        "x": 126.921875,
+        "y": 879.984375,
+        "width": 17.015625
+      },
+      {
+        "segment": "本",
+        "x": 143.921875,
+        "y": 879.984375,
+        "width": 17.015625
+      },
+      {
+        "segment": "地",
+        "x": 160.921875,
+        "y": 879.984375,
+        "width": 17.015625
+      },
+      {
+        "segment": "读",
+        "x": 177.921875,
+        "y": 879.984375,
+        "width": 17.015625
+      },
+      {
+        "segment": "数",
+        "x": 194.921875,
+        "y": 879.984375,
+        "width": 17.015625
+      },
+      {
+        "segment": "转",
+        "x": 211.921875,
+        "y": 879.984375,
+        "width": 17.015625
+      },
+      {
+        "segment": "换",
+        "x": 228.921875,
+        "y": 879.984375,
+        "width": 17.015625
+      },
+      {
+        "segment": "成",
+        "x": 245.921875,
+        "y": 879.984375,
+        "width": 17.015625
+      },
+      {
+        "segment": " ",
+        "x": 262.921875,
+        "y": 879.984375,
+        "width": 5.96875
+      },
+      {
+        "segment": "G",
+        "x": 268.875,
+        "y": 879.984375,
+        "width": 12.796875
+      },
+      {
+        "segment": "e",
+        "x": 281.65625,
+        "y": 879.984375,
+        "width": 9.25
+      },
+      {
+        "segment": "o",
+        "x": 290.890625,
+        "y": 879.984375,
+        "width": 9.5625
+      },
+      {
+        "segment": "J",
+        "x": 300.4375,
+        "y": 879.984375,
+        "width": 8.390625
+      },
+      {
+        "segment": "S",
+        "x": 308.8125,
+        "y": 879.984375,
+        "width": 10.5
+      },
+      {
+        "segment": "O",
+        "x": 319.296875,
+        "y": 879.984375,
+        "width": 12.671875
+      },
+      {
+        "segment": "N",
+        "x": 331.953125,
+        "y": 879.984375,
+        "width": 12.5625
+      },
+      {
+        "segment": " ",
+        "x": 344.5,
+        "y": 879.984375,
+        "width": 5.96875
+      },
+      {
+        "segment": "后",
+        "x": 350.453125,
+        "y": 879.984375,
+        "width": 17.015625
+      },
+      {
+        "segment": "写",
+        "x": 20,
+        "y": 911.421875,
+        "width": 17
+      },
+      {
+        "segment": "入",
+        "x": 37,
+        "y": 911.421875,
+        "width": 17
+      },
+      {
+        "segment": "独",
+        "x": 54,
+        "y": 911.421875,
+        "width": 17
+      },
+      {
+        "segment": "立",
+        "x": 71,
+        "y": 911.421875,
+        "width": 17
+      },
+      {
+        "segment": "校",
+        "x": 88,
+        "y": 911.421875,
+        "width": 17
+      },
+      {
+        "segment": "验",
+        "x": 105,
+        "y": 911.421875,
+        "width": 17
+      },
+      {
+        "segment": "脚",
+        "x": 122,
+        "y": 911.421875,
+        "width": 17
+      },
+      {
+        "segment": "本",
+        "x": 139,
+        "y": 911.421875,
+        "width": 17
+      },
+      {
+        "segment": "。",
+        "x": 156,
+        "y": 911.421875,
+        "width": 17
+      },
+      {
+        "segment": "英",
+        "x": 173,
+        "y": 911.421875,
+        "width": 17
+      },
+      {
+        "segment": "法",
+        "x": 190,
+        "y": 911.421875,
+        "width": 17
+      },
+      {
+        "segment": "文",
+        "x": 207,
+        "y": 911.421875,
+        "width": 17
+      },
+      {
+        "segment": "混",
+        "x": 224,
+        "y": 911.421875,
+        "width": 17
+      },
+      {
+        "segment": "排",
+        "x": 241,
+        "y": 911.421875,
+        "width": 17
+      },
+      {
+        "segment": "用",
+        "x": 258,
+        "y": 911.421875,
+        "width": 17
+      },
+      {
+        "segment": " ",
+        "x": 275,
+        "y": 911.421875,
+        "width": 5.953125
+      },
+      {
+        "segment": "c",
+        "x": 280.9375,
+        "y": 911.421875,
+        "width": 9.03125
+      },
+      {
+        "segment": "a",
+        "x": 289.953125,
+        "y": 911.421875,
+        "width": 9.796875
+      },
+      {
+        "segment": "f",
+        "x": 299.734375,
+        "y": 911.421875,
+        "width": 6.296875
+      },
+      {
+        "segment": "é",
+        "x": 306.015625,
+        "y": 911.421875,
+        "width": 9.25
+      },
+      {
+        "segment": "、",
+        "x": 315.25,
+        "y": 911.421875,
+        "width": 17.015625
+      },
+      {
+        "segment": "r",
+        "x": 20,
+        "y": 942.859375,
+        "width": 7.3125
+      },
+      {
+        "segment": "é",
+        "x": 27.296875,
+        "y": 942.859375,
+        "width": 9.25
+      },
+      {
+        "segment": "s",
+        "x": 36.53125,
+        "y": 942.859375,
+        "width": 8.6875
+      },
+      {
+        "segment": "u",
+        "x": 45.203125,
+        "y": 942.859375,
+        "width": 10.046875
+      },
+      {
+        "segment": "m",
+        "x": 55.234375,
+        "y": 942.859375,
+        "width": 13.890625
+      },
+      {
+        "segment": "é",
+        "x": 69.109375,
+        "y": 942.859375,
+        "width": 9.25
+      },
+      {
+        "segment": "、",
+        "x": 78.34375,
+        "y": 942.859375,
+        "width": 17.015625
+      },
+      {
+        "segment": "Å",
+        "x": 95.34375,
+        "y": 942.859375,
+        "width": 11.734375
+      },
+      {
+        "segment": "n",
+        "x": 107.0625,
+        "y": 942.859375,
+        "width": 10.015625
+      },
+      {
+        "segment": "g",
+        "x": 117.0625,
+        "y": 942.859375,
+        "width": 9.875
+      },
+      {
+        "segment": "s",
+        "x": 126.921875,
+        "y": 942.859375,
+        "width": 8.6875
+      },
+      {
+        "segment": "t",
+        "x": 135.59375,
+        "y": 942.859375,
+        "width": 6.140625
+      },
+      {
+        "segment": "r",
+        "x": 141.71875,
+        "y": 942.859375,
+        "width": 7.3125
+      },
+      {
+        "segment": "ö",
+        "x": 149.015625,
+        "y": 942.859375,
+        "width": 9.578125
+      },
+      {
+        "segment": "m",
+        "x": 158.578125,
+        "y": 942.859375,
+        "width": 13.890625
+      },
+      {
+        "segment": " ",
+        "x": 172.453125,
+        "y": 942.859375,
+        "width": 5.953125
+      },
+      {
+        "segment": "和",
+        "x": 178.390625,
+        "y": 942.859375,
+        "width": 17.015625
+      },
+      {
+        "segment": " ",
+        "x": 195.390625,
+        "y": 942.859375,
+        "width": 5.96875
+      },
+      {
+        "segment": "n",
+        "x": 201.34375,
+        "y": 942.859375,
+        "width": 10.015625
+      },
+      {
+        "segment": "a",
+        "x": 211.34375,
+        "y": 942.859375,
+        "width": 9.796875
+      },
+      {
+        "segment": "ï",
+        "x": 221.125,
+        "y": 942.859375,
+        "width": 4.484375
+      },
+      {
+        "segment": "v",
+        "x": 225.59375,
+        "y": 942.859375,
+        "width": 8.34375
+      },
+      {
+        "segment": "e",
+        "x": 233.921875,
+        "y": 942.859375,
+        "width": 9.25
+      },
+      {
+        "segment": " ",
+        "x": 243.15625,
+        "y": 942.859375,
+        "width": 5.953125
+      },
+      {
+        "segment": "复",
+        "x": 249.09375,
+        "y": 942.859375,
+        "width": 17.015625
+      },
+      {
+        "segment": "核",
+        "x": 266.09375,
+        "y": 942.859375,
+        "width": 17.015625
+      },
+      {
+        "segment": "，",
+        "x": 283.09375,
+        "y": 942.859375,
+        "width": 17.015625
+      },
+      {
+        "segment": "另",
+        "x": 300.09375,
+        "y": 942.859375,
+        "width": 17.015625
+      },
+      {
+        "segment": "保",
+        "x": 317.09375,
+        "y": 942.859375,
+        "width": 17.015625
+      },
+      {
+        "segment": "留",
+        "x": 334.09375,
+        "y": 942.859375,
+        "width": 17.015625
+      },
+      {
+        "segment": "全",
+        "x": 351.09375,
+        "y": 942.859375,
+        "width": 17.015625
+      },
+      {
+        "segment": "角",
+        "x": 20,
+        "y": 974.296875,
+        "width": 17
+      },
+      {
+        "segment": " ",
+        "x": 37,
+        "y": 974.296875,
+        "width": 5.953125
+      },
+      {
+        "segment": "Ａ",
+        "x": 42.9375,
+        "y": 974.296875,
+        "width": 17.015625
+      },
+      {
+        "segment": "Ｂ",
+        "x": 59.9375,
+        "y": 974.296875,
+        "width": 17.015625
+      },
+      {
+        "segment": "Ｃ",
+        "x": 76.9375,
+        "y": 974.296875,
+        "width": 17.015625
+      },
+      {
+        "segment": "、",
+        "x": 93.9375,
+        "y": 974.296875,
+        "width": 17.015625
+      },
+      {
+        "segment": "数",
+        "x": 110.9375,
+        "y": 974.296875,
+        "width": 17.015625
+      },
+      {
+        "segment": "学",
+        "x": 127.9375,
+        "y": 974.296875,
+        "width": 17.015625
+      },
+      {
+        "segment": "符",
+        "x": 144.9375,
+        "y": 974.296875,
+        "width": 17.015625
+      },
+      {
+        "segment": "号",
+        "x": 161.9375,
+        "y": 974.296875,
+        "width": 17.015625
+      },
+      {
+        "segment": " ",
+        "x": 178.9375,
+        "y": 974.296875,
+        "width": 5.96875
+      },
+      {
+        "segment": "Ⅲ",
+        "x": 184.890625,
+        "y": 974.296875,
+        "width": 17.015625
+      },
+      {
+        "segment": "、",
+        "x": 201.890625,
+        "y": 974.296875,
+        "width": 17.015625
+      },
+      {
+        "segment": "Ω",
+        "x": 218.890625,
+        "y": 974.296875,
+        "width": 12.859375
+      },
+      {
+        "segment": "、",
+        "x": 231.734375,
+        "y": 974.296875,
+        "width": 17.015625
+      },
+      {
+        "segment": "√",
+        "x": 248.734375,
+        "y": 974.296875,
+        "width": 10.890625
+      },
+      {
+        "segment": "，",
+        "x": 259.609375,
+        "y": 974.296875,
+        "width": 17.015625
+      },
+      {
+        "segment": "以",
+        "x": 276.609375,
+        "y": 974.296875,
+        "width": 17.015625
+      },
+      {
+        "segment": "及",
+        "x": 293.609375,
+        "y": 974.296875,
+        "width": 17.015625
+      },
+      {
+        "segment": " ",
+        "x": 310.609375,
+        "y": 974.296875,
+        "width": 5.96875
+      },
+      {
+        "segment": "𠮷",
+        "x": 316.5625,
+        "y": 974.296875,
+        "width": 17.015625
+      },
+      {
+        "segment": "野",
+        "x": 333.5625,
+        "y": 974.296875,
+        "width": 17.015625
+      },
+      {
+        "segment": " ",
+        "x": 350.5625,
+        "y": 974.296875,
+        "width": 5.953125
+      },
+      {
+        "segment": "/",
+        "x": 356.5,
+        "y": 974.296875,
+        "width": 5.96875
+      },
+      {
+        "segment": " ",
+        "x": 362.453125,
+        "y": 974.296875,
+        "width": 0
+      },
+      {
+        "segment": "臺",
+        "x": 20,
+        "y": 1005.734375,
+        "width": 17
+      },
+      {
+        "segment": "灣",
+        "x": 37,
+        "y": 1005.734375,
+        "width": 17
+      },
+      {
+        "segment": "两",
+        "x": 54,
+        "y": 1005.734375,
+        "width": 17
+      },
+      {
+        "segment": "种",
+        "x": 71,
+        "y": 1005.734375,
+        "width": 17
+      },
+      {
+        "segment": "地",
+        "x": 88,
+        "y": 1005.734375,
+        "width": 17
+      },
+      {
+        "segment": "名",
+        "x": 105,
+        "y": 1005.734375,
+        "width": 17
+      },
+      {
+        "segment": "拼",
+        "x": 122,
+        "y": 1005.734375,
+        "width": 17
+      },
+      {
+        "segment": "写",
+        "x": 139,
+        "y": 1005.734375,
+        "width": 17
+      },
+      {
+        "segment": "。",
+        "x": 156,
+        "y": 1005.734375,
+        "width": 17
+      }
+    ],
+    "screenshot": "mobile-light-rare.png"
+  },
+  {
+    "device": "mobile",
+    "colorScheme": "light",
+    "role": "search",
+    "layout": {
+      "overflow": 0,
+      "height": 3717,
+      "boxes": {
+        ".brand": {
+          "width": 103.6875,
+          "height": 44.390625,
+          "top": 17.515625,
+          "family": "\"Day Reading\", \"PingFang SC\", \"Microsoft YaHei\", serif",
+          "size": "24px",
+          "lineHeight": "44.4px"
+        },
+        "h1": {
+          "width": 1,
+          "height": 1,
+          "top": 100.4375,
+          "family": "\"Day Reading\", \"PingFang SC\", \"Microsoft YaHei\", serif",
+          "size": "29px",
+          "lineHeight": "40.6px"
+        },
+        "#search-results a[href=\"/posts/m62-estuary/\"]": {
+          "width": 340,
+          "height": 123.984375,
+          "top": 163,
+          "family": "\"Day Reading\", \"PingFang SC\", \"Microsoft YaHei\", serif",
+          "size": "16px",
+          "lineHeight": "25.6px"
+        }
+      }
+    },
+    "fonts": {
+      "header a[href=\"/\"]": [
+        {
+          "familyName": "霞鶩文楷",
+          "postScriptName": "LXGWWenKai-Regular",
+          "isCustomFont": true,
+          "glyphCount": 4
+        }
+      ],
+      "h1": [
+        {
+          "familyName": "霞鶩文楷",
+          "postScriptName": "LXGWWenKai-Regular",
+          "isCustomFont": true,
+          "glyphCount": 4
+        }
+      ]
+    },
+    "extra": [
+      {
+        "familyName": "霞鶩文楷",
+        "postScriptName": "LXGWWenKai-Regular",
+        "isCustomFont": true,
+        "glyphCount": 39
+      }
+    ],
+    "screenshot": "mobile-light-search.png"
+  },
+  {
+    "device": "mobile",
+    "colorScheme": "dark",
+    "role": "cards",
+    "layout": {
+      "overflow": 0,
+      "height": 3717,
+      "boxes": {
+        ".brand": {
+          "width": 103.6875,
+          "height": 44.390625,
+          "top": 17.515625,
+          "family": "\"Day Reading\", \"PingFang SC\", \"Microsoft YaHei\", serif",
+          "size": "24px",
+          "lineHeight": "44.4px"
+        },
+        "h1": {
+          "width": 1,
+          "height": 1,
+          "top": 100.4375,
+          "family": "\"Day Reading\", \"PingFang SC\", \"Microsoft YaHei\", serif",
+          "size": "29px",
+          "lineHeight": "40.6px"
+        }
+      }
+    },
+    "fonts": {
+      "header a[href=\"/\"]": [
+        {
+          "familyName": "霞鶩文楷",
+          "postScriptName": "LXGWWenKai-Regular",
+          "isCustomFont": true,
+          "glyphCount": 4
+        }
+      ],
+      "h1": [
+        {
+          "familyName": "霞鶩文楷",
+          "postScriptName": "LXGWWenKai-Regular",
+          "isCustomFont": true,
+          "glyphCount": 4
+        }
+      ]
+    },
+    "extra": [],
+    "screenshot": "mobile-dark-cards.png"
+  },
+  {
+    "device": "mobile",
+    "colorScheme": "dark",
+    "role": "tech",
+    "layout": {
+      "overflow": 0,
+      "height": 4287,
+      "boxes": {
+        ".brand": {
+          "width": 103.6875,
+          "height": 44.390625,
+          "top": 17.515625,
+          "family": "\"Day Reading\", \"PingFang SC\", \"Microsoft YaHei\", serif",
+          "size": "24px",
+          "lineHeight": "44.4px"
+        },
+        "h1": {
+          "width": 350,
+          "height": 81.1875,
+          "top": 164.4375,
+          "family": "\"Day Reading\", \"PingFang SC\", \"Microsoft YaHei\", serif",
+          "size": "29px",
+          "lineHeight": "40.6px"
+        },
+        ".prose p": {
+          "width": 350,
+          "height": 157.1875,
+          "top": 294.625,
+          "family": "\"Day Reading\", \"PingFang SC\", \"Microsoft YaHei\", serif",
+          "size": "17px",
+          "lineHeight": "31.45px"
+        },
+        ".prose pre": {
+          "width": 350,
+          "height": 52.71875,
+          "top": 1263.640625,
+          "family": "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
+          "size": "14.45px",
+          "lineHeight": "23.8425px"
+        },
+        ".prose p:nth-of-type(2)": {
+          "width": 350,
+          "height": 188.625,
+          "top": 530.4375,
+          "family": "\"Day Reading\", \"PingFang SC\", \"Microsoft YaHei\", serif",
+          "size": "17px",
+          "lineHeight": "31.45px"
+        }
+      }
+    },
+    "fonts": {
+      "header a[href=\"/\"]": [
+        {
+          "familyName": "霞鶩文楷",
+          "postScriptName": "LXGWWenKai-Regular",
+          "isCustomFont": true,
+          "glyphCount": 4
+        }
+      ],
+      "h1": [
+        {
+          "familyName": "霞鶩文楷",
+          "postScriptName": "LXGWWenKai-Regular",
+          "isCustomFont": true,
+          "glyphCount": 22
+        }
+      ],
+      ".prose p": [
+        {
+          "familyName": "霞鶩文楷",
+          "postScriptName": "LXGWWenKai-Regular",
+          "isCustomFont": true,
+          "glyphCount": 97
+        }
+      ],
+      "article pre code": []
+    },
+    "extra": [
+      {
+        "familyName": "霞鶩文楷",
+        "postScriptName": "LXGWWenKai-Regular",
+        "isCustomFont": true,
+        "glyphCount": 120
+      }
+    ],
+    "screenshot": "mobile-dark-tech.png"
+  },
+  {
+    "device": "mobile",
+    "colorScheme": "dark",
+    "role": "rare",
+    "layout": {
+      "overflow": 0,
+      "height": 1792,
+      "boxes": {
+        ".brand": {
+          "width": 103.6875,
+          "height": 44.390625,
+          "top": 17.515625,
+          "family": "\"Day Reading\", \"PingFang SC\", \"Microsoft YaHei\", serif",
+          "size": "24px",
+          "lineHeight": "44.4px"
+        },
+        "h1": {
+          "width": 350,
+          "height": 40.59375,
+          "top": 164.4375,
+          "family": "\"Day Reading\", \"PingFang SC\", \"Microsoft YaHei\", serif",
+          "size": "29px",
+          "lineHeight": "40.6px"
+        },
+        ".prose p": {
+          "width": 350,
+          "height": 188.625,
+          "top": 308.65625,
+          "family": "\"Day Reading\", \"PingFang SC\", \"Microsoft YaHei\", serif",
+          "size": "17px",
+          "lineHeight": "31.45px"
+        },
+        ".prose pre": {
+          "width": 350,
+          "height": 76.5625,
+          "top": 1463.109375,
+          "family": "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
+          "size": "14.45px",
+          "lineHeight": "23.8425px"
+        },
+        ".prose p:nth-of-type(2)": {
+          "width": 350,
+          "height": 220.0625,
+          "top": 513.421875,
+          "family": "\"Day Reading\", \"PingFang SC\", \"Microsoft YaHei\", serif",
+          "size": "17px",
+          "lineHeight": "31.45px"
+        }
+      }
+    },
+    "fonts": {
+      "header a[href=\"/\"]": [
+        {
+          "familyName": "霞鶩文楷",
+          "postScriptName": "LXGWWenKai-Regular",
+          "isCustomFont": true,
+          "glyphCount": 4
+        }
+      ],
+      "h1": [
+        {
+          "familyName": "霞鶩文楷",
+          "postScriptName": "LXGWWenKai-Regular",
+          "isCustomFont": true,
+          "glyphCount": 8
+        }
+      ],
+      ".prose p": [
+        {
+          "familyName": "霞鶩文楷",
+          "postScriptName": "LXGWWenKai-Regular",
+          "isCustomFont": true,
+          "glyphCount": 117
+        }
+      ],
+      "article pre code": []
+    },
+    "extra": [
+      {
+        "familyName": "霞鶩文楷",
+        "postScriptName": "LXGWWenKai-Regular",
+        "isCustomFont": true,
+        "glyphCount": 138
+      }
+    ],
+    "graphemes": [
+      {
+        "segment": "样",
+        "x": 20,
+        "y": 817.109375,
+        "width": 17
+      },
+      {
+        "segment": "方",
+        "x": 37,
+        "y": 817.109375,
+        "width": 17
+      },
+      {
+        "segment": " ",
+        "x": 54,
+        "y": 817.109375,
+        "width": 5.953125
+      },
+      {
+        "segment": "A",
+        "x": 59.9375,
+        "y": 817.109375,
+        "width": 11.75
+      },
+      {
+        "segment": "（",
+        "x": 71.671875,
+        "y": 817.109375,
+        "width": 17.015625
+      },
+      {
+        "segment": "1",
+        "x": 88.671875,
+        "y": 817.109375,
+        "width": 10.21875
+      },
+      {
+        "segment": "8",
+        "x": 98.875,
+        "y": 817.109375,
+        "width": 10.21875
+      },
+      {
+        "segment": ".",
+        "x": 109.078125,
+        "y": 817.109375,
+        "width": 5.953125
+      },
+      {
+        "segment": "4",
+        "x": 115.015625,
+        "y": 817.109375,
+        "width": 10.21875
+      },
+      {
+        "segment": " ",
+        "x": 125.21875,
+        "y": 817.109375,
+        "width": 5.96875
+      },
+      {
+        "segment": "m",
+        "x": 131.171875,
+        "y": 817.109375,
+        "width": 13.890625
+      },
+      {
+        "segment": "²",
+        "x": 145.046875,
+        "y": 817.109375,
+        "width": 6.46875
+      },
+      {
+        "segment": "）",
+        "x": 151.5,
+        "y": 817.109375,
+        "width": 17.015625
+      },
+      {
+        "segment": "表",
+        "x": 168.5,
+        "y": 817.109375,
+        "width": 17.015625
+      },
+      {
+        "segment": "层",
+        "x": 185.5,
+        "y": 817.109375,
+        "width": 17.015625
+      },
+      {
+        "segment": "偏",
+        "x": 202.5,
+        "y": 817.109375,
+        "width": 17.015625
+      },
+      {
+        "segment": "咸",
+        "x": 219.5,
+        "y": 817.109375,
+        "width": 17.015625
+      },
+      {
+        "segment": "，",
+        "x": 236.5,
+        "y": 817.109375,
+        "width": 17.015625
+      },
+      {
+        "segment": "表",
+        "x": 253.5,
+        "y": 817.109375,
+        "width": 17.015625
+      },
+      {
+        "segment": "中",
+        "x": 270.5,
+        "y": 817.109375,
+        "width": 17.015625
+      },
+      {
+        "segment": "用",
+        "x": 287.5,
+        "y": 817.109375,
+        "width": 17.015625
+      },
+      {
+        "segment": " ",
+        "x": 304.5,
+        "y": 817.109375,
+        "width": 5.96875
+      },
+      {
+        "segment": "‰",
+        "x": 310.453125,
+        "y": 817.109375,
+        "width": 17.015625
+      },
+      {
+        "segment": " ",
+        "x": 327.453125,
+        "y": 817.109375,
+        "width": 5.96875
+      },
+      {
+        "segment": "表",
+        "x": 333.40625,
+        "y": 817.109375,
+        "width": 17.015625
+      },
+      {
+        "segment": "示",
+        "x": 350.40625,
+        "y": 817.109375,
+        "width": 17.015625
+      },
+      {
+        "segment": "盐",
+        "x": 20,
+        "y": 848.546875,
+        "width": 17
+      },
+      {
+        "segment": "度",
+        "x": 37,
+        "y": 848.546875,
+        "width": 17
+      },
+      {
+        "segment": "。",
+        "x": 54,
+        "y": 848.546875,
+        "width": 17
+      },
+      {
+        "segment": "第",
+        "x": 71,
+        "y": 848.546875,
+        "width": 17
+      },
+      {
+        "segment": "二",
+        "x": 88,
+        "y": 848.546875,
+        "width": 17
+      },
+      {
+        "segment": "粒",
+        "x": 105,
+        "y": 848.546875,
+        "width": 17
+      },
+      {
+        "segment": "测",
+        "x": 122,
+        "y": 848.546875,
+        "width": 17
+      },
+      {
+        "segment": "站",
+        "x": 139,
+        "y": 848.546875,
+        "width": 17
+      },
+      {
+        "segment": "靠",
+        "x": 156,
+        "y": 848.546875,
+        "width": 17
+      },
+      {
+        "segment": "近",
+        "x": 173,
+        "y": 848.546875,
+        "width": 17
+      },
+      {
+        "segment": "排",
+        "x": 190,
+        "y": 848.546875,
+        "width": 17
+      },
+      {
+        "segment": "水",
+        "x": 207,
+        "y": 848.546875,
+        "width": 17
+      },
+      {
+        "segment": "渠",
+        "x": 224,
+        "y": 848.546875,
+        "width": 17
+      },
+      {
+        "segment": "，",
+        "x": 241,
+        "y": 848.546875,
+        "width": 17
+      },
+      {
+        "segment": "记",
+        "x": 258,
+        "y": 848.546875,
+        "width": 17
+      },
+      {
+        "segment": "录",
+        "x": 275,
+        "y": 848.546875,
+        "width": 17
+      },
+      {
+        "segment": "时",
+        "x": 292,
+        "y": 848.546875,
+        "width": 17
+      },
+      {
+        "segment": "间",
+        "x": 309,
+        "y": 848.546875,
+        "width": 17
+      },
+      {
+        "segment": "是",
+        "x": 326,
+        "y": 848.546875,
+        "width": 17
+      },
+      {
+        "segment": " ",
+        "x": 343,
+        "y": 848.546875,
+        "width": 0
+      },
+      {
+        "segment": "0",
+        "x": 20,
+        "y": 879.984375,
+        "width": 10.203125
+      },
+      {
+        "segment": "6",
+        "x": 30.1875,
+        "y": 879.984375,
+        "width": 10.21875
+      },
+      {
+        "segment": ":",
+        "x": 40.390625,
+        "y": 879.984375,
+        "width": 5.96875
+      },
+      {
+        "segment": "3",
+        "x": 46.34375,
+        "y": 879.984375,
+        "width": 10.21875
+      },
+      {
+        "segment": "5",
+        "x": 56.546875,
+        "y": 879.984375,
+        "width": 10.203125
+      },
+      {
+        "segment": " ",
+        "x": 66.734375,
+        "y": 879.984375,
+        "width": 5.96875
+      },
+      {
+        "segment": "U",
+        "x": 72.6875,
+        "y": 879.984375,
+        "width": 12.09375
+      },
+      {
+        "segment": "T",
+        "x": 84.765625,
+        "y": 879.984375,
+        "width": 9.828125
+      },
+      {
+        "segment": "C",
+        "x": 94.578125,
+        "y": 879.984375,
+        "width": 11.953125
+      },
+      {
+        "segment": "+",
+        "x": 106.515625,
+        "y": 879.984375,
+        "width": 10.21875
+      },
+      {
+        "segment": "8",
+        "x": 116.71875,
+        "y": 879.984375,
+        "width": 10.21875
+      },
+      {
+        "segment": "。",
+        "x": 126.921875,
+        "y": 879.984375,
+        "width": 17.015625
+      },
+      {
+        "segment": "本",
+        "x": 143.921875,
+        "y": 879.984375,
+        "width": 17.015625
+      },
+      {
+        "segment": "地",
+        "x": 160.921875,
+        "y": 879.984375,
+        "width": 17.015625
+      },
+      {
+        "segment": "读",
+        "x": 177.921875,
+        "y": 879.984375,
+        "width": 17.015625
+      },
+      {
+        "segment": "数",
+        "x": 194.921875,
+        "y": 879.984375,
+        "width": 17.015625
+      },
+      {
+        "segment": "转",
+        "x": 211.921875,
+        "y": 879.984375,
+        "width": 17.015625
+      },
+      {
+        "segment": "换",
+        "x": 228.921875,
+        "y": 879.984375,
+        "width": 17.015625
+      },
+      {
+        "segment": "成",
+        "x": 245.921875,
+        "y": 879.984375,
+        "width": 17.015625
+      },
+      {
+        "segment": " ",
+        "x": 262.921875,
+        "y": 879.984375,
+        "width": 5.96875
+      },
+      {
+        "segment": "G",
+        "x": 268.875,
+        "y": 879.984375,
+        "width": 12.796875
+      },
+      {
+        "segment": "e",
+        "x": 281.65625,
+        "y": 879.984375,
+        "width": 9.25
+      },
+      {
+        "segment": "o",
+        "x": 290.890625,
+        "y": 879.984375,
+        "width": 9.5625
+      },
+      {
+        "segment": "J",
+        "x": 300.4375,
+        "y": 879.984375,
+        "width": 8.390625
+      },
+      {
+        "segment": "S",
+        "x": 308.8125,
+        "y": 879.984375,
+        "width": 10.5
+      },
+      {
+        "segment": "O",
+        "x": 319.296875,
+        "y": 879.984375,
+        "width": 12.671875
+      },
+      {
+        "segment": "N",
+        "x": 331.953125,
+        "y": 879.984375,
+        "width": 12.5625
+      },
+      {
+        "segment": " ",
+        "x": 344.5,
+        "y": 879.984375,
+        "width": 5.96875
+      },
+      {
+        "segment": "后",
+        "x": 350.453125,
+        "y": 879.984375,
+        "width": 17.015625
+      },
+      {
+        "segment": "写",
+        "x": 20,
+        "y": 911.421875,
+        "width": 17
+      },
+      {
+        "segment": "入",
+        "x": 37,
+        "y": 911.421875,
+        "width": 17
+      },
+      {
+        "segment": "独",
+        "x": 54,
+        "y": 911.421875,
+        "width": 17
+      },
+      {
+        "segment": "立",
+        "x": 71,
+        "y": 911.421875,
+        "width": 17
+      },
+      {
+        "segment": "校",
+        "x": 88,
+        "y": 911.421875,
+        "width": 17
+      },
+      {
+        "segment": "验",
+        "x": 105,
+        "y": 911.421875,
+        "width": 17
+      },
+      {
+        "segment": "脚",
+        "x": 122,
+        "y": 911.421875,
+        "width": 17
+      },
+      {
+        "segment": "本",
+        "x": 139,
+        "y": 911.421875,
+        "width": 17
+      },
+      {
+        "segment": "。",
+        "x": 156,
+        "y": 911.421875,
+        "width": 17
+      },
+      {
+        "segment": "英",
+        "x": 173,
+        "y": 911.421875,
+        "width": 17
+      },
+      {
+        "segment": "法",
+        "x": 190,
+        "y": 911.421875,
+        "width": 17
+      },
+      {
+        "segment": "文",
+        "x": 207,
+        "y": 911.421875,
+        "width": 17
+      },
+      {
+        "segment": "混",
+        "x": 224,
+        "y": 911.421875,
+        "width": 17
+      },
+      {
+        "segment": "排",
+        "x": 241,
+        "y": 911.421875,
+        "width": 17
+      },
+      {
+        "segment": "用",
+        "x": 258,
+        "y": 911.421875,
+        "width": 17
+      },
+      {
+        "segment": " ",
+        "x": 275,
+        "y": 911.421875,
+        "width": 5.953125
+      },
+      {
+        "segment": "c",
+        "x": 280.9375,
+        "y": 911.421875,
+        "width": 9.03125
+      },
+      {
+        "segment": "a",
+        "x": 289.953125,
+        "y": 911.421875,
+        "width": 9.796875
+      },
+      {
+        "segment": "f",
+        "x": 299.734375,
+        "y": 911.421875,
+        "width": 6.296875
+      },
+      {
+        "segment": "é",
+        "x": 306.015625,
+        "y": 911.421875,
+        "width": 9.25
+      },
+      {
+        "segment": "、",
+        "x": 315.25,
+        "y": 911.421875,
+        "width": 17.015625
+      },
+      {
+        "segment": "r",
+        "x": 20,
+        "y": 942.859375,
+        "width": 7.3125
+      },
+      {
+        "segment": "é",
+        "x": 27.296875,
+        "y": 942.859375,
+        "width": 9.25
+      },
+      {
+        "segment": "s",
+        "x": 36.53125,
+        "y": 942.859375,
+        "width": 8.6875
+      },
+      {
+        "segment": "u",
+        "x": 45.203125,
+        "y": 942.859375,
+        "width": 10.046875
+      },
+      {
+        "segment": "m",
+        "x": 55.234375,
+        "y": 942.859375,
+        "width": 13.890625
+      },
+      {
+        "segment": "é",
+        "x": 69.109375,
+        "y": 942.859375,
+        "width": 9.25
+      },
+      {
+        "segment": "、",
+        "x": 78.34375,
+        "y": 942.859375,
+        "width": 17.015625
+      },
+      {
+        "segment": "Å",
+        "x": 95.34375,
+        "y": 942.859375,
+        "width": 11.734375
+      },
+      {
+        "segment": "n",
+        "x": 107.0625,
+        "y": 942.859375,
+        "width": 10.015625
+      },
+      {
+        "segment": "g",
+        "x": 117.0625,
+        "y": 942.859375,
+        "width": 9.875
+      },
+      {
+        "segment": "s",
+        "x": 126.921875,
+        "y": 942.859375,
+        "width": 8.6875
+      },
+      {
+        "segment": "t",
+        "x": 135.59375,
+        "y": 942.859375,
+        "width": 6.140625
+      },
+      {
+        "segment": "r",
+        "x": 141.71875,
+        "y": 942.859375,
+        "width": 7.3125
+      },
+      {
+        "segment": "ö",
+        "x": 149.015625,
+        "y": 942.859375,
+        "width": 9.578125
+      },
+      {
+        "segment": "m",
+        "x": 158.578125,
+        "y": 942.859375,
+        "width": 13.890625
+      },
+      {
+        "segment": " ",
+        "x": 172.453125,
+        "y": 942.859375,
+        "width": 5.953125
+      },
+      {
+        "segment": "和",
+        "x": 178.390625,
+        "y": 942.859375,
+        "width": 17.015625
+      },
+      {
+        "segment": " ",
+        "x": 195.390625,
+        "y": 942.859375,
+        "width": 5.96875
+      },
+      {
+        "segment": "n",
+        "x": 201.34375,
+        "y": 942.859375,
+        "width": 10.015625
+      },
+      {
+        "segment": "a",
+        "x": 211.34375,
+        "y": 942.859375,
+        "width": 9.796875
+      },
+      {
+        "segment": "ï",
+        "x": 221.125,
+        "y": 942.859375,
+        "width": 4.484375
+      },
+      {
+        "segment": "v",
+        "x": 225.59375,
+        "y": 942.859375,
+        "width": 8.34375
+      },
+      {
+        "segment": "e",
+        "x": 233.921875,
+        "y": 942.859375,
+        "width": 9.25
+      },
+      {
+        "segment": " ",
+        "x": 243.15625,
+        "y": 942.859375,
+        "width": 5.953125
+      },
+      {
+        "segment": "复",
+        "x": 249.09375,
+        "y": 942.859375,
+        "width": 17.015625
+      },
+      {
+        "segment": "核",
+        "x": 266.09375,
+        "y": 942.859375,
+        "width": 17.015625
+      },
+      {
+        "segment": "，",
+        "x": 283.09375,
+        "y": 942.859375,
+        "width": 17.015625
+      },
+      {
+        "segment": "另",
+        "x": 300.09375,
+        "y": 942.859375,
+        "width": 17.015625
+      },
+      {
+        "segment": "保",
+        "x": 317.09375,
+        "y": 942.859375,
+        "width": 17.015625
+      },
+      {
+        "segment": "留",
+        "x": 334.09375,
+        "y": 942.859375,
+        "width": 17.015625
+      },
+      {
+        "segment": "全",
+        "x": 351.09375,
+        "y": 942.859375,
+        "width": 17.015625
+      },
+      {
+        "segment": "角",
+        "x": 20,
+        "y": 974.296875,
+        "width": 17
+      },
+      {
+        "segment": " ",
+        "x": 37,
+        "y": 974.296875,
+        "width": 5.953125
+      },
+      {
+        "segment": "Ａ",
+        "x": 42.9375,
+        "y": 974.296875,
+        "width": 17.015625
+      },
+      {
+        "segment": "Ｂ",
+        "x": 59.9375,
+        "y": 974.296875,
+        "width": 17.015625
+      },
+      {
+        "segment": "Ｃ",
+        "x": 76.9375,
+        "y": 974.296875,
+        "width": 17.015625
+      },
+      {
+        "segment": "、",
+        "x": 93.9375,
+        "y": 974.296875,
+        "width": 17.015625
+      },
+      {
+        "segment": "数",
+        "x": 110.9375,
+        "y": 974.296875,
+        "width": 17.015625
+      },
+      {
+        "segment": "学",
+        "x": 127.9375,
+        "y": 974.296875,
+        "width": 17.015625
+      },
+      {
+        "segment": "符",
+        "x": 144.9375,
+        "y": 974.296875,
+        "width": 17.015625
+      },
+      {
+        "segment": "号",
+        "x": 161.9375,
+        "y": 974.296875,
+        "width": 17.015625
+      },
+      {
+        "segment": " ",
+        "x": 178.9375,
+        "y": 974.296875,
+        "width": 5.96875
+      },
+      {
+        "segment": "Ⅲ",
+        "x": 184.890625,
+        "y": 974.296875,
+        "width": 17.015625
+      },
+      {
+        "segment": "、",
+        "x": 201.890625,
+        "y": 974.296875,
+        "width": 17.015625
+      },
+      {
+        "segment": "Ω",
+        "x": 218.890625,
+        "y": 974.296875,
+        "width": 12.859375
+      },
+      {
+        "segment": "、",
+        "x": 231.734375,
+        "y": 974.296875,
+        "width": 17.015625
+      },
+      {
+        "segment": "√",
+        "x": 248.734375,
+        "y": 974.296875,
+        "width": 10.890625
+      },
+      {
+        "segment": "，",
+        "x": 259.609375,
+        "y": 974.296875,
+        "width": 17.015625
+      },
+      {
+        "segment": "以",
+        "x": 276.609375,
+        "y": 974.296875,
+        "width": 17.015625
+      },
+      {
+        "segment": "及",
+        "x": 293.609375,
+        "y": 974.296875,
+        "width": 17.015625
+      },
+      {
+        "segment": " ",
+        "x": 310.609375,
+        "y": 974.296875,
+        "width": 5.96875
+      },
+      {
+        "segment": "𠮷",
+        "x": 316.5625,
+        "y": 974.296875,
+        "width": 17.015625
+      },
+      {
+        "segment": "野",
+        "x": 333.5625,
+        "y": 974.296875,
+        "width": 17.015625
+      },
+      {
+        "segment": " ",
+        "x": 350.5625,
+        "y": 974.296875,
+        "width": 5.953125
+      },
+      {
+        "segment": "/",
+        "x": 356.5,
+        "y": 974.296875,
+        "width": 5.96875
+      },
+      {
+        "segment": " ",
+        "x": 362.453125,
+        "y": 974.296875,
+        "width": 0
+      },
+      {
+        "segment": "臺",
+        "x": 20,
+        "y": 1005.734375,
+        "width": 17
+      },
+      {
+        "segment": "灣",
+        "x": 37,
+        "y": 1005.734375,
+        "width": 17
+      },
+      {
+        "segment": "两",
+        "x": 54,
+        "y": 1005.734375,
+        "width": 17
+      },
+      {
+        "segment": "种",
+        "x": 71,
+        "y": 1005.734375,
+        "width": 17
+      },
+      {
+        "segment": "地",
+        "x": 88,
+        "y": 1005.734375,
+        "width": 17
+      },
+      {
+        "segment": "名",
+        "x": 105,
+        "y": 1005.734375,
+        "width": 17
+      },
+      {
+        "segment": "拼",
+        "x": 122,
+        "y": 1005.734375,
+        "width": 17
+      },
+      {
+        "segment": "写",
+        "x": 139,
+        "y": 1005.734375,
+        "width": 17
+      },
+      {
+        "segment": "。",
+        "x": 156,
+        "y": 1005.734375,
+        "width": 17
+      }
+    ],
+    "screenshot": "mobile-dark-rare.png"
+  },
+  {
+    "device": "mobile",
+    "colorScheme": "dark",
+    "role": "search",
+    "layout": {
+      "overflow": 0,
+      "height": 3717,
+      "boxes": {
+        ".brand": {
+          "width": 103.6875,
+          "height": 44.390625,
+          "top": 17.515625,
+          "family": "\"Day Reading\", \"PingFang SC\", \"Microsoft YaHei\", serif",
+          "size": "24px",
+          "lineHeight": "44.4px"
+        },
+        "h1": {
+          "width": 1,
+          "height": 1,
+          "top": 100.4375,
+          "family": "\"Day Reading\", \"PingFang SC\", \"Microsoft YaHei\", serif",
+          "size": "29px",
+          "lineHeight": "40.6px"
+        },
+        "#search-results a[href=\"/posts/m62-estuary/\"]": {
+          "width": 340,
+          "height": 123.984375,
+          "top": 163,
+          "family": "\"Day Reading\", \"PingFang SC\", \"Microsoft YaHei\", serif",
+          "size": "16px",
+          "lineHeight": "25.6px"
+        }
+      }
+    },
+    "fonts": {
+      "header a[href=\"/\"]": [
+        {
+          "familyName": "霞鶩文楷",
+          "postScriptName": "LXGWWenKai-Regular",
+          "isCustomFont": true,
+          "glyphCount": 4
+        }
+      ],
+      "h1": [
+        {
+          "familyName": "霞鶩文楷",
+          "postScriptName": "LXGWWenKai-Regular",
+          "isCustomFont": true,
+          "glyphCount": 4
+        }
+      ]
+    },
+    "extra": [
+      {
+        "familyName": "霞鶩文楷",
+        "postScriptName": "LXGWWenKai-Regular",
+        "isCustomFont": true,
+        "glyphCount": 39
+      }
+    ],
+    "screenshot": "mobile-dark-search.png"
+  }
+]

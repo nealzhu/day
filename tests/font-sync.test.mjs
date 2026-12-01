@@ -6,6 +6,7 @@ import { cardPlaceholderFile, cardPlaceholderKey } from '../scripts/card-placeho
 import { fontCdn, fontManifest, fontPrefix } from '../scripts/font-assets.mjs';
 import { syncMedia } from '../scripts/sync-media.mjs';
 import { fontSmokeAssets, productionOrigin } from '../scripts/verify-font-delivery.mjs';
+import { comments } from '../src/lib/comments.ts';
 
 const fonts = await fontManifest();
 const image = { path: cardPlaceholderFile, key: cardPlaceholderKey, contentType: 'image/webp' };
@@ -70,11 +71,11 @@ function fixture(t, { pageSize = 1000, concurrentKey, failedPut } = {}) {
 
   t.mock.method(globalThis, 'fetch', async (url, { headers }) => {
     assert.ok(url.startsWith(fontCdn + '/'));
-    assert.equal(headers.Origin, productionOrigin);
+    assert.ok([productionOrigin, comments.providerOrigin].includes(headers.Origin));
     const key = new URL(url).pathname.slice(1);
     const object = objects.get(key);
     calls.get.push(key);
-    const status = fault(key, calls.get.length) ?? (object ? 200 : 404);
+    const status = fault(key, calls.get.length, headers.Origin) ?? (object ? 200 : 404);
     if (status !== 200) return new Response(null, { status });
     return new Response(object.Body, { headers: {
       'Content-Type': object.ContentType,
@@ -121,6 +122,26 @@ test('an ordinary post creates its media and checks only CSS and three WOFF2 sub
   assert.deepEqual(f.calls.get, smokeKeys);
   assert.equal(f.calls.list.length, 3);
   assert.deepEqual(f.calls.delete, []);
+});
+
+test('a revision is accepted after all required Origins pass, then uses the usual smoke check', async t => {
+  const f = fixture(t);
+  const options = { additionalOrigins: [comments.providerOrigin] };
+  f.failCdn((_key, _attempt, origin) => origin === comments.providerOrigin ? 404 : undefined);
+  await assert.rejects(f.deploy(options), /HTTP 404/);
+  assert.deepEqual(f.markKeys(), []);
+
+  f.resetCalls();
+  f.failCdn(() => {});
+  await f.deploy(options);
+  const allKeys = fonts.map(asset => asset.key);
+  assert.deepEqual(f.calls.get, [...allKeys, ...allKeys]);
+  assert.equal(f.markKeys().length, 1);
+
+  f.resetCalls();
+  await f.deploy(options);
+  assert.deepEqual(f.calls.put, []);
+  assert.deepEqual(f.calls.get, smokeKeys);
 });
 
 test('a font upgrade gets independent acceptance and preserves historical objects', async t => {

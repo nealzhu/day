@@ -5,6 +5,7 @@ import { DeleteObjectCommand, ListObjectsV2Command, PutObjectCommand, S3Client }
 import { cardPlaceholderFile, cardPlaceholderKey } from './card-placeholder.mjs';
 import { verifyArticles } from './article-files.mjs';
 import { fontCdn, fontManifest, fontPrefix, immutableCache } from './font-assets.mjs';
+import { comments } from '../src/lib/comments.ts';
 import { fontSmokeAssets, fontVerificationPolicy, productionOrigin, verifyFontDelivery } from './verify-font-delivery.mjs';
 import { mediaKey } from './remark-cdn-media.mjs';
 
@@ -96,7 +97,7 @@ function inventoryHash(assets, objects) {
 
 export async function syncMedia({
   client, bucket, media, fonts, versionPrefix = fontPrefix, verifyFonts = false, forceFull = false,
-  cdn = fontCdn, origin = productionOrigin,
+  cdn = fontCdn, origin = productionOrigin, additionalOrigins = [],
 }) {
   const prefix = `${versionPrefix}/`;
   const mediaPrefixes = [...new Set(media.map(({ key }) => key.split('/')[0] + '/'))];
@@ -114,7 +115,8 @@ export async function syncMedia({
   }
 
   // Include the request target and all fields checked by CDN acceptance. Local paths are irrelevant.
-  const manifestHash = digest([cdn, origin, fonts.map(({ key, sha256, size, contentType, cacheControl }) =>
+  const origins = [...new Set([origin, ...additionalOrigins])];
+  const manifestHash = digest([cdn, origins, fonts.map(({ key, sha256, size, contentType, cacheControl }) =>
     [key, sha256, size, contentType, cacheControl])]);
   const markerPrefix = `${prefix}_cdn-acceptance/v${fontVerificationPolicy}/${manifestHash}/`;
   const markerKey = hash => `${markerPrefix}${hash}`;
@@ -148,7 +150,7 @@ export async function syncMedia({
   const verifiedHash = inventoryHash(fonts, inventory);
   if (!verifiedHash) throw new Error('R2 font objects are missing or have unexpected size or metadata after sync');
 
-  await verifyFontDelivery(fonts, cdn, origin);
+  for (const source of origins) await verifyFontDelivery(fonts, cdn, source);
   await phase('R2 font acceptance', async () => {
     if (inventoryHash(fonts, await listFonts()) !== verifiedHash) {
       throw new Error('R2 font inventory changed during CDN verification');
@@ -183,6 +185,7 @@ if (import.meta.main) {
   await syncMedia({
     client, bucket: R2_BUCKET, fonts, media,
     verifyFonts: process.argv.includes('--verify-fonts'),
+    additionalOrigins: [comments.providerOrigin],
     forceFull: process.env.FORCE_FULL_CDN_FONT_CHECK === 'true',
   });
   console.log('R2 media synchronization completed.');

@@ -7,7 +7,7 @@ import test from 'node:test';
 import { preview } from 'astro';
 import { chromium } from 'playwright-core';
 import { cardPlaceholderFile, cardPlaceholderKey } from '../scripts/card-placeholder.mjs';
-import { fontCdn, fontDirectory, fontPrefix } from '../scripts/font-assets.mjs';
+import { fontCdn, fontDirectory, fontPrefix, fontRelease } from '../scripts/font-assets.mjs';
 import { article, copySiteFixture, giscusClientFixture, giscusWidgetFixture, temporaryDirectory } from './fixtures.mjs';
 
 test('production build and browser behaviour', async t => {
@@ -82,7 +82,7 @@ import Site from '../layouts/Site.astro';
     assert.ok(commentTheme.startsWith(`@import url("${fontCdn}/${fontPrefix}/faces.css");`));
     for (const path of files.filter(path => path.endsWith('.html'))) {
       assert.ok((await readFile(join(dist, path), 'utf8')).includes(
-        'href="https://site-cdn.qians.day/fonts/lxgw-wenkai/v1.530/faces.css"'), path);
+        `href="${fontCdn}/${fontPrefix}/faces.css"`), path);
     }
   });
 
@@ -437,8 +437,8 @@ import Site from '../layouts/Site.astro';
 
   await t.test('routes, CDN cover, headings, canonical, RSS and sitemap', async () => {
     const home = await html('index.html');
-    assert.ok(home.includes('href="/fonts/lxgw-wenkai/v1.530/faces.css"'));
-    assert.equal((await readdir(join(dist, 'fonts/lxgw-wenkai/v1.530'))).filter(name => name.endsWith('.woff2')).length, 321);
+    assert.ok(home.includes(`href="/${fontPrefix}/faces.css"`));
+    assert.equal((await readdir(join(dist, fontPrefix))).filter(name => name.endsWith('.woff2')).length, fontRelease.subsets);
     assert.ok(home.includes(cover));
     assert.ok(!home.includes(second));
     const detail = await html('posts/pictured/index.html');

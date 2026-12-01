@@ -5,7 +5,10 @@ import { join, resolve } from 'node:path';
 import { gzipSync } from 'node:zlib';
 import { args, origins, networks, profiles, rolePaths } from './config.mjs';
 
-const options = args({ reports: { type: 'string' } });
+const options = args({ reports: { type: 'string' }, 'local-origin': { type: 'string' } });
+if (options['local-origin'] && !/^http:\/\/(localhost|127\.0\.0\.1):\d+$/.test(options['local-origin'])) {
+  throw new Error('The local override must be an HTTP loopback origin');
+}
 const samples = Number(options.samples);
 if (!Number.isSafeInteger(samples) || samples < 1) throw new Error('samples must be a positive integer');
 const pin = 'lighthouse@13.6.0';
@@ -19,15 +22,17 @@ const cases = [
   ['local', 'mobile', 'shaped', 'life'],
   ['local', 'mobile', 'shaped', 'essay'],
 ];
+if (options['local-origin']) cases.push(['local', 'mobile', 'shaped', 'cards']);
 const filter = new RegExp(options.filter);
 await mkdir(options.out, { recursive: true });
 if (options.reports) await mkdir(options.reports, { recursive: true });
 const tmp = await mkdtemp(join(tmpdir(), 'qians-m6-lighthouse-'));
 try {
   for (const [site, device, network, role] of cases) {
+    if (options['local-origin'] && site !== 'local') continue;
     const key = [site, device, network, role].join('-');
     if (!filter.test(key)) continue;
-    const url = new URL(rolePaths[role], origins[site]).href;
+    const url = new URL(rolePaths[role], options['local-origin'] ?? origins[site]).href;
     const { width, height } = profiles[device];
     const { latency, downloadThroughput, uploadThroughput, cpu } = networks[network];
     for (let sample = 1; sample <= samples; sample++) {

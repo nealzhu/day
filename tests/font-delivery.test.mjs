@@ -30,7 +30,7 @@ test('CDN release gate checks every stylesheet dependency and blocks invalid res
   t.after(() => new Promise(resolve => server.close(resolve)));
   const cdn = 'http://127.0.0.1:' + server.address().port;
   await verifyFontDelivery(assets, cdn, origin);
-  assert.equal(seen.size, 323);
+  assert.equal(seen.size, assets.length);
   for (const [problem, error] of [
     ['missing', /HTTP 404/], ['type', /expected font\/woff2/], ['cors', /Access-Control-Allow-Origin/],
     ['cache', /Cache-Control/], ['bytes', /digest mismatch/], ['redirect', /HTTP 302/],

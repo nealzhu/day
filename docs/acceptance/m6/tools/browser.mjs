@@ -13,19 +13,32 @@ const options = args({
   site: { type: 'string' },
   screenshots: { type: 'string' },
   'start-at': { type: 'string', default: '1' },
+  'local-origin': { type: 'string' },
+  'font-cases': { type: 'boolean' },
+  'font-delay': { type: 'string', default: '1500' },
+  'search-query': { type: 'string', default: '媒体同步' },
 });
 const repeats = Number(options.samples);
 const firstSample = Number(options['start-at']);
-if ([repeats, firstSample].some(n => !Number.isSafeInteger(n) || n < 1)) {
-  throw new Error('samples and start-at must be positive integers');
+const fontDelay = Number(options['font-delay']);
+if ([repeats, firstSample, fontDelay].some(n => !Number.isSafeInteger(n) || n < 1)) {
+  throw new Error('samples, start-at and font-delay must be positive integers');
 }
 if (!['navigation', 'interaction'].includes(options.suite)) throw new Error('Unknown suite');
 if (!Object.hasOwn(origins, options.site)) throw new Error('Pass --site=production or --site=local');
 const filter = new RegExp(options.filter);
 const file = join(options.out, `chrome-${options.site}-${options.suite}.jsonl`);
-const base = origins[options.site];
+if (options['local-origin'] && (options.site !== 'local' || !/^http:\/\/(localhost|127\.0\.0\.1):\d+$/.test(options['local-origin']))) {
+  throw new Error('The local override must be an HTTP loopback origin');
+}
+const base = options['local-origin'] ?? origins[options.site];
+if (options['font-cases']) {
+  if (options.site !== 'local') throw new Error('Font fixtures require an isolated local site');
+  Object.assign(rolePaths, { heldout: '/posts/m62-estuary/', markdown: '/posts/lab-markdown/' });
+  routes.local.push('heldout', 'markdown');
+}
 const goTo = (page, role, origin = base) => page.goto(new URL(rolePaths[role], origin).href, { waitUntil: 'load' });
-const searchQuery = '媒体同步';
+const searchQuery = options['search-query'];
 
 await mkdir(options.out, { recursive: true });
 if (options.screenshots) await mkdir(options.screenshots, { recursive: true });
@@ -38,6 +51,7 @@ try {
     type: 'environment', start: new Date().toISOString(), browser: browser.version(),
     node: process.version, system: process.platform, kernel: release(), hostCPUs: cpus()[0]?.model,
     cores: cpus().length, bytesRAM: totalmem(), headless: true, profiles, networks,
+    origin: base, fontDelay, searchQuery,
     uncached: 'new incognito context per pair, HTTP cache enabled for both visits',
     sha: execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim(),
     branch: execFileSync('git', ['branch', '--show-current'], { encoding: 'utf8' }).trim(),
@@ -161,7 +175,7 @@ async function navigation({ page, cdp, requests, console, device, network, scena
       data, requests: requests.rows.slice(offset), console: console.slice(logOffset) };
     measurements.push(row);
     if (options.screenshots && sample === 1 && cache === 'cold' && network === 'native' &&
-      ['cards', 'list', 'tech', 'life', 'essay'].includes(scenario)) {
+      ['cards', 'list', 'tech', 'life', 'essay', 'heldout', 'markdown'].includes(scenario)) {
       await page.screenshot({ path: join(options.screenshots, `${options.site}-${device}-${scenario}.png`) });
     }
   }
@@ -172,6 +186,7 @@ function interactionNames(site, device) {
   const shared = ['search', 'gallery', 'outline', 'comments', 'cross-article'];
   if (device === 'desktop') shared.push('reading', 'font-fallback');
   if (site === 'production') shared.push('comments-delayed-failure');
+  if (options['font-cases']) shared.push('font-upgrade');
   return shared;
 }
 
@@ -201,7 +216,7 @@ async function interaction({ context, page, cdp, requests, console, device, netw
   const commentFixture = local && scenario === 'comments';
   const pictured = local ? 'life' : 'pictured';
   const textRole = local ? 'tech' : 'unpictured';
-  const role = scenario === 'search' ? 'cards'
+  const role = ['search', 'font-upgrade'].includes(scenario) ? 'cards'
     : scenario === 'comments' && local ? 'tech'
     : ['cross-article', 'gallery', 'comments', 'comments-delayed-failure'].includes(scenario) ? pictured
     : local ? 'tech' : 'pictured';
@@ -215,7 +230,7 @@ async function interaction({ context, page, cdp, requests, console, device, netw
   if (commentFixture) await isolateComments(context);
   if (scenario === 'font-fallback') {
     await context.route(/\.woff2$/, async route => {
-      await new Promise(resolve => setTimeout(resolve, 1500));
+      await new Promise(resolve => setTimeout(resolve, fontDelay));
       await route.continue();
     });
   }
@@ -228,6 +243,8 @@ async function interaction({ context, page, cdp, requests, console, device, netw
     await page.waitForFunction(() => performance.getEntriesByName('first-contentful-paint').length > 0);
     fallback = { at: await page.evaluate(() => performance.now()), fonts: await renderedFonts(cdp) };
     await page.waitForLoadState('load');
+  } else if (scenario === 'font-upgrade') {
+    await page.goto(new URL('/?font=baseline', base).href, { waitUntil: 'load' });
   } else {
     await goTo(page, role, commentFixture ? origins.production : base);
   }
@@ -239,6 +256,15 @@ async function interaction({ context, page, cdp, requests, console, device, netw
   }));
 
   switch (scenario) {
+    case 'font-upgrade':
+      for (const name of ['first-visit-after-upgrade', 'repeat-reload']) {
+        requests.phase(name);
+        const beforeNext = await getJS(cdp);
+        if (name === 'first-visit-after-upgrade') await goTo(page, 'cards');
+        else await page.reload({ waitUntil: 'load' });
+        steps.push({ name, next: await samplePage(page, cdp, beforeNext) });
+      }
+      break;
     case 'search':
       steps.push(await phase('open-search', async () => {
         const wasm = context.waitForEvent('response', {

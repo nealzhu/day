@@ -3,17 +3,14 @@ import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { copyFile, cp, mkdir, mkdtemp, readFile, readdir, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { join, resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { preview } from 'astro';
 import { cardPlaceholderFile, cardPlaceholderKey } from '../../scripts/card-placeholder.mjs';
 import { article, copySiteFixture } from '../../tests/fixtures.mjs';
 
-const project = await mkdtemp(join(tmpdir(), 'qians-m42-'));
-const posts = join(project, 'src/content/posts');
-const samples = 'labs/typography/src/samples';
-
-try {
-  await copySiteFixture(project);
+async function addSamples(posts) {
+  const samples = 'labs/typography/src/samples';
   await cp('docs/m4.2/samples', posts, { recursive: true, dereference: true });
   await article(posts, 'lab-essay', {
     title: '街角的钟表店', category: undefined, publishedAt: '2026-11-18',
@@ -39,7 +36,13 @@ try {
     title: '杯沿与猫眼里的光', category: undefined, publishedAt: '2026-11-23',
     description: '午后的两张照片，记下杯沿的白光与猫眼里的倒影。',
   }, life.replaceAll('<p>', '\n').replaceAll('</p>', '\n'));
+}
 
+export async function buildSamplePreview(project, { samples = true, extraPosts } = {}) {
+  const posts = join(project, 'src/content/posts');
+  await copySiteFixture(project);
+  if (samples) await addSamples(posts);
+  if (extraPosts) await cp(extraPosts, posts, { recursive: true });
   execFileSync(process.execPath, [join(project, 'scripts/build-preview.mjs')], {
     cwd: project, env: { ...process.env, MEDIA_BASE_URL: '/' }, stdio: 'inherit',
   });
@@ -48,12 +51,19 @@ try {
     if (files.includes('assets')) await cp(join(posts, id, 'assets'), join(project, 'dist/posts', id), { recursive: true });
   }
   await cp(cardPlaceholderFile, join(project, 'dist', cardPlaceholderKey));
-  const server = await preview({ root: project, server: { host: '127.0.0.1', port: 4632 } });
-  await new Promise(resolve => {
-    process.once('SIGINT', resolve);
-    process.once('SIGTERM', resolve);
-  });
-  await server.stop();
-} finally {
-  await rm(project, { recursive: true, force: true });
+}
+
+if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.meta.url) {
+  const project = await mkdtemp(join(tmpdir(), 'qians-m42-'));
+  try {
+    await buildSamplePreview(project);
+    const server = await preview({ root: project, server: { host: '127.0.0.1', port: 4632 } });
+    await new Promise(resolve => {
+      process.once('SIGINT', resolve);
+      process.once('SIGTERM', resolve);
+    });
+    await server.stop();
+  } finally {
+    await rm(project, { recursive: true, force: true });
+  }
 }

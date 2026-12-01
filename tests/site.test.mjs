@@ -7,7 +7,7 @@ import test from 'node:test';
 import { preview } from 'astro';
 import { chromium } from 'playwright-core';
 import { cardPlaceholderFile, cardPlaceholderKey } from '../scripts/card-placeholder.mjs';
-import { fontCdn, fontDirectory, fontPrefix } from '../scripts/font-assets.mjs';
+import { fontCdn, fontDirectory, fontPrefix, fontRelease } from '../scripts/font-assets.mjs';
 import { article, copySiteFixture, giscusClientFixture, giscusWidgetFixture, temporaryDirectory } from './fixtures.mjs';
 
 test('production build and browser behaviour', async t => {
@@ -82,7 +82,7 @@ import Site from '../layouts/Site.astro';
     assert.ok(commentTheme.startsWith(`@import url("${fontCdn}/${fontPrefix}/faces.css");`));
     for (const path of files.filter(path => path.endsWith('.html'))) {
       assert.ok((await readFile(join(dist, path), 'utf8')).includes(
-        'href="https://site-cdn.qians.day/fonts/lxgw-wenkai/v1.530/faces.css"'), path);
+        `href="${fontCdn}/${fontPrefix}/faces.css"`), path);
     }
   });
 
@@ -131,6 +131,7 @@ import Site from '../layouts/Site.astro';
     });
 
     await reader.goto(`${site}/posts/pictured/`);
+    await reader.evaluate(async () => { await document.fonts.ready; });
     const comments = reader.getByRole('region', { name: '欢迎留下你的想法' });
     const frame = comments.locator('iframe');
     const heading = comments.locator('#comments-heading');
@@ -144,6 +145,7 @@ import Site from '../layouts/Site.astro';
     await reader.keyboard.press('i');
     await reader.keyboard.press('End');
     assert.ok(await comments.isHidden());
+    await reader.waitForFunction(() => scrollY + innerHeight >= document.documentElement.scrollHeight - 1);
     assert.equal(requests.length, 0);
     await reader.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
     await reader.keyboard.press('i');
@@ -204,6 +206,17 @@ import Site from '../layouts/Site.astro';
     await widget.locator('.gsc-reactions-count').waitFor({ state: 'hidden' });
     assert.equal(await widget.locator('.gsc-comments-count').isVisible(), false);
     assert.equal(await widget.locator('.gsc-comment-box-tabs').isVisible(), false);
+    const selectedSort = widget.locator('.gsc-right-header [aria-current=true] button');
+    const otherSort = widget.locator('.gsc-right-header [aria-current=false] button');
+    const background = button => button.evaluate(el => getComputedStyle(el).backgroundColor);
+    const selectedBackground = await background(selectedSort);
+    await selectedSort.hover();
+    assert.equal(await background(selectedSort), selectedBackground);
+    const otherBackground = await background(otherSort);
+    await otherSort.hover();
+    assert.notEqual(await background(otherSort), otherBackground);
+    const [earliest, latest] = await Promise.all([selectedSort.boundingBox(), otherSort.boundingBox()]);
+    assert.ok(latest.x - (earliest.x + earliest.width) <= 6);
     assert.equal(await widget.locator('.gsc-comment-box-textarea').getAttribute('placeholder'), '登录后可发表评论');
     for (const selector of ['.gsc-comment-content', '.gsc-reply-content', '.gsc-comment-box-textarea']) {
       const text = widget.locator(selector).first();
@@ -235,6 +248,8 @@ import Site from '../layouts/Site.astro';
     assert.ok(await widget.locator('.gsc-comment-author-avatar img').first().isVisible());
     assert.ok(await widget.locator('.gsc-reply-author-avatar img').isVisible());
     assert.equal(await widget.locator('.gsc-reply-author').evaluate(author => getComputedStyle(author, '::after').content), '"作者"');
+    assert.ok(await widget.getByText('所有者', { exact: true }).isHidden());
+    assert.ok(await widget.getByText('贡献者', { exact: true }).first().isVisible());
     assert.equal(await widget.locator('.gsc-reply').evaluate(reply => getComputedStyle(reply).borderInlineStartWidth), '0px');
     assert.equal(await widget.locator('.gsc-reply-footer').evaluate(footer => getComputedStyle(footer).marginBlockStart), '8px');
     assert.ok(await widget.locator('.gsc-upvote-button').first().isDisabled());
@@ -292,10 +307,12 @@ import Site from '../layouts/Site.astro';
     assert.equal(await sort.evaluate(item => getComputedStyle(item).borderColor), 'rgba(0, 0, 0, 0)');
     const threadedComment = widget.locator('.gsc-comment').filter({ has: widget.locator('.gsc-reply') });
     const upvote = threadedComment.locator('.gsc-upvote-button.has-reacted');
-    assert.deepEqual(await upvote.evaluate(button => [
-      getComputedStyle(button).backgroundColor,
-      new DOMMatrix(getComputedStyle(button, '::before').transform).m42,
-    ]), ['rgba(0, 0, 0, 0)', 1]);
+    assert.equal(await background(upvote), 'rgba(0, 0, 0, 0)');
+    assert.ok(await upvote.evaluate(button => {
+      const center = el => { const { top, height } = el.getBoundingClientRect(); return top + height / 2; };
+      return getComputedStyle(button, '::before').transform === 'none'
+        && Math.abs(center(button) - center(button.nextElementSibling.querySelector('summary'))) < 1;
+    }));
     const replyLayout = await threadedComment.locator('.gsc-reply-box > button').evaluate(button => {
       const comment = button.closest('.gsc-comment');
       const op = button.getBoundingClientRect();
@@ -328,6 +345,11 @@ import Site from '../layouts/Site.astro';
     assert.equal(await topInput.evaluate(input => getComputedStyle(input).borderTopWidth), '0px');
     assert.match(await editor.locator('.gsc-comment-box-write').evaluate(write => getComputedStyle(write, '::before').content), /说说你的想法吧/);
     assert.match(await topPublish.evaluate(button => getComputedStyle(button, '::after').content), /发布/);
+    assert.ok(await topPublish.evaluate(button => {
+      const style = getComputedStyle(button);
+      return style.display === 'flex' && style.alignItems === 'center'
+        && style.paddingBlockStart === style.paddingBlockEnd;
+    }));
     await topInput.fill('   ');
     assert.ok(await topPublish.isDisabled());
     await topInput.fill('这是一条隔离预览中的一级留言。');
@@ -415,8 +437,8 @@ import Site from '../layouts/Site.astro';
 
   await t.test('routes, CDN cover, headings, canonical, RSS and sitemap', async () => {
     const home = await html('index.html');
-    assert.ok(home.includes('href="/fonts/lxgw-wenkai/v1.530/faces.css"'));
-    assert.equal((await readdir(join(dist, 'fonts/lxgw-wenkai/v1.530'))).filter(name => name.endsWith('.woff2')).length, 321);
+    assert.ok(home.includes(`href="/${fontPrefix}/faces.css"`));
+    assert.equal((await readdir(join(dist, fontPrefix))).filter(name => name.endsWith('.woff2')).length, fontRelease.subsets);
     assert.ok(home.includes(cover));
     assert.ok(!home.includes(second));
     const detail = await html('posts/pictured/index.html');

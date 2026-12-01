@@ -1,0 +1,66 @@
+{
+  "upstream": {
+    "cmap": 46926,
+    "variationSequences": 41
+  },
+  "v1.530": {
+    "cmap": 46926,
+    "missing": [],
+    "extra": [],
+    "variationSequences": 0,
+    "differences": {
+      "outline": {
+        "count": 0,
+        "first": []
+      },
+      "horizontal_metrics": {
+        "count": 0,
+        "first": []
+      },
+      "vertical_metrics": {
+        "count": 0,
+        "first": []
+      }
+    }
+  },
+  "frequency": {
+    "cmap": 46926,
+    "missing": [],
+    "extra": [],
+    "variationSequences": 0,
+    "differences": {
+      "outline": {
+        "count": 0,
+        "first": []
+      },
+      "horizontal_metrics": {
+        "count": 0,
+        "first": []
+      },
+      "vertical_metrics": {
+        "count": 0,
+        "first": []
+      }
+    }
+  },
+  "cooccurrence": {
+    "cmap": 46926,
+    "missing": [],
+    "extra": [],
+    "variationSequences": 0,
+    "differences": {
+      "outline": {
+        "count": 0,
+        "first": []
+      },
+      "horizontal_metrics": {
+        "count": 0,
+        "first": []
+      },
+      "vertical_metrics": {
+        "count": 0,
+        "first": []
+      }
+    }
+  }
+}

@@ -168,12 +168,13 @@ main summary:focus-visible { outline: 2px solid var(--accent); outline-offset: -
 
 main .gsc-header { justify-content: flex-end; }
 main .gsc-right-header { --color-segmented-control-button-selected-border: transparent; }
+#__next main .gsc-right-header .BtnGroup-item { padding-inline: 2px; }
 main .gsc-right-header .btn {
   min-height: 32px;
   padding-inline: 10px;
   font-size: 12px;
 }
-main .gsc-right-header [aria-current='true'] .btn { color: var(--accent); background: var(--hover); }
+#__next main .gsc-right-header [aria-current='true'] .btn { color: var(--accent); background: var(--hover); }
 
 @media (min-width: 560px) {
   main .gsc-main:has(> .gsc-reactions):has(.gsc-right-header) {
@@ -245,8 +246,18 @@ main .gsc-comment-box-buttons .btn-primary {
   padding-inline: 14px;
 }
 #__next main .gsc-comment-box-buttons .btn-primary { border-radius: 999px; }
-main .gsc-comment-box-buttons button[type='submit'].btn-primary { font-size: 0; }
-main .gsc-comment-box-buttons button[type='submit'].btn-primary::after { content: '发布' / ''; font-size: 14px; }
+#__next main .gsc-comment-box-buttons button[type='submit'].btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding-block: 0;
+  font-size: 0;
+}
+main .gsc-comment-box-buttons button[type='submit'].btn-primary::after {
+  content: '发布' / '';
+  font-size: 14px;
+  line-height: 1;
+}
 main .gsc-comment-box-buttons button[type='submit']:disabled { cursor: default; }
 main .gsc-comment-box-is-reply .gsc-comment-box-buttons button[type='button'] {
   min-height: 38px;
@@ -291,7 +302,7 @@ main :is(.gsc-comment-author, .gsc-reply-author):has(> a:is([href='https://githu
   font-size: 11px;
   white-space: nowrap;
 }
-main :is(.gsc-comment-author, .gsc-reply-author):has(> a:is([href='https://github.com/nealzhu' i], [href='https://github.com/nealzhu/' i])) > div { display: none; }
+#__next main :is(.gsc-comment-author, .gsc-reply-author):has(> a:is([href='https://github.com/nealzhu' i], [href='https://github.com/nealzhu/' i])) > div:has(> .color-box-border-info) { display: none; }
 main .gsc-comment-content { grid-area: content; }
 main .gsc-comment-content:not(.minimized) { padding: 10px 0; }
 main :is(.gsc-comment-content, .gsc-reply-content) { font-size: 15px; line-height: 1.7; overflow-wrap: anywhere; }
@@ -323,10 +334,9 @@ main .gsc-upvote-button {
   color: var(--muted);
 }
 main .gsc-upvote-button::before {
-  --reaction-symbol: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2020%2020%22%3E%3Cpath%20d%3D%22M10%2017V3.5M4.9%208.7%2010%203.5l5.1%205.2%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E");
+  --reaction-symbol: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2020%2020%22%3E%3Cpath%20d%3D%22M10%2016.75V3.25M4.9%208.45%2010%203.25l5.1%205.2%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E");
   inline-size: 18px;
   block-size: 18px;
-  transform: translateY(1px);
 }
 main .gsc-upvote-button.has-reacted { background: transparent; }
 main .gsc-upvote-button:disabled { pointer-events: none; }

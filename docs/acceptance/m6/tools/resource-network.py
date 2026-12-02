@@ -15,6 +15,7 @@ parser.add_argument('--samples', type=int, default=5)
 parser.add_argument('--interface', help='Bind directly to an interface using public DNS records')
 parser.add_argument('--resolve', action='append', default=[], metavar='HOST:443:IP')
 parser.add_argument('--navigation-only', action='store_true')
+parser.add_argument('--release-check', action='store_true', help='Compare current and retained production releases')
 parser.add_argument('--cache-only', action='store_true')
 parser.add_argument('--paths', type=Path, help='Paths observed in production browser interactions')
 parser.add_argument('--out', required=True, type=Path)
@@ -85,6 +86,20 @@ modes = (
     ['bound-interface'] if args.interface else
     ['no-explicit-proxy'] + (['explicit-proxy'] if args.proxy else [])
 )
+if args.release_check:
+    for mode in modes:
+        for label, url in homes.items():
+            for suffix in ('', 'comments/theme.css', 'pagefind/pagefind-entry.json'):
+                row, body = request('release-' + label, url + suffix, mode, 1)
+                if row['http_code'] == 200 and not row['exit']:
+                    links = sorted(set(re.findall(r'/fonts/lxgw-wenkai/[a-zA-Z0-9.-]+/faces\.css', body.decode(errors='replace'))))
+                    if links:
+                        save({'kind': 'release-links', 'mode': mode, 'url': url + suffix, 'font_css_paths': links})
+        for revision in ('v1.530', 'v1.530-r1'):
+            for origin in (production, 'https://giscus.app'):
+                request('release-faces', cdn + '/fonts/lxgw-wenkai/' + revision + '/faces.css', mode, 1, origin=origin)
+    raise SystemExit(0)
+
 for host in [production, cdn, previous, current]:
     hostname = host.split('//')[1]
     try:

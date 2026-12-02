@@ -70,6 +70,7 @@ TLS 超时约 8 s，超时前没有首字节。表中 TTFB 只对已有首字节
 | Pagefind | 入口、worker、稳定 manifest、WASM 以及生产实际请求的元数据、倒排、片段可 304。JS/JSON 可 gzip/br，内容索引与 WASM 抽样未套 HTTP 压缩；索引文件多为 `DYNAMIC` | 保留稳定入口及 manifest 重验，部署原子性与跨版本历史引用通过后再考虑细分。生产搜索回放从真实请求提取路径，初查误用本地索引路径的 404 保留。 |
 | Giscus 主题 | 稳定 URL，`REVALIDATED`，304，gzip/br，`Access-Control-Allow-Origin: https://giscus.app`。R2 CSS 和抽查 WOFF2 对站点及 iframe Origin 均有匹配允许头 | 保留主题可更新和双 Origin 校验。 |
 
+- 两种代理设置共核验 26 个发布资源 GET，全部 HTTP 200。生产首页、Giscus 主题、Pagefind manifest 与 #15 对应文件的 SHA-256 分别一致。#14 使用原版字体 URL，并保留不同的 Pagefind manifest。R2 两版 CSS 对站点和 Giscus Origin 的响应体都匹配各自锁定的 SHA-256。新旧指针、回滚目标及两个 Origin 的表示在同窗口可读取。 [版本交付核验](metrics/resource-delivery/release-check.jsonl.gz)
 - 成功的 Chrome HKG 样本中，站点 CSS 复用 HTML 的 h2 连接，R2 的多个 WOFF2 复用字体 CSS 的连接 ID；WebP 在同一 CDN 域名也可以因请求模式使用另一连接。生产系统与显式代理暖刷组共 10/10 次 WOFF2 0 B。无显式代理路径一次冷访尚未下载完全部分包，暖刷补传约 118.7 KiB。该项计为冷访不完整后补齐资源。
 - 隔离暖读的异步 CSS 从 `no-cache` 变为 `immutable` 后，普通刷新和重复导航均从 304 / 393 B 变为缓存 / 0 B，FCP 无稳定收益。现行同一 URL 字节由 manifest SHA-256 固定，上传用 `If-None-Match: *`，线上 identity 对照通过。若后续启用不可变 CSS，推荐增加同目录内容寻址别名，比如 `v1.530-r1/faces.896d015a899090f8.css`，同样用条件创建、全量校验引用的 WOFF2 和双 Origin；先发布验证再切换 HTML/主题，历史 URL 与对象都保留。下一次声明变化用新 URL。回滚通过恢复引用完成。
 - 若别名后仍需要 Cloudflare 规则，审批候选是仅匹配 `http.host eq "site-cdn.qians.day"` 且 `http.request.uri.path eq "/fonts/lxgw-wenkai/v1.530-r1/faces.896d015a899090f8.css"`，对该已验证的内容寻址文件按来源 TTL 缓存，浏览器头 `public, max-age=31536000, immutable`；保留双 Origin 的 CORS 与 ETag。上线前对预发布地址测同 URL 不同 Origin 的命中、更新和回滚。旧 `faces.css` 的验收器仍要求 `no-cache`，直接覆盖其缓存头会影响后续部署。Pages 的 `/_astro/*` 可由仓库 `_headers` 设置，但需要先确认部署 B 时仍可访问部署 A 引用的资源、动态 import 和旧 Pagefind manifest。本次生产和 R2 操作为只读采样。 [Pages 缓存](https://developers.cloudflare.com/pages/configuration/serving-pages/) · [Pages 响应头](https://developers.cloudflare.com/pages/configuration/headers/) · [R2 CORS 与边缘缓存](https://developers.cloudflare.com/r2/buckets/cors/)
@@ -125,5 +126,6 @@ node docs/acceptance/m6/tools/resource-browser.mjs --suite versions --work /tmp/
 node docs/acceptance/m6/tools/resource-browser.mjs --suite candidate --work /tmp/qians-m63-candidate --out /tmp/qians-m63-as-built.jsonl
 node docs/acceptance/m6/tools/resource-browser.mjs --suite network --out /tmp/qians-m63-network.jsonl
 python3 docs/acceptance/m6/tools/resource-network.py --out /tmp/qians-m63-curl.jsonl
+python3 docs/acceptance/m6/tools/resource-network.py --release-check --out /tmp/qians-m63-release.jsonl
 python3 docs/acceptance/m6/tools/resource-summary.py /tmp/qians-m63-*.jsonl > /tmp/qians-m63-summary.json
 ```

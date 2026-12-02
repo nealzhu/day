@@ -34,7 +34,9 @@ const fontStyle = import.meta.env.DEV ? `/${fontDirectory}/faces.css` : `${fontB
     {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={new URL(pathname, Astro.site)} />}
     <slot name="head" />
     <link rel="alternate" type="application/rss+xml" title="骞言碎语" href="/rss.xml" />
-    <link rel="stylesheet" crossorigin="anonymous" href={fontStyle} />
+    <!-- Font declarations can arrive after the site CSS paints using system fonts. -->
+    <link rel="stylesheet" crossorigin="anonymous" href={fontStyle} media="print" onload="this.setAttribute('media','all')" />
+    <noscript><link rel="stylesheet" crossorigin="anonymous" href={fontStyle} /></noscript>
   </head>
   <body>
     <a class="skip" href="#main">跳到正文</a>

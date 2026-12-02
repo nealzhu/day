@@ -1,7 +1,9 @@
-import { cp } from 'node:fs/promises';
+import { copyFile, cp } from 'node:fs/promises';
 import { join } from 'node:path';
 import { build } from 'astro';
-import { fontDirectory, fontPrefix } from './font-assets.mjs';
+import { fontDirectory, fontPrefix, fontStylesheet } from './font-assets.mjs';
 
 await build({ mode: 'preview', force: true });
-await cp(fontDirectory, join('dist', fontPrefix), { recursive: true });
+const fonts = join('dist', fontPrefix);
+await cp(fontDirectory, fonts, { recursive: true });
+await copyFile(join(fontDirectory, 'faces.css'), join(fonts, fontStylesheet));

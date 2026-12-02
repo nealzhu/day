@@ -17,6 +17,7 @@ export const fontRelease = Object.freeze({
   prefix: 'fonts/lxgw-wenkai/v1.530-r1',
 });
 export const { directory: fontDirectory, prefix: fontPrefix } = fontRelease;
+export const fontStylesheet = `faces.${fontRelease.cssHash.slice(0, 16)}.css`;
 const licenseHash = '1a25e35da1031c6c3436fde545bb9cb5aca954e9873afe510c834b8b79bd21a0';
 export const immutableCache = 'public, max-age=31536000, immutable';
 
@@ -47,6 +48,14 @@ export async function fontManifest(release = fontRelease) {
       path, key: `${prefix}/${name}`, sha256, size: bytes.length,
       contentType: isFont ? 'font/woff2' : name === 'faces.css' ? 'text/css' : 'text/plain',
       cacheControl: isFont ? immutableCache : 'public, no-cache',
+    });
+  }
+  if (revision === fontRelease.revision) {
+    // Publish the same declarations under a fresh cache key. Relative WOFF2 URLs stay valid.
+    assets.push({
+      path: join(directory, 'faces.css'), key: `${prefix}/${fontStylesheet}`,
+      sha256: cssHash, size: Buffer.byteLength(css),
+      contentType: 'text/css', cacheControl: immutableCache,
     });
   }
   return assets;

@@ -1,6 +1,6 @@
 ---
 import '../styles/site.css';
-import { fontCdn, fontDirectory, fontPrefix } from '../../scripts/font-assets.mjs';
+import { fontCdn, fontDirectory, fontPrefix, fontStylesheet } from '../../scripts/font-assets.mjs';
 import ReadingSettings from '../components/ReadingSettings.astro';
 import SiteSearch from '../components/SiteSearch.astro';
 import SiteIcon from '../components/SiteIcon.astro';
@@ -11,7 +11,7 @@ interface Props { title: string; description: string; noindex?: boolean }
 const { title, description, noindex } = Astro.props;
 const pathname = Astro.url.pathname;
 const fontBase = import.meta.env.MODE === 'preview' ? '' : fontCdn;
-const fontStyle = import.meta.env.DEV ? `/${fontDirectory}/faces.css` : `${fontBase}/${fontPrefix}/faces.css`;
+const fontStyle = import.meta.env.DEV ? `/${fontDirectory}/faces.css` : `${fontBase}/${fontPrefix}/${fontStylesheet}`;
 ---
 <!doctype html>
 <html lang="zh-CN" data-view="cards">

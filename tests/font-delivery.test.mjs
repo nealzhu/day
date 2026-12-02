@@ -2,12 +2,18 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { createServer } from 'node:http';
 import test from 'node:test';
-import { fontManifest } from '../scripts/font-assets.mjs';
+import { fontManifest, fontPrefix, fontStylesheet, immutableCache } from '../scripts/font-assets.mjs';
 import { verifyFontDelivery } from '../scripts/verify-font-delivery.mjs';
 
 test('CDN release gate checks every stylesheet dependency and blocks invalid responses', async t => {
   const assets = await fontManifest();
   const entries = new Map(assets.map(asset => ['/' + asset.key, asset]));
+  const legacy = entries.get(`/${fontPrefix}/faces.css`);
+  const immutable = entries.get(`/${fontPrefix}/${fontStylesheet}`);
+  assert.equal(legacy.cacheControl, 'public, no-cache');
+  assert.equal(immutable.key, `${fontPrefix}/faces.${legacy.sha256.slice(0, 16)}.css`);
+  assert.equal(immutable.sha256, legacy.sha256);
+  assert.equal(immutable.cacheControl, immutableCache);
   const seen = new Set();
   const origin = 'https://qians.day';
   let fault = '';

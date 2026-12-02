@@ -113,7 +113,7 @@ test('first deployment uses paginated R2 inventory, publishes CSS last and recor
   assert.deepEqual(f.calls.get, smokeKeys);
 });
 
-test('an ordinary post creates its media and checks only CSS and three WOFF2 subsets', async t => {
+test('an ordinary post creates its media and checks both CSS URLs and three WOFF2 subsets', async t => {
   const f = fixture(t);
   await f.deploy({ media: [image] });
   f.resetCalls();

@@ -7,7 +7,7 @@ import test from 'node:test';
 import { preview } from 'astro';
 import { chromium } from 'playwright-core';
 import { cardPlaceholderFile, cardPlaceholderKey } from '../scripts/card-placeholder.mjs';
-import { fontCdn, fontDirectory, fontPrefix, fontRelease } from '../scripts/font-assets.mjs';
+import { fontCdn, fontDirectory, fontPrefix, fontRelease, fontStylesheet } from '../scripts/font-assets.mjs';
 import { article, copySiteFixture, giscusClientFixture, giscusWidgetFixture, temporaryDirectory } from './fixtures.mjs';
 
 test('production build and browser behaviour', async t => {
@@ -82,7 +82,7 @@ import Site from '../layouts/Site.astro';
     assert.ok(commentTheme.startsWith(`@import url("${fontCdn}/${fontPrefix}/faces.css");`));
     for (const path of files.filter(path => path.endsWith('.html'))) {
       assert.ok((await readFile(join(dist, path), 'utf8')).includes(
-        `href="${fontCdn}/${fontPrefix}/faces.css"`), path);
+        `href="${fontCdn}/${fontPrefix}/${fontStylesheet}"`), path);
     }
   });
 
@@ -91,11 +91,14 @@ import Site from '../layouts/Site.astro';
     const browser = await chromium.launch({ channel: 'chrome' });
     t.after(async () => { await browser.close(); await server.stop(); });
     const home = `http://127.0.0.1:${server.server.address().port}/`;
-    const fontUrl = `${fontCdn}/${fontPrefix}/faces.css`;
-    const fonts = route => route.fulfill({
-      headers: { 'access-control-allow-origin': '*' },
-      path: join(project, fontDirectory, new URL(route.request().url()).pathname.split('/').at(-1)),
-    });
+    const fontUrl = `${fontCdn}/${fontPrefix}/${fontStylesheet}`;
+    const fonts = route => {
+      const name = new URL(route.request().url()).pathname.split('/').at(-1);
+      return route.fulfill({
+        headers: { 'access-control-allow-origin': '*' },
+        path: join(project, fontDirectory, name === fontStylesheet ? 'faces.css' : name),
+      });
+    };
     const reader = await browser.newPage({ viewport: { width: 390, height: 844 } });
     let release;
     const hold = new Promise(resolve => { release = resolve; });
@@ -141,7 +144,7 @@ import Site from '../layouts/Site.astro';
       if (url.origin === fontCdn && url.pathname.startsWith(`/${fontPrefix}/`)) {
         const name = url.pathname.split('/').at(-1);
         return route.fulfill({ headers: { 'access-control-allow-origin': '*' },
-          path: join(project, fontDirectory, name) });
+          path: join(project, fontDirectory, name === fontStylesheet ? 'faces.css' : name) });
       }
       if (url.origin === site) {
         if (url.pathname === '/comments/theme.css') {
@@ -473,7 +476,7 @@ import Site from '../layouts/Site.astro';
 
   await t.test('routes, CDN cover, headings, canonical, RSS and sitemap', async () => {
     const home = await html('index.html');
-    assert.ok(home.includes(`href="/${fontPrefix}/faces.css"`));
+    assert.ok(home.includes(`href="/${fontPrefix}/${fontStylesheet}"`));
     assert.equal((await readdir(join(dist, fontPrefix))).filter(name => name.endsWith('.woff2')).length, fontRelease.subsets);
     assert.ok(home.includes(cover));
     assert.ok(home.includes(`<img src="${cover}" alt="first" width="2" height="3" loading="lazy"`));
@@ -805,6 +808,7 @@ import Site from '../layouts/Site.astro';
         await t.test('paragraph links preserve selection and refuse ambiguous or missing destinations', async t => {
           const reader = await browser.newPage({ viewport: { width: 1200, height: 800 } });
           t.after(() => reader.close());
+          await reader.route(cdn + '/**', route => route.fulfill({ contentType: 'image/webp', body: landscape }));
           reader.setDefaultTimeout(6000);
           await reader.context().grantPermissions(['clipboard-read', 'clipboard-write']);
           const url = new URL(`posts/${viewerPost}/`, homeUrl);

@@ -4,14 +4,14 @@ import { fontCdn } from './font-assets.mjs';
 
 export const productionOrigin = 'https://qians.day';
 // Bump this when changing the acceptance criteria or the smoke sample.
-export const fontVerificationPolicy = '2';
+export const fontVerificationPolicy = '3';
 const maxAttempts = 3;
 const retryableStatuses = new Set([408, 429, 500, 502, 503, 504]);
 
 export function fontSmokeAssets(assets) {
   const subsets = assets.filter(asset => asset.contentType === 'font/woff2');
   // Cover the shared Han subset, Latin and punctuation, and the last rare subset.
-  return [assets.find(asset => asset.contentType === 'text/css'), ...new Set([
+  return [...assets.filter(asset => asset.contentType === 'text/css'), ...new Set([
     subsets[0], subsets[1], subsets.at(-1),
   ])];
 }

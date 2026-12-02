@@ -1,3 +1,18 @@
 /comments/theme.css
   Access-Control-Allow-Origin: https://giscus.app
   X-Content-Type-Options: nosniff
+
+/sw.js
+  Cache-Control: no-cache, no-store, must-revalidate
+  Content-Type: application/javascript; charset=utf-8
+  Service-Worker-Allowed: /
+  X-Content-Type-Options: nosniff
+
+/manifest.webmanifest
+  Cache-Control: no-cache, must-revalidate
+  Content-Type: application/manifest+json; charset=utf-8
+  X-Content-Type-Options: nosniff
+
+/pagefind/*
+  Cache-Control: no-cache, must-revalidate
+  X-Content-Type-Options: nosniff

@@ -27,7 +27,7 @@ for (const post of posts) {
         const cover = firstImage(post) ?? placeholder;
         const newDay = index > 0 && entries[index - 1].data.publishedAt !== publishedAt;
         return <li data-archive-entry={post.data.articleId} class:list={[{ 'new-day': newDay }]}>
-          <img src={cover.src} alt={cover.alt} width={cover.width} height={cover.height} loading="lazy" />
+          <img src={cover.src} alt={cover.alt} width={cover.width} height={cover.height} loading="lazy" data-card-cover />
           <div class="meta"><time datetime={publishedAt}>{publishedAt.slice(5).replace('-', ' 月 ')} 日</time>{category && <span>{categories[category]}</span>}</div>
           <h3><a href={postPath(slug)}>{title}</a></h3>
           <p>{description}</p>

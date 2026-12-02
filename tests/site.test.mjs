@@ -80,7 +80,7 @@ import Site from '../layouts/Site.astro';
     assert.ok(!files.some(path => /\.woff2$|faces\.css$|^fonts[\/\\]/.test(path)));
     const commentTheme = await readFile(join(dist, 'comments/theme.css'), 'utf8');
     assert.ok(commentTheme.startsWith(`@import url("${fontCdn}/${fontPrefix}/faces.css");`));
-    for (const path of files.filter(path => path.endsWith('.html'))) {
+    for (const path of files.filter(path => path.endsWith('.html') && path !== join('offline', 'index.html'))) {
       assert.ok((await readFile(join(dist, path), 'utf8')).includes(
         `href="${fontCdn}/${fontPrefix}/${fontStylesheet}"`), path);
     }
@@ -666,13 +666,13 @@ import Site from '../layouts/Site.astro';
           let release;
           const held = new Promise(resolve => { release = resolve; });
           t.after(release);
-          await reader.route('**/pagefind/fragment/**', async route => {
+          await reader.route('**/pagefind/**/fragment/**', async route => {
             await held;
             await route.continue();
           });
           await reader.goto(homeUrl);
           await trigger.click();
-          const requested = reader.waitForRequest('**/pagefind/fragment/**');
+          const requested = reader.waitForRequest('**/pagefind/**/fragment/**');
           await input.fill('星图');
           await requested;
 
@@ -689,7 +689,7 @@ import Site from '../layouts/Site.astro';
           await noResults.waitFor();
           assert.deepEqual(await reader.evaluate(() => window.renderedLinks.map(node => node.textContent)), []);
 
-          await reader.route('**/pagefind/pagefind.js', route => route.abort());
+          await reader.route('**/pagefind/**/pagefind.js', route => route.abort());
           await reader.reload();
           await trigger.click();
           await reader.getByText('搜索暂时无法加载，请刷新页面后重试。', { exact: true }).waitFor();

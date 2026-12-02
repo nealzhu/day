@@ -8,6 +8,10 @@ on:
         description: Force a full CDN font verification
         type: boolean
         default: false
+      disable_pwa:
+        description: Deploy the Service Worker retirement release
+        type: boolean
+        default: false
 permissions:
   contents: read
 concurrency:
@@ -45,6 +49,7 @@ jobs:
       - run: pnpm run build
         env:
           MEDIA_BASE_URL: https://site-cdn.qians.day
+          QIANS_PWA_DISABLE: ${{ inputs.disable_pwa && '1' || '0' }}
       - name: Deploy to Cloudflare Pages
         run: pnpm exec wrangler pages deploy dist --project-name=qians-day --branch=main
         env:

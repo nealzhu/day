@@ -36,6 +36,7 @@ const production = import.meta.env.MODE === 'production';
     let timeout = 0;
     let started = false;
     let connected = false;
+    let wasReady = false;
     let frameTheme: string | undefined;
 
     function theme() {
@@ -53,19 +54,30 @@ const production = import.meta.env.MODE === 'production';
     }
 
     function ready() {
+      if (!navigator.onLine) return offline();
       clearTimeout(timeout);
+      wasReady = true;
       section!.dataset.state = 'ready';
       status.textContent = '';
       button.hidden = true;
     }
 
     function failed() {
+      if (!navigator.onLine) return offline();
       clearTimeout(timeout);
+      wasReady = false;
       section!.dataset.state = 'failed';
       status.textContent = '暂时无法加载评论，请稍后重试。';
       button.textContent = '重试';
       button.hidden = false;
       if (document.activeElement === section) button.focus({ preventScroll: true });
+    }
+
+    function offline() {
+      clearTimeout(timeout);
+      section!.dataset.state = 'offline';
+      status.textContent = '当前离线，恢复网络后即可查看评论。';
+      button.hidden = true;
     }
 
     // The observer controls when Giscus and its iframe start loading.
@@ -74,6 +86,7 @@ const production = import.meta.env.MODE === 'production';
     }, { rootMargin: '200px 0px' }) : undefined;
 
     function load() {
+      if (!navigator.onLine) return offline();
       if (section!.dataset.state === 'loading') return;
       started = true;
       observer?.disconnect();
@@ -159,6 +172,18 @@ const production = import.meta.env.MODE === 'production';
       load();
     }, { signal });
     observer?.observe(section);
+    if (!navigator.onLine) offline();
+    window.addEventListener('offline', offline, { signal });
+    window.addEventListener('online', () => {
+      if (section.dataset.state !== 'offline') return;
+      if (wasReady) return ready();
+      delete section.dataset.state;
+      status.textContent = '';
+      button.hidden = false;
+      started = false;
+      observer?.unobserve(section);
+      observer?.observe(section);
+    }, { signal });
   }
 </script>
 

@@ -38,11 +38,12 @@ async function addSamples(posts) {
   }, life.replaceAll('<p>', '\n').replaceAll('</p>', '\n'));
 }
 
-export async function buildSamplePreview(project, { samples = true, extraPosts } = {}) {
+export async function buildSamplePreview(project, { samples = true, extraPosts, beforeBuild } = {}) {
   const posts = join(project, 'src/content/posts');
   await copySiteFixture(project);
   if (samples) await addSamples(posts);
   if (extraPosts) await cp(extraPosts, posts, { recursive: true });
+  await beforeBuild?.(posts);
   execFileSync(process.execPath, [join(project, 'scripts/build-preview.mjs')], {
     cwd: project, env: { ...process.env, MEDIA_BASE_URL: '/' }, stdio: 'inherit',
   });

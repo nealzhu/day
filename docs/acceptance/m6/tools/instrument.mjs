@@ -59,8 +59,8 @@ function sanitized(url) {
 }
 
 export const headerNames = [
-  'age', 'access-control-allow-origin', 'cache-control', 'cf-cache-status', 'cf-ray',
-  'content-encoding', 'content-length', 'content-type', 'etag', 'last-modified', 'timing-allow-origin', 'vary',
+  'age', 'alt-svc', 'access-control-allow-origin', 'cache-control', 'cf-cache-status', 'cf-ray',
+  'content-encoding', 'content-length', 'content-type', 'etag', 'last-modified', 'server-timing', 'timing-allow-origin', 'vary',
 ];
 
 export function pickedHeaders(headers) {
@@ -100,9 +100,9 @@ export async function collectNetwork(page, cdp, context) {
   cdp.on('Network.responseReceived', e => {
     const row = active.get(e.requestId);
     if (!row) return;
-    const { status, protocol, fromDiskCache, fromServiceWorker, connectionReused, timing, headers } = e.response;
+    const { status, protocol, fromDiskCache, fromServiceWorker, connectionReused, connectionId, timing, headers } = e.response;
     Object.assign(row, { status, type: e.type, protocol, fromDiskCache, fromServiceWorker, connectionReused,
-      timing, headers: pickedHeaders(headers), response: e.timestamp });
+      connectionId, timing, headers: pickedHeaders(headers), response: e.timestamp });
   });
   cdp.on('Network.responseReceivedExtraInfo', e => {
     const row = active.get(e.requestId);

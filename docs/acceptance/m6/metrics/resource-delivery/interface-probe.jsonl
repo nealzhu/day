@@ -1,0 +1,4 @@
+{"host": "qians.day", "publicAnswers": ["172.67.137.44", "104.21.7.186"], "interface": "en1", "exit": 0, "timing": "200 2 0.165444 0.344445 0.631598 1.426186", "error": ""}
+{"host": "site-cdn.qians.day", "publicAnswers": ["104.21.7.186", "172.67.137.44"], "interface": "en1", "exit": 0, "timing": "404 2 2.167078 2.346966 2.857798 3.026518", "error": ""}
+{"host": "2a5d7af3.qians-day.pages.dev", "publicAnswers": ["172.66.44.164", "172.66.47.92"], "interface": "en1", "exit": 0, "timing": "200 2 0.248644 0.542415 1.076922 1.942411", "error": ""}
+{"host": "14bea6c2.qians-day.pages.dev", "publicAnswers": ["172.66.47.92", "172.66.44.164"], "interface": "en1", "exit": 0, "timing": "200 2 0.156475 0.587441 0.890458 1.779507", "error": ""}

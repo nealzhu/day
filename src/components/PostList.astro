@@ -1,13 +1,13 @@
 ---
 import ArchivePosition from './ArchivePosition.astro';
-import { cardPlaceholderKey } from '../../scripts/card-placeholder.mjs';
+import { cardPlaceholderKey, cardPlaceholderSize } from '../../scripts/card-placeholder.mjs';
 import { mediaBase } from '../../scripts/remark-cdn-media.mjs';
 import { categories } from '../lib/content-model';
 import { firstImage, postPath, type Post } from '../lib/posts';
 
 interface Props { posts: Post[] }
 const { posts } = Astro.props;
-const placeholder = { src: `${mediaBase}/${cardPlaceholderKey}`, alt: '' };
+const placeholder = { src: `${mediaBase}/${cardPlaceholderKey}`, alt: '', ...cardPlaceholderSize };
 
 // Preserve the order supplied by publishedPosts, including its same-day tie break.
 const years = new Map<string, Post[]>();
@@ -27,7 +27,7 @@ for (const post of posts) {
         const cover = firstImage(post) ?? placeholder;
         const newDay = index > 0 && entries[index - 1].data.publishedAt !== publishedAt;
         return <li data-archive-entry={post.data.articleId} class:list={[{ 'new-day': newDay }]}>
-          <img src={cover.src} alt={cover.alt} loading="lazy" />
+          <img src={cover.src} alt={cover.alt} width={cover.width} height={cover.height} loading="lazy" />
           <div class="meta"><time datetime={publishedAt}>{publishedAt.slice(5).replace('-', ' 月 ')} 日</time>{category && <span>{categories[category]}</span>}</div>
           <h3><a href={postPath(slug)}>{title}</a></h3>
           <p>{description}</p>

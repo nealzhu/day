@@ -10,7 +10,9 @@ export async function publishedPosts() {
   return posts.sort((a, b) => b.data.publishedAt.localeCompare(a.data.publishedAt) || a.id.localeCompare(b.id));
 }
 
-export function firstImage(post: Post): { src: string; alt: string } | null {
-  const metadata = post.rendered?.metadata?.frontmatter as { firstImage?: { src: string; alt: string } } | undefined;
+type Cover = { src: string; alt: string; width?: number; height?: number };
+
+export function firstImage(post: Post): Cover | null {
+  const metadata = post.rendered?.metadata?.frontmatter as { firstImage?: Cover } | undefined;
   return metadata?.firstImage ?? null;
 }

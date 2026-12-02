@@ -86,6 +86,42 @@ import Site from '../layouts/Site.astro';
     }
   });
 
+  await t.test('font declarations paint asynchronously and still apply without JavaScript', async t => {
+    const server = await preview({ root: project, server: { host: '127.0.0.1', port: 0 }, logLevel: 'silent' });
+    const browser = await chromium.launch({ channel: 'chrome' });
+    t.after(async () => { await browser.close(); await server.stop(); });
+    const home = `http://127.0.0.1:${server.server.address().port}/`;
+    const fontUrl = `${fontCdn}/${fontPrefix}/faces.css`;
+    const fonts = route => route.fulfill({
+      headers: { 'access-control-allow-origin': '*' },
+      path: join(project, fontDirectory, new URL(route.request().url()).pathname.split('/').at(-1)),
+    });
+    const reader = await browser.newPage({ viewport: { width: 390, height: 844 } });
+    let release;
+    const hold = new Promise(resolve => { release = resolve; });
+    await reader.route(`${fontCdn}/${fontPrefix}/**`, async route => {
+      if (route.request().url() === fontUrl) await hold;
+      await fonts(route);
+    });
+    try {
+      await reader.goto(home + 'posts/text-only/', { waitUntil: 'domcontentloaded' });
+      await reader.waitForFunction(() => performance.getEntriesByName('first-contentful-paint').length > 0);
+      assert.equal(await reader.locator(`link[href="${fontUrl}"]`).getAttribute('media'), 'print');
+      assert.ok(await reader.locator('.prose p').first().isVisible());
+    } finally {
+      release();
+    }
+    await reader.waitForFunction(url => document.querySelector(`link[href="${url}"]`).media === 'all', fontUrl);
+    const noScript = await browser.newPage({ javaScriptEnabled: false });
+    await noScript.route(`${fontCdn}/${fontPrefix}/**`, fonts);
+    await noScript.route(cdn + '/**', route => route.abort());
+    await noScript.goto(home);
+    assert.ok(await noScript.getByRole('link', { name: 'text-only' }).isVisible());
+    assert.equal(await noScript.locator(`noscript link[href="${fontUrl}"]`).count(), 1);
+    await noScript.evaluate(() => document.fonts.ready);
+    assert.ok(await noScript.evaluate(() => [...document.fonts].some(font => font.status === 'loaded')));
+  });
+
   await t.test('comments are lazy, isolated by Article ID, recoverable and theme-aware', { timeout: 45_000 }, async t => {
     const server = await preview({ root: project, server: { host: '127.0.0.1', port: 0 }, logLevel: 'silent' });
     const browser = await chromium.launch({ channel: 'chrome' });
@@ -440,6 +476,8 @@ import Site from '../layouts/Site.astro';
     assert.ok(home.includes(`href="/${fontPrefix}/faces.css"`));
     assert.equal((await readdir(join(dist, fontPrefix))).filter(name => name.endsWith('.woff2')).length, fontRelease.subsets);
     assert.ok(home.includes(cover));
+    assert.ok(home.includes(`<img src="${cover}" alt="first" width="2" height="3" loading="lazy"`));
+    assert.ok(home.includes(`<img src="${placeholderUrl}" alt width="768" height="432" loading="lazy"`));
     assert.ok(!home.includes(second));
     const detail = await html('posts/pictured/index.html');
     assert.doesNotMatch(detail, /data-comment-term=/);

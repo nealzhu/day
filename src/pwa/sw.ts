@@ -3,7 +3,7 @@
 import { setCacheNameDetails } from 'workbox-core';
 import { matchPrecache, precacheAndRoute, type PrecacheEntry } from 'workbox-precaching';
 import type { RouteHandlerCallback } from 'workbox-core/types.js';
-import { ExpirationPlugin } from 'workbox-expiration';
+import { CacheExpiration, ExpirationPlugin } from 'workbox-expiration';
 import { registerRoute } from 'workbox-routing';
 import { CacheFirst, NetworkFirst } from 'workbox-strategies';
 import offlinePage from '../../public/offline/index.html?raw';
@@ -20,9 +20,32 @@ const imagePath = /^\/(?:posts\/[\w-]+\/[^/]+|site\/card-placeholder)-[a-f0-9]{1
 const KiB = 1024;
 const day = 86400;
 
-function cache(kind: string, maxEntries: number, days: number, maxBytes: number, mime: RegExp, immutable = false) {
+function cache(kind: string, maxEntries: number, days: number, maxBytes: number, mime: RegExp, cdnPolicy?: 'immutable' | 'revalidate') {
+  const cacheName = `qians-pwa-${kind}-v1`;
+  const expiration = {
+    maxEntries,
+    maxAgeSeconds: days * day,
+    // Workbox tracks expiration by URL. CDN responses can vary by Origin.
+    ...(cdnPolicy && { matchOptions: { ignoreVary: true } }),
+  };
+
+  if (cdnPolicy) {
+    // An older worker could remove the timestamp but leave the CDN response behind.
+    self.addEventListener('activate', event => {
+      event.waitUntil((async () => {
+        if (!await caches.has(cacheName)) return;
+        const store = await caches.open(cacheName);
+        const policy = new CacheExpiration(cacheName, expiration);
+        for (const request of await store.keys()) {
+          if (await policy.isURLExpired(request.url)) await store.delete(request, expiration.matchOptions);
+        }
+        await policy.expireEntries();
+      })().catch(() => {}));
+    });
+  }
+
   return {
-    cacheName: `qians-pwa-${kind}-v1`,
+    cacheName,
     plugins: [
       {
         async cacheWillUpdate({ request, response }: { request: Request; response: Response }) {
@@ -31,7 +54,7 @@ function cache(kind: string, maxEntries: number, days: number, maxBytes: number,
           if (response.status !== 200 || response.redirected || response.url !== request.url ||
               !['basic', 'cors'].includes(response.type) || !mime.test(response.headers.get('content-type') ?? '') ||
               /\b(?:private|no-store)\b/i.test(control) || /(?:\*|cookie|authorization)/i.test(vary) ||
-              (immutable && !/\bimmutable\b/i.test(control)) ||
+              (cdnPolicy === 'immutable' && !/\bimmutable\b/i.test(control)) ||
               Number(response.headers.get('content-length')) > maxBytes) return null;
 
           // The wire length may be missing or compressed. Bound decoded bytes before writing.
@@ -52,16 +75,16 @@ function cache(kind: string, maxEntries: number, days: number, maxBytes: number,
           }
         },
       },
-      new ExpirationPlugin({ maxEntries, maxAgeSeconds: days * day }),
+      new ExpirationPlugin(expiration),
     ],
   };
 }
 
 const assets = new CacheFirst(cache('assets', 72, 45, 128 * KiB, /^(?:text\/css|(?:text|application)\/javascript)\b/i));
-const images = new CacheFirst(cache('images', 32, 30, 640 * KiB, /^image\/webp\b/i, true));
-const fonts = new CacheFirst(cache('fonts', 192, 45, 96 * KiB, /^font\/woff2\b/i, true));
+const images = new CacheFirst(cache('images', 32, 30, 640 * KiB, /^image\/webp\b/i, 'immutable'));
+const fonts = new CacheFirst(cache('fonts', 192, 45, 96 * KiB, /^font\/woff2\b/i, 'immutable'));
 const fontSheets = new NetworkFirst({
-  ...cache('font-css', 6, 45, 384 * KiB, /^text\/css\b/i),
+  ...cache('font-css', 6, 45, 384 * KiB, /^text\/css\b/i, 'revalidate'),
   networkTimeoutSeconds: 2,
 });
 const html = cache('html', 32, 30, 384 * KiB, /^text\/html\b/i);

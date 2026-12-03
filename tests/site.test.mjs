@@ -129,7 +129,8 @@ import Site from '../layouts/Site.astro';
     const server = await preview({ root: project, server: { host: '127.0.0.1', port: 0 }, logLevel: 'silent' });
     const browser = await chromium.launch({ channel: 'chrome' });
     t.after(async () => { await browser.close(); await server.stop(); });
-    const reader = await browser.newPage({ viewport: { width: 1440, height: 900 }, colorScheme: 'light' });
+    // This fixture intercepts the production origin. A worker could bypass those routes.
+    const reader = await browser.newPage({ viewport: { width: 1440, height: 900 }, colorScheme: 'light', serviceWorkers: 'block' });
     const site = 'https://qians.day';
     const provider = 'https://giscus.app';
     const local = `http://127.0.0.1:${server.server.address().port}`;

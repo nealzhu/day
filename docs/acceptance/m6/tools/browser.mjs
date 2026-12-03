@@ -268,7 +268,7 @@ async function interaction({ context, page, cdp, requests, console, device, netw
     case 'search':
       steps.push(await phase('open-search', async () => {
         const wasm = context.waitForEvent('response', {
-          predicate: r => /\/pagefind\/wasm\..*\.pagefind$/.test(r.url()),
+          predicate: r => /\/pagefind\/(?:releases\/[a-f0-9]{20}\/)?wasm\.[^/]+\.pagefind$/.test(new URL(r.url()).pathname),
           timeout: 8000,
         });
         await page.locator('#search-trigger').click();

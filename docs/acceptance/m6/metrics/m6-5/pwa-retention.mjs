@@ -216,7 +216,7 @@ try {
 
   await context.close();
   context = await open();
-  assert.equal(await context.pages()[0].url(), 'about:blank');
+  assert.equal(context.pages()[0].url(), 'about:blank');
   const revisited = context.pages()[0];
   await state('offline');
   await context.setOffline(true);

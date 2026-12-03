@@ -137,6 +137,15 @@ async function visit(tab, sample, phase, navigate, screenshot) {
 
 const nav = { waitUntil: 'domcontentloaded', timeout: 18_000 };
 const go = (path = '/') => page => page.goto(site + path, nav);
+async function waitForCacheState(page, predicate, timeout) {
+  const limit = Date.now() + timeout;
+  while (Date.now() < limit) {
+    if (await page.evaluate(predicate)) return;
+    await new Promise(resolve => setTimeout(resolve, 100));
+  }
+  throw new Error('Timed out checking ' + predicate);
+}
+
 await log({ phase: 'environment', node: process.version, viewport, explicitProxy: !!proxy });
 for (let sample = 1; sample <= 5; sample++) {
   const profile = await mkdtemp(join(tmpdir(), 'qians-m65-font-'));
@@ -144,10 +153,10 @@ for (let sample = 1; sample <= 5; sample++) {
   try {
     tab = await open(profile);
     await visit(tab, sample, 'cold', go(), sample === 1 ? out + '.filmstrip-source' : undefined);
-    await tab.page.waitForFunction(() => navigator.serviceWorker.getRegistration().then(r => r?.active?.state === 'activated'));
+    await waitForCacheState(tab.page, () => navigator.serviceWorker.getRegistration().then(r => r?.active?.state === 'activated'), 12_000);
     await visit(tab, sample, 'refresh', page => page.reload(nav));
-    const filled = page => page.waitForFunction(async () => navigator.serviceWorker.controller &&
-      (await (await caches.open('qians-pwa-font-css-v1')).keys()).length > 0, null, { timeout: 4000 });
+    const filled = page => waitForCacheState(page, async () => navigator.serviceWorker.controller &&
+      (await (await caches.open('qians-pwa-font-css-v1')).keys()).length > 0, 4000);
     try {
       await filled(tab.page);
     } catch (error) {

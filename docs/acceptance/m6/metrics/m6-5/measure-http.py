@@ -83,7 +83,7 @@ def globalping(label, url, sample):
                     response = item['result']
                     raw = response.pop('rawOutput', '') or ''
                     response['statusLine'] = next((line for line in raw.splitlines() if 'HTTP/' in line), '')
-                    if not response.get('statusCode'):
+                    if response.get('status') != 'finished':
                         response['rawFailure'] = raw
                     response.pop('rawBody', None)
                     response.pop('rawHeaders', None)

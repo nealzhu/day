@@ -1,0 +1,19 @@
+{"engine":"chrome","browser":"158.0.8127.89","mobile":false,"test":"typography","result":{"title":"校一页手稿：Markdown 排印样张","titleBounds":[700,700,50.390625],"table":[700,700,188.0625],"code":[700,700,106.296875],"fullWidth":1280,"viewport":1280,"sentence":"这是一份附在校样袋里的手稿。下面从手稿自己的卷名排起，保留原有的换行和批注，方便逐项核对。","font":"\"Day Reading\", STKaiti, KaiTi, \"PingFang SC\", \"Microsoft YaHei\", serif","loaded":49}}
+{"engine":"chrome","browser":"158.0.8127.89","mobile":false,"test":"search-composition-events","result":"找到 2 篇文章"}
+{"engine":"chrome","browser":"158.0.8127.89","mobile":false,"test":"gallery-focus","result":{"imageDecoded":true,"focusRestored":true}}
+{"engine":"chrome","browser":"158.0.8127.89","mobile":false,"test":"immersive-reading","result":{"entered":true,"exited":true}}
+{"engine":"chrome","browser":"158.0.8127.89","mobile":false,"test":"range-and-share-control","result":{"selectionLength":44,"controlVisible":true}}
+{"engine":"chrome","browser":"158.0.8127.89","mobile":true,"test":"typography","result":{"title":"校一页手稿：Markdown 排印样张","titleBounds":[350,350,81.1875],"table":[350,350,177.875],"code":[350,350,100.40625],"fullWidth":390,"viewport":390,"sentence":"这是一份附在校样袋里的手稿。下面从手稿自己的卷名排起，保留原有的换行和批注，方便逐项核对。","font":"\"Day Reading\", STKaiti, KaiTi, \"PingFang SC\", \"Microsoft YaHei\", serif","loaded":47}}
+{"engine":"chrome","browser":"158.0.8127.89","mobile":true,"test":"search-composition-events","result":"找到 2 篇文章"}
+{"engine":"chrome","browser":"158.0.8127.89","mobile":true,"test":"gallery-focus","result":{"imageDecoded":true,"focusRestored":true}}
+{"engine":"chrome","browser":"158.0.8127.89","mobile":true,"test":"mobile-toc","result":{"hash":"#窗纸上的光","closed":true}}
+{"engine":"chrome","browser":"158.0.8127.89","mobile":true,"test":"simulated-two-finger-pinch","result":{"viewport":[390,844],"before":366,"after":1307}}
+{"engine":"webkit","browser":"27.2","mobile":false,"test":"typography","result":{"title":"校一页手稿：Markdown 排印样张","titleBounds":[700,700,50.390625],"table":[700,700,188.0625],"code":[700,700,106.296875],"fullWidth":1280,"viewport":1280,"sentence":"这是一份附在校样袋里的手稿。下面从手稿自己的卷名排起，保留原有的换行和批注，方便逐项核对。","font":"Day Reading, STKaiti, KaiTi, PingFang SC, Microsoft YaHei, serif","loaded":49}}
+{"engine":"webkit","browser":"27.2","mobile":false,"test":"search-composition-events","result":"找到 2 篇文章"}
+{"engine":"webkit","browser":"27.2","mobile":false,"test":"gallery-focus","result":{"imageDecoded":true,"focusRestored":true}}
+{"engine":"webkit","browser":"27.2","mobile":false,"test":"immersive-reading","result":{"entered":true,"exited":true}}
+{"engine":"webkit","browser":"27.2","mobile":false,"test":"range-and-share-control","result":{"selectionLength":44,"controlVisible":true}}
+{"engine":"webkit","browser":"27.2","mobile":true,"test":"typography","result":{"title":"校一页手稿：Markdown 排印样张","titleBounds":[350,350,81.1875],"table":[350,350,177.75],"code":[350,350,100.3125],"fullWidth":390,"viewport":390,"sentence":"这是一份附在校样袋里的手稿。下面从手稿自己的卷名排起，保留原有的换行和批注，方便逐项核对。","font":"Day Reading, STKaiti, KaiTi, PingFang SC, Microsoft YaHei, serif","loaded":48}}
+{"engine":"webkit","browser":"27.2","mobile":true,"test":"search-composition-events","result":"找到 2 篇文章"}
+{"engine":"webkit","browser":"27.2","mobile":true,"test":"gallery-focus","result":{"imageDecoded":true,"focusRestored":true}}
+{"engine":"webkit","browser":"27.2","mobile":true,"test":"mobile-toc","result":{"hash":"#窗纸上的光","closed":true}}

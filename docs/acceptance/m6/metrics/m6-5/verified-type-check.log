@@ -1,0 +1,21 @@
+
+> qians-day@0.1.0 check /Users/neal/code/creative/blog/day-m6-5
+> astro check
+
+00:21:33 [content] Syncing content
+00:21:33 [content] Synced content
+00:21:33 [types] Generated 243ms
+00:21:33 [check] Getting diagnostics for Astro files in /Users/neal/code/creative/blog/day-m6-5...
+src/components/SiteSearch.astro:288:15 - warning ts(6385): 'keyCode' is deprecated.
+
+288         event.keyCode === 229 || event.ctrlKey || event.metaKey || event.altKey || document.querySelector(':modal')) return;
+                  ~~~~~~~
+src/components/SiteSearch.astro:258:49 - warning ts(6385): 'keyCode' is deprecated.
+
+258     if (composing || event.isComposing || event.keyCode === 229) {
+                                                    ~~~~~~~
+
+Result (80 files):
+- 0 errors
+- 0 warnings
+- 2 hints

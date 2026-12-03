@@ -1,0 +1,82 @@
+
+> qians-day@0.1.0 test /Users/neal/code/creative/blog/day-m6-5
+> node --test tests/*.test.mjs
+
+✔ duplicate ID (9.686ms)
+✔ duplicate slug (2.267583ms)
+✔ ID differs from folder (2.00075ms)
+✔ unknown category (2.043834ms)
+✔ invalid publication state (1.944833ms)
+✔ invalid date (1.870792ms)
+✔ empty description (2.367208ms)
+✔ missing referenced WebP identifies the article and filename (2.825625ms)
+✔ category may be omitted (1.272834ms)
+CDN font full: passed, 578 assets, 578 GET attempts, 115 ms
+CDN font full: failed, 1 assets, 1 GET attempts, 1 ms
+CDN font full: failed, 1 assets, 1 GET attempts, 2 ms
+CDN font full: failed, 1 assets, 1 GET attempts, 1 ms
+CDN font full: failed, 1 assets, 1 GET attempts, 1 ms
+CDN font full: failed, 1 assets, 1 GET attempts, 0 ms
+CDN font full: failed, 1 assets, 1 GET attempts, 0 ms
+CDN font full: passed, 1 assets, 2 GET attempts, 254 ms
+CDN font full: failed, 1 assets, 3 GET attempts, 753 ms
+✔ CDN release gate checks every stylesheet dependency and blocks invalid responses (1163.836292ms)
+✔ first deployment uses paginated R2 inventory, publishes CSS last and records successful full verification (65.49075ms)
+✔ an ordinary post creates its media and checks both CSS URLs and three WOFF2 subsets (46.504125ms)
+✔ a revision is accepted after all required Origins pass, then uses the usual smoke check (80.508167ms)
+✔ a font upgrade gets independent acceptance and preserves historical objects (91.975333ms)
+✔ a failed upload or full CDN check can be retried without overwriting content or trusting a partial check (41.096583ms)
+✔ a missing unsampled R2 font is restored and all CDN assets are verified again (65.515709ms)
+✔ failed smoke falls back to full verification and invalidates prior acceptance even if full verification fails (65.255834ms)
+✔ manual full verification and manifest identity changes bypass accepted smoke mode (114.674958ms)
+✔ a changed R2 object fails full integrity validation without overwriting the existing font (45.396709ms)
+▶ production build and browser behaviour
+  ✔ production pages reference CDN fonts without bundling a second copy (1949.717625ms)
+  ✔ font declarations paint asynchronously and still apply without JavaScript (870.895167ms)
+  ✖ comments are lazy, isolated by Article ID, recoverable and theme-aware (33566.982166ms)
+  ✔ an edited title and slug keep the discussion term and update the backlink (1757.641209ms)
+  ✔ drafts and WebPs are absent from the entire output (11.120333ms)
+  ✔ routes, CDN cover, headings, canonical, RSS and sitemap (1.770083ms)
+  ▶ list, cards, restored preference and mobile navigation
+    ✔ returning from a keyboard search result restores the archive without a modal (787.094583ms)
+    ✔ archive cards keep the same column widths across years and categories (1080.309167ms)
+    ✔ static search scopes and ranks results, loads on demand and supports keyboard and IME (2012.47375ms)
+    ✔ search drops late fragments and displays a failed load (960.447458ms)
+    ✔ article image gallery is lazy, preserves links, and restores focus and scroll (1204.987958ms)
+    ✔ gallery images link directly to their source with JavaScript disabled (207.244083ms)
+    ✔ paragraph links preserve selection and refuse ambiguous or missing destinations (534.067917ms)
+    ✔ history returns to the article card or title and direct archive visits start at the top (707.646375ms)
+    ✔ the immersive reading shortcut respects page visits, screen size and dialogs (1962.327792ms)
+    ✔ hover and keyboard allow consecutive changes in the reading settings (584.807458ms)
+    ✔ the tablet outline opens from the top of the title area and closes on a keyboard jump (94.02625ms)
+    ✔ Markdown and reference images reserve their intrinsic size (1.648916ms)
+    ✔ the last archive entry is clickable while the article stays at its start (3.363ms)
+    ✔ pagination is before comments without the archive rail and preserves its scroll position (1911.26325ms)
+    ✔ the full outline can be scrolled to its last link without scrolling the article (501.910375ms)
+    ✔ deep closing headings keep distinct destinations at the bottom of the page (654.136333ms)
+    ✔ the touch outline scrolls within a panel and retains accessible section targets (1649.410209ms)
+  ✔ list, cards, restored preference and mobile navigation (18792.913917ms)
+✖ production build and browser behaviour (58776.155333ms)
+ℹ tests 44
+ℹ suites 0
+ℹ pass 42
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 59267.539417
+
+✖ failing tests:
+
+test at tests/site.test.mjs:128:11
+✖ comments are lazy, isolated by Article ID, recoverable and theme-aware (33566.982166ms)
+  locator.evaluate: Timeout 30000ms exceeded.
+  Call log:
+    - waiting for getByRole('region', { name: '欢迎留下你的想法' })
+
+      at TestContext.<anonymous> (/Users/neal/code/creative/blog/day-m6-5/tests/site.test.mjs:326:30)
+      at async TestContext.<anonymous> (/Users/neal/code/creative/blog/day-m6-5/tests/site.test.mjs:128:3) {
+    name: 'TimeoutError',
+    log: [ "  - waiting for getByRole('region', { name: '欢迎留下你的想法' })" ]
+  }
+ ELIFECYCLE  Test failed. See above for more details.

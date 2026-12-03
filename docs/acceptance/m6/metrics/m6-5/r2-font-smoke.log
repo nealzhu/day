@@ -1,0 +1,20 @@
+https://qians.day [
+  'fonts/lxgw-wenkai/v1.530-r1/faces.css',
+  'fonts/lxgw-wenkai/v1.530-r1/faces.896d015a899090f8.css',
+  'fonts/lxgw-wenkai/v1.530-r1/3cc47b4413783b448946.woff2',
+  'fonts/lxgw-wenkai/v1.530-r1/0b53621dec6ce940df46.woff2',
+  'fonts/lxgw-wenkai/v1.530-r1/ab9a33d84a8a3662f8a0.woff2'
+]
+Retrying https://site-cdn.qians.day/fonts/lxgw-wenkai/v1.530-r1/0b53621dec6ce940df46.woff2 after fetch failed (1/2)
+Retrying https://site-cdn.qians.day/fonts/lxgw-wenkai/v1.530-r1/faces.css after fetch failed (1/2)
+Retrying https://site-cdn.qians.day/fonts/lxgw-wenkai/v1.530-r1/faces.896d015a899090f8.css after fetch failed (1/2)
+Retrying https://site-cdn.qians.day/fonts/lxgw-wenkai/v1.530-r1/ab9a33d84a8a3662f8a0.woff2 after fetch failed (1/2)
+CDN font smoke: passed, 5 assets, 9 GET attempts, 14351 ms
+https://giscus.app [
+  'fonts/lxgw-wenkai/v1.530-r1/faces.css',
+  'fonts/lxgw-wenkai/v1.530-r1/faces.896d015a899090f8.css',
+  'fonts/lxgw-wenkai/v1.530-r1/3cc47b4413783b448946.woff2',
+  'fonts/lxgw-wenkai/v1.530-r1/0b53621dec6ce940df46.woff2',
+  'fonts/lxgw-wenkai/v1.530-r1/ab9a33d84a8a3662f8a0.woff2'
+]
+CDN font smoke: passed, 5 assets, 5 GET attempts, 395 ms

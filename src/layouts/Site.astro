@@ -3,12 +3,15 @@ import '../styles/site.css';
 import { fontCdn, fontDirectory, fontPrefix, fontStylesheet } from '../../scripts/font-assets.mjs';
 import ReadingSettings from '../components/ReadingSettings.astro';
 import SiteSearch from '../components/SiteSearch.astro';
+import PwaInstall from '../components/PwaInstall.astro';
+import ImageFallback from '../components/ImageFallback.astro';
 import SiteIcon from '../components/SiteIcon.astro';
 import { categories, categoryKeys } from '../lib/content-model';
 import { categoryPath } from '../lib/posts';
 
 interface Props { title: string; description: string; noindex?: boolean }
 const { title, description, noindex } = Astro.props;
+const pwaEnabled = !import.meta.env.DEV && process.env.QIANS_PWA_DISABLE !== '1';
 const pathname = Astro.url.pathname;
 const fontBase = import.meta.env.MODE === 'preview' ? '' : fontCdn;
 const fontStyle = import.meta.env.DEV ? `/${fontDirectory}/faces.css` : `${fontBase}/${fontPrefix}/${fontStylesheet}`;
@@ -30,6 +33,13 @@ const fontStyle = import.meta.env.DEV ? `/${fontDirectory}/faces.css` : `${fontB
     <title>{title} · 骞言碎语</title>
     <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any" />
+    {pwaEnabled && <>
+      <link rel="manifest" href="/manifest.webmanifest" />
+      <link rel="apple-touch-icon" sizes="192x192" href="/pwa/icon-192.png" />
+      <meta name="apple-mobile-web-app-capable" content="yes" />
+      <meta name="theme-color" media="(prefers-color-scheme: light)" content="#faf8f3" />
+      <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#20211e" />
+    </>}
     <meta name="description" content={description} />
     {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={new URL(pathname, Astro.site)} />}
     <slot name="head" />
@@ -55,10 +65,12 @@ const fontStyle = import.meta.env.DEV ? `/${fontDirectory}/faces.css` : `${fontB
     <footer class="shell colophon">
       <span>© {new Date().getUTCFullYear()} 骞言碎语</span>
       <nav aria-label="页脚导航">
+        {pwaEnabled && <PwaInstall /> }
         <a href="/categories/" aria-label="分类索引" title="分类索引"><SiteIcon name="categories" size={21} /></a>
         <a href="https://github.com/nealzhu" aria-label="GitHub 个人主页" title="GitHub 个人主页"><SiteIcon name="github" /></a>
         <a href="/rss.xml" aria-label="RSS 订阅" title="RSS 订阅"><SiteIcon name="rss" size={21} /></a>
       </nav>
     </footer>
+    <ImageFallback />
   </body>
 </html>

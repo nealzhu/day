@@ -1,0 +1,22 @@
+<script>
+  function markImage(event: Event) {
+    const image = event.target;
+    if (!(image instanceof HTMLImageElement) || !image.matches('img[data-gallery-image], img[data-card-cover]')) return;
+    image.toggleAttribute('data-image-unavailable', event.type === 'error');
+  }
+
+  document.addEventListener('error', markImage, true);
+  document.addEventListener('load', markImage, true);
+  for (const image of document.querySelectorAll<HTMLImageElement>('img[data-gallery-image], img[data-card-cover]')) {
+    if (image.complete && !image.naturalWidth) image.setAttribute('data-image-unavailable', '');
+  }
+</script>
+
+<style is:global>
+  img[data-image-unavailable] {
+    background: var(--inset);
+    color: var(--muted);
+    outline: var(--rule);
+    outline-offset: -1px;
+  }
+</style>

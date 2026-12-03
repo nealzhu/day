@@ -6,6 +6,7 @@ import { rehypeImageGallery } from './scripts/rehype-image-gallery.mjs';
 import { rehypeScrollTables } from './scripts/rehype-scroll-tables.mjs';
 import { serveLocalMedia } from './scripts/local-media.mjs';
 import { verifyArticles } from './scripts/article-files.mjs';
+import { pwa } from './scripts/pwa.mjs';
 import { searchIndex } from './scripts/search-index.mjs';
 
 export default defineConfig({
@@ -27,5 +28,5 @@ export default defineConfig({
         if (mediaBase === '') serveLocalMedia(server);
       },
     },
-  }, searchIndex],
+  }, searchIndex, pwa],
 });

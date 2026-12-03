@@ -1,0 +1,51 @@
+<button id="pwa-install" type="button" hidden>安装应用</button>
+
+<script>
+  interface InstallPrompt extends Event {
+    prompt(): Promise<unknown>;
+  }
+
+  const button = document.querySelector<HTMLButtonElement>('#pwa-install');
+  if (button && 'serviceWorker' in navigator) {
+    let invitation: InstallPrompt | undefined;
+    window.addEventListener('beforeinstallprompt', event => {
+      event.preventDefault();
+      if (matchMedia('(display-mode: standalone)').matches) return;
+      invitation = event as InstallPrompt;
+      button.hidden = false;
+    });
+    button.addEventListener('click', () => {
+      const prompt = invitation;
+      invitation = undefined;
+      button.hidden = true;
+      void prompt?.prompt().catch(() => {});
+    });
+    window.addEventListener('appinstalled', () => {
+      invitation = undefined;
+      button.hidden = true;
+    });
+
+    function register() {
+      const start = () => {
+        void navigator.serviceWorker.register('/sw.js', { scope: '/', updateViaCache: 'none' }).catch(() => {});
+      };
+      if ('requestIdleCallback' in window) window.requestIdleCallback(start, { timeout: 2000 });
+      else setTimeout(start, 500);
+    }
+
+    if (document.readyState === 'complete') register();
+    else window.addEventListener('load', register, { once: true });
+  }
+</script>
+
+<style>
+  button:not([hidden]) {
+    min-height: 44px;
+    padding-inline: var(--s1);
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+  }
+  button:is(:hover, :focus-visible) { color: var(--accent); }
+</style>

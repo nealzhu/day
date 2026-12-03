@@ -1,0 +1,4 @@
+{"test":"install available","eligibility":{"installabilityErrors":[]},"title":"文章 · 骞言碎语","button":"安装应用"}
+{"test":"protocol display mode","mode":"standalone","url":"http://localhost:37640/","pages":["http://localhost:37640/","http://localhost:37640/"]}
+{"test":"installed application launch","targetCreated":true,"start":"http://localhost:37640/","standalone":true,"buttonHidden":true}
+{"test":"uninstalled temporary app"}

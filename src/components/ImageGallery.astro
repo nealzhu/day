@@ -1,5 +1,8 @@
+<p id="image-viewer-status" role="status" style="margin: 0"></p>
+
 <script>
   const gallery = document.querySelector<HTMLElement>('[data-image-gallery]');
+  const status = document.querySelector<HTMLElement>('#image-viewer-status')!;
   let opening = false;
 
   gallery?.addEventListener('click', async event => {
@@ -11,11 +14,13 @@
     event.preventDefault();
     if (opening || document.querySelector(':modal')) return;
     opening = true;
+    status.textContent = '';
     try {
       const { openImageViewer } = await import('../lib/image-viewer');
       if (!document.querySelector(':modal')) openImageViewer(gallery, trigger);
     } catch {
-      if (!document.querySelector(':modal')) location.assign(trigger.href);
+      if (!navigator.onLine) status.textContent = '当前离线，暂时无法打开图片浏览。';
+      else if (!document.querySelector(':modal')) location.assign(trigger.href);
     } finally {
       opening = false;
     }

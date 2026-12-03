@@ -1,0 +1,100 @@
+https://c00c7e4a.qians-day.pages.dev/sw.js
+HTTP/2 200
+content-type: application/javascript; charset=utf-8
+access-control-allow-origin: *
+cache-control: no-cache, no-store, must-revalidate
+service-worker-allowed: /
+x-content-type-options: nosniff
+cf-ray: a63ccbc93cb77d6c-HKG
+https://c00c7e4a.qians-day.pages.dev/manifest.webmanifest
+HTTP/2 200
+content-type: application/manifest+json; charset=utf-8
+access-control-allow-origin: *
+cache-control: no-cache, must-revalidate
+x-content-type-options: nosniff
+cf-ray: a63ccbcd287808d9-HKG
+https://c00c7e4a.qians-day.pages.dev/pwa/icon-192.png
+HTTP/2 200
+content-type: image/png
+access-control-allow-origin: *
+cache-control: public, max-age=0, must-revalidate
+x-content-type-options: nosniff
+cf-ray: a63ccbd15aa2dd9c-HKG
+https://c00c7e4a.qians-day.pages.dev/offline/
+HTTP/2 200
+content-type: text/html; charset=utf-8
+access-control-allow-origin: *
+cache-control: public, max-age=0, must-revalidate
+x-content-type-options: nosniff
+cf-ray: a63ccbd47d1308bc-HKG
+https://c00c7e4a.qians-day.pages.dev/pagefind/release.json
+HTTP/2 200
+content-type: application/json
+access-control-allow-origin: *
+cache-control: no-cache, must-revalidate
+x-content-type-options: nosniff
+cf-ray: a63ccbd7cb01ddc5-HKG
+https://c00c7e4a.qians-day.pages.dev/pagefind/pagefind.js
+HTTP/2 200
+content-type: application/javascript
+access-control-allow-origin: *
+cache-control: no-cache, must-revalidate
+x-content-type-options: nosniff
+cf-ray: a63ccbdbee2c02be-HKG
+https://site-cdn.qians.day/posts/01K00000000000000000000000/test-27e984fd8dc5.webp
+HTTP/2 200
+content-type: image/webp
+content-length: 436
+vary: Origin
+access-control-allow-origin: https://qians.day
+cache-control: public, max-age=31536000, immutable
+cf-cache-status: DYNAMIC
+cf-ray: a63ccbdd6c9addbc-HKG
+https://site-cdn.qians.day/site/card-placeholder-ffdf4a3ffd68.webp
+HTTP/2 200
+content-type: image/webp
+content-length: 6796
+vary: Origin
+access-control-allow-origin: https://qians.day
+cache-control: public, max-age=31536000, immutable
+cf-cache-status: DYNAMIC
+cf-ray: a63ccbdf2ae92119-HKG
+https://site-cdn.qians.day/fonts/lxgw-wenkai/v1.530-r1/faces.896d015a899090f8.css
+HTTP/2 200
+content-type: text/css
+content-length: 222570
+vary: Origin
+access-control-allow-origin: https://qians.day
+cache-control: public, max-age=31536000, immutable
+cf-cache-status: DYNAMIC
+cf-ray: a63ccbe22b9b383f-HKG
+HTTP/2 200
+content-type: font/woff2
+content-length: 12204
+vary: Origin
+access-control-allow-origin: https://qians.day
+cache-control: public, max-age=31536000, immutable
+cf-cache-status: DYNAMIC
+cf-ray: a63ccbe41c7a84d2-HKG
+https://b29b9bd3.qians-day.pages.dev/sw.js
+HTTP/2 200
+content-type: application/javascript; charset=utf-8
+access-control-allow-origin: *
+cache-control: no-cache, no-store, must-revalidate
+service-worker-allowed: /
+x-content-type-options: nosniff
+cf-ray: a63cd79c4c55cb79-HKG
+https://b29b9bd3.qians-day.pages.dev/manifest.webmanifest
+HTTP/2 200
+content-type: application/manifest+json; charset=utf-8
+access-control-allow-origin: *
+cache-control: no-cache, must-revalidate
+x-content-type-options: nosniff
+cf-ray: a63cd79dbbe10946-HKG
+https://b29b9bd3.qians-day.pages.dev/pagefind/release.json
+HTTP/2 200
+content-type: application/json
+access-control-allow-origin: *
+cache-control: no-cache, must-revalidate
+x-content-type-options: nosniff
+cf-ray: a63cd79f2f1b050b-HKG

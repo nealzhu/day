@@ -48,7 +48,10 @@ import SiteIcon from './SiteIcon.astro';
   const pageSize = 10;
   const idleMessage = '按标题、摘要或正文搜索。';
   const errorMessage = '搜索暂时无法加载，请刷新页面后重试。';
-  let engine: Promise<Pagefind> | undefined;
+  const offlineMessage = '当前离线，恢复网络后即可搜索。';
+  const legacyPath = '/pagefind/pagefind.js';
+  let modulePath: Promise<string>;
+  let engine: { path: string; instance: Promise<Pagefind> } | undefined;
   let opener: HTMLElement = trigger;
   let composing = false;
   let revision = 0;
@@ -56,12 +59,32 @@ import SiteIcon from './SiteIcon.astro';
   let hits: SearchHit[] = [];
   let shown = 0;
 
-  function loadPagefind() {
-    const modulePath = '/pagefind/pagefind.js';
-    return engine ??= import(/* @vite-ignore */ modulePath).then(async (pagefind: Pagefind) => {
+  async function latestModulePath() {
+    const response = await fetch('/pagefind/release.json', { cache: 'no-store' });
+    // An older Pages deployment can still serve the original, stable bundle after rollback.
+    if (response.status === 404) return legacyPath;
+    if (!response.ok) throw new Error('Search release unavailable');
+    const { revision } = await response.json();
+    if (typeof revision !== 'string' || !/^[a-f0-9]{20}$/.test(revision)) throw new Error('Invalid search release');
+    return `/pagefind/releases/${revision}/pagefind.js`;
+  }
+
+  function selectRelease() {
+    modulePath = latestModulePath();
+  }
+
+  function loadPagefind(path: string) {
+    if (engine?.path === path) return engine.instance;
+    const instance: Promise<Pagefind> = import(/* @vite-ignore */ path).then(async (pagefind: Pagefind) => {
       await pagefind.init();
       return pagefind;
     });
+    engine = { path, instance };
+    return instance;
+  }
+
+  function searchError() {
+    return navigator.onLine ? errorMessage : offlineMessage;
   }
 
   function openSearch(previous: HTMLElement) {
@@ -70,12 +93,15 @@ import SiteIcon from './SiteIcon.astro';
     opener = (panel?.id && document.querySelector<HTMLElement>(`[popovertarget="${CSS.escape(panel.id)}"]`)) || previous;
     input.value = '';
     composing = false;
-    clearResults(idleMessage);
+    clearResults(navigator.onLine ? idleMessage : offlineMessage);
     dialog.showModal();
     viewport?.addEventListener('resize', fitViewport);
     fitViewport();
     input.focus();
-    prepareSearch(revision);
+    if (navigator.onLine) {
+      selectRelease();
+      prepareSearch(revision);
+    }
   }
 
   function fitViewport() {
@@ -84,8 +110,8 @@ import SiteIcon from './SiteIcon.astro';
   }
 
   function prepareSearch(current: number) {
-    loadPagefind().catch(() => {
-      if (isCurrent(current)) status.textContent = errorMessage;
+    modulePath.then(loadPagefind).catch(() => {
+      if (isCurrent(current)) status.textContent = searchError();
     });
   }
 
@@ -137,27 +163,50 @@ import SiteIcon from './SiteIcon.astro';
     status.textContent = more.hidden ? `找到 ${hits.length} 篇文章` : `已显示 ${shown} 篇，共 ${hits.length} 篇`;
   }
 
+  async function showHits(query: string, current: number, path: string) {
+    const pagefind = await loadPagefind(path);
+    if (!isCurrent(current)) return;
+    const response = await pagefind.search(query);
+    if (!isCurrent(current)) return;
+    hits = response.results;
+    if (hits.length) await appendResults(current);
+    else status.textContent = '没有找到匹配的文章。';
+  }
+
   async function search(query: string, current: number) {
     try {
-      const pagefind = await loadPagefind();
-      if (!isCurrent(current)) return;
-      const response = await pagefind.search(query);
-      if (!isCurrent(current)) return;
-      hits = response.results;
-      if (hits.length) await appendResults(current);
-      else status.textContent = '没有找到匹配的文章。';
+      const path = await modulePath;
+      try {
+        await showHits(query, current, path);
+      } catch (error) {
+        if (!isCurrent(current) || !navigator.onLine) throw error;
+        selectRelease();
+        const next = await modulePath;
+        if (next === path) throw error;
+        await showHits(query, current, next);
+      }
     } catch {
-      if (isCurrent(current)) status.textContent = errorMessage;
+      if (isCurrent(current)) status.textContent = searchError();
     }
   }
 
   function queueSearch() {
     const query = input.value.trim();
-    clearResults(query ? '正在搜索…' : idleMessage);
+    clearResults(navigator.onLine ? (query ? '正在搜索…' : idleMessage) : offlineMessage);
+    if (!navigator.onLine) return;
     const current = revision;
     if (query) timer = window.setTimeout(() => void search(query, current), 150);
     else prepareSearch(current);
   }
+
+  window.addEventListener('offline', () => {
+    if (dialog.open) clearResults(offlineMessage);
+  });
+  window.addEventListener('online', () => {
+    if (!dialog.open) return;
+    selectRelease();
+    queueSearch();
+  });
 
   trigger.addEventListener('click', () => openSearch(trigger));
   document.querySelector('#search-close')!.addEventListener('click', () => dialog.close());
@@ -195,7 +244,7 @@ import SiteIcon from './SiteIcon.astro';
       if (isCurrent(current)) results.querySelectorAll('a')[start]?.focus();
     } catch {
       if (isCurrent(current)) {
-        status.textContent = errorMessage;
+        status.textContent = searchError();
         more.disabled = false;
         more.focus();
       }

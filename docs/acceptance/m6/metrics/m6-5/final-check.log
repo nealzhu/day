@@ -1,0 +1,27 @@
+
+> qians-day@0.1.0 check /Users/neal/code/creative/blog/day-m6-5
+> astro check
+
+00:13:05 [vite] Re-optimizing dependencies because vite config has changed
+00:13:05 [content] Syncing content
+00:13:05 [content] Synced content
+00:13:05 [types] Generated 269ms
+00:13:05 [check] Getting diagnostics for Astro files in /Users/neal/code/creative/blog/day-m6-5...
+docs/acceptance/m6/metrics/m6-5/pwa-retention.mjs:210:16 - warning ts(80007): 'await' has no effect on the type of this expression.
+
+210   assert.equal(await context.pages()[0].url(), 'about:blank');
+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+src/components/SiteSearch.astro:288:15 - warning ts(6385): 'keyCode' is deprecated.
+
+288         event.keyCode === 229 || event.ctrlKey || event.metaKey || event.altKey || document.querySelector(':modal')) return;
+                  ~~~~~~~
+src/components/SiteSearch.astro:258:49 - warning ts(6385): 'keyCode' is deprecated.
+
+258     if (composing || event.isComposing || event.keyCode === 229) {
+                                                    ~~~~~~~
+
+Result (79 files):
+- 0 errors
+- 0 warnings
+- 3 hints

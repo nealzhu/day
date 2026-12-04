@@ -14,14 +14,40 @@ Pages 项目 `qians-day` 的生产分支是 `main`，R2 桶 `website` 通过 CDN
 - **同步失败。** 核对生产环境变量、凭据范围和步骤日志中的分页请求与条件 PUT。媒体先运行 `pnpm run verify:media` 检查路径及内容哈希。字体先确认版本目录、CSS 哈希、WOFF2 签名及 OFL，再看 `_cdn-acceptance/` 标记对应的清单与策略。重跑复用已创建对象。
 - **字体交付异常。** 用原始 URL 和 `Origin: https://qians.day`／`Origin: https://giscus.app` 检查字节、CORS、MIME 和缓存头。哈希 CSS、WOFF2 应为一年 immutable，稳定 CSS 和 OFL 走 `no-cache`。若确认 CDN 保留旧的 CORS 表示，先用带查询参数的请求对照缓存未命中，再按已确认的受影响前缀清除边缘缓存并复查原地址。站点若另行配置 CSP，字体及字体样式所用的 CDN 须获允许。 [R2 CORS](https://developers.cloudflare.com/r2/buckets/cors/) · [Cloudflare 前缀清理](https://developers.cloudflare.com/cache/how-to/purge-cache/purge_by_prefix/)
 - **只读全量复核。** 在仓库根目录执行 `pnpm run verify:cdn-fonts` 和 `pnpm run verify:cdn-fonts --comments`。每个 Origin 校验完整字体清单。手动发布时的 `full_cdn_font_check` 会在部署作业中强制全量复核两个 Origin。
-- **字体升级与保留。** 在隔离预览生成和验证新修订，更新 [fontRelease](../scripts/font-assets.mjs)，复核正文与 Giscus，再通过现有工作流发布。现有清单及对象继续服务历史页面和回滚。回滚可选择已验收 Pages 产物或恢复旧修订配置并重新发布。图片字节变化也换哈希地址。保留仍服务历史版本的 R2 对象。
-- **Pages 发布或回滚。** 部署失败核对 Wrangler 项目、分支、权限与 dist。已发布版本故障可在 Pages Deployments 选择已知健康的生产产物。回滚后验证域名响应、旧页面的哈希资源、Pagefind、Worker 生命周期和复访。 [Pages 回滚](https://developers.cloudflare.com/pages/configuration/rollbacks/)
+- **字体升级与保留。** 在隔离预览生成和验证新修订，更新 [fontRelease](../scripts/font-assets.mjs)，复核正文与 Giscus，再通过现有工作流发布。保留仍服务历史版本的 R2 对象。图片字节变化也换哈希地址。字体回滚按下节选用已部署产物或从源码重发。
+- **Pages 发布或回滚。** 部署失败核对 Wrangler 项目、分支、权限与 dist。记录当前和目标生产部署的 SHA 与唯一 Pages URL。目标仍提供有效根作用域 Worker 时，可在 Pages Deployments 切回已知健康的生产产物。目标早于 PWA 时按下文先退役。回滚后验证域名响应、旧页面的哈希资源、Pagefind、Worker 生命周期和复访。 [Pages 回滚](https://developers.cloudflare.com/pages/configuration/rollbacks/)
 
 正常更新文章时，已有对象复用，文字修改预期为 0 次条件 PUT，新增图片只上传缺失键；已验收字体通常 5 次 GET。按 Actions 日志检查 R2 清单分页、对象复用、PUT、CDN 校验模式、重试次数及各阶段耗时。常态同步建议中位 ≤5 s，Pages 步骤建议中位 ≤15 s。全量独立统计。 [增量回归测试](../tests/font-sync.test.mjs)
 
+## 旧字体源码回滚
+
+切回已部署的健康 Pages 产物时，页面继续读取该产物引用的 R2 字体，直接验证这些 URL 即可。需要让后续从 `main` 构建的发布持续使用旧字体时，另开源码回滚 PR。下面用旧版 `v1.530` 演示。
+
+1. 在干净工作树拉取最新 `origin/main` 后创建回滚分支。从固定提交恢复完整目录，包含 321 个 WOFF2、CSS 和 OFL。浅克隆缺少固定提交时，下面的命令会按 SHA 取回。提交恢复后的目录，确保 Actions 的新检出包含全部文件。
+
+   ```sh
+   git fetch origin main
+   git switch -c revert/wenkai-v1-530 origin/main
+   font_snapshot=a1ba771a9a04925145d78058df4a374745a83b49
+   git cat-file -e "$font_snapshot^{commit}" 2>/dev/null || git fetch --depth=1 origin "$font_snapshot"
+   git restore --source="$font_snapshot" --staged --worktree -- labs/typography/fonts/v1.530
+   ```
+
+2. 在 [font-assets.mjs](../scripts/font-assets.mjs) 把 `fontRelease` 定义换成以下内容。目录必须是此次恢复并提交的路径。站点、评论、预览和发布校验共用此配置。
+
+   ```js
+   export const fontRelease = Object.freeze({
+     ...baselineFont,
+     directory: 'labs/typography/fonts/v1.530',
+   });
+   ```
+
+3. 运行 `pnpm run verify:media`、`pnpm run check`、`pnpm test` 和 `pnpm run build`。清单应含 324 项，正文引用 `v1.530/faces.a59f232fe7586593.css`，Giscus 主题引用 `v1.530/faces.css`。在 PR Check 通过后按正常流程审核合入。
+4. 跟踪合并 SHA 的 Production Deploy。同步阶段复用历史对象，按需创建哈希 CSS 别名，待 CDN 校验通过再发布 Pages。保留两个字体前缀。部署成功后，在对应的回滚提交检出中分别运行 `pnpm run verify:cdn-fonts` 和 `pnpm run verify:cdn-fonts --comments`，再检查正文和 Giscus 实际用字。恢复 `v1.530-r1` 时通过新的 PR 恢复正式配置，并将临时恢复的旧目录移回 Git 历史。 [部署工作流](../.github/workflows/deploy.yml)
+
 ## PWA 更新与停用
 
-生产 `/sw.js` 应返回 JavaScript、`Service-Worker-Allowed: /` 及 `no-cache, no-store, must-revalidate`。Manifest 应返回 `application/manifest+json` 并重验。确认新 Worker 到达 waiting 后关闭旧版本受控标签页，再打开新页面确认激活。出现缓存故障时，用一次性浏览器配置记录 Worker、Cache Storage 和 Workbox 索引，并复测离线缺页与联网恢复。避免清理个人浏览数据。
+启用 PWA 时，生产 `/sw.js` 应返回 JavaScript、`Service-Worker-Allowed: /` 及 `no-cache, no-store, must-revalidate`。Manifest 应返回 `application/manifest+json` 并重验。确认新 Worker 到达 waiting 后关闭旧版本受控标签页，再打开新页面确认激活。出现缓存故障时，用一次性浏览器配置记录 Worker、Cache Storage 和 Workbox 索引，并复测离线缺页与联网恢复。避免清理个人浏览数据。
 
 | 运行时缓存 | 条数 × 单条上限 | 过期 |
 | --- | --- | --- |
@@ -33,7 +59,42 @@ Pages 项目 `qians-day` 的生产分支是 `main`，R2 桶 `website` 通过 CDN
 
 表内总响应体理论上限为 61.25 MiB，另计元数据和浏览器存储开销。安装期预算为 192 KiB、最多 12 个哈希依赖。浏览器配额可提前回收内容。 [缓存规则](../src/pwa/sw.ts) · [预缓存预算](../scripts/pwa.mjs)
 
-回滚到已有 PWA 的发布时沿用 `/sw.js`，复查多标签页切换与双方版本的旧灯箱、搜索和离线复访。需要停用时，在既有的 [Production Deploy](../.github/workflows/deploy.yml) 手动入口选择 `disable_pwa`，先发布同地址退役 Worker。它会清理本站 PWA 缓存并注销注册，保留无关缓存。取得受控访问已完成退役的证据后，再决定后续的生产构建方式。预演用隔离夹具的 retire 版本。 [退役 Worker](../scripts/pwa-retire.js)
+回滚到已有 PWA 的发布时沿用 `/sw.js`，复查多标签页切换与双方版本的旧灯箱、搜索和离线复访。
+
+### 回滚到 PWA 之前
+
+1. 等当前生产发布结束，在回滚窗口暂停合入会触发普通生产发布的 PR。记录当前部署、回滚目标和实际退役作业的 SHA。用 [Production Deploy](../.github/workflows/deploy.yml) 手动运行 `main`，启用 `disable_pwa`。这一步先发布当前站点内容与同地址的退役 Worker。
+2. 核对生产 `/sw.js` 返回 200、JavaScript MIME、根作用域及禁缓存头，且字节与[退役 Worker](../scripts/pwa-retire.js)一致。在先前由旧 Worker 控制的隔离浏览器中触发更新，可通过 DevTools 的 Service Workers 面板选择 Update。等旧注册与 `qians-pwa-*` 缓存已清理，并检查无关缓存仍在。关闭旧标签后重开，确认无 Worker 控制、无安装入口，在线阅读可用。
+3. 若还要撤回站点内容，用目标源码构建旧站点，随同目标产物继续在根路径发布退役脚本，覆盖在上一步尚未回访的浏览器。直接切回缺少 `/sw.js` 的旧 Pages 产物会令更新返回 404，旧 Worker 仍可能控制页面。
+
+以下在仓库根目录以 Bash 或 Zsh 执行，使用 Node.js 24 及目标提交锁定的 pnpm。示例目标 `e48e406` 早于 PWA。执行时将两个 SHA 分别换成已选目标与实际成功的退役作业 SHA，并确认旧站点所引用的 R2 媒体和字体仍可读取。
+
+```sh
+set -e
+target_sha=e48e406e5c9b66b7b740959d2ed13995e3d370df
+retire_sha=a1ba771a9a04925145d78058df4a374745a83b49
+rollback_work=$(mktemp -d)
+git worktree add --detach "$rollback_work/source" "$target_sha"
+pnpm --dir "$rollback_work/source" install --frozen-lockfile
+pnpm --dir "$rollback_work/source" run verify:media
+MEDIA_BASE_URL=https://site-cdn.qians.day pnpm --dir "$rollback_work/source" run build
+
+dist="$rollback_work/source/dist"
+test ! -e "$dist/sw.js"
+test ! -e "$dist/manifest.webmanifest"
+sw_headers=$(git show "$retire_sha:public/_headers" | sed -n '/^\/sw\.js$/,/^$/p')
+test -n "$sw_headers"
+git show "$retire_sha:scripts/pwa-retire.js" > "$dist/sw.js"
+printf '\n%s\n' "$sw_headers" >> "$dist/_headers"
+```
+
+在隔离环境确认产物能显示目标内容，并验证曾由旧 Worker 控制的浏览器即使错过第一步也会收到退役脚本。验收后由维护者把这份 `dist` 发布到 `qians-day` 的生产分支，记录新 Pages URL、目标 SHA 与退役作业 SHA。 [Pages 直接上传](https://developers.cloudflare.com/pages/get-started/direct-upload/)
+
+```sh
+pnpm exec wrangler pages deploy "$dist" --project-name=qians-day --branch=main
+```
+
+上线后按第 2 步复查正式域名及缓存，另核对旧版文章、图片、搜索和评论。停用期间继续保留这个 `/sw.js` 响应。后续普通 `main` 发布会按主线重新构建并默认开启 PWA，恢复前先确认待发布版本和客户端更新路径。
 
 ## 回归与性能
 

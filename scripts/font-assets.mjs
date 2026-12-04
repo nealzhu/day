@@ -7,7 +7,6 @@ export const fontSourceVersion = 'v1.530';
 export const baselineFont = Object.freeze({
   revision: fontSourceVersion, subsets: 321,
   cssHash: 'a59f232fe7586593306b20a833093a5956019462d0ea766afbf939bdae876c77',
-  directory: `labs/typography/fonts/${fontSourceVersion}`,
   prefix: `fonts/lxgw-wenkai/${fontSourceVersion}`,
 });
 export const fontRelease = Object.freeze({

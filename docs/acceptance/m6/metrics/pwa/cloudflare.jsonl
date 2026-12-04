@@ -1,6 +1,0 @@
-{"test":"Pages A online and offline","browser":"158.0.8127.89","url":"https://m6-4-pwa-validation.qians-day.pages.dev","aRevision":"ab56ccb56a75844a45a6","aTime":1796240418655.7,"offlineCached":200,"offlineMiss":503}
-{"test":"Pages A to B","bUrl":"https://9e92e61e.qians-day.pages.dev","bRevision":"451e3675a474ef98accc","waiting":true,"oldLazyChunk":true,"noReload":true}
-{"test":"failure","error":"Error: Timeout () => navigator.serviceWorker.getRegistration().then(r=>r?.waiting?.state==='installed')\n    at eventually (file:///private/tmp/qians-m64-cloud-check.mjs:21:9)\n    at async file:///private/tmp/qians-m64-cloud-check.mjs:84:3"}
-{"test":"Pages A online and offline","browser":"158.0.8127.89","url":"https://m6-4-pwa-validation.qians-day.pages.dev","aRevision":"ab56ccb56a75844a45a6","aTime":1796240567588.4,"offlineCached":200,"offlineMiss":503}
-{"test":"Pages A to B","bUrl":"https://6ee0be03.qians-day.pages.dev","bRevision":"451e3675a474ef98accc","waiting":true,"oldLazyChunk":true,"noReload":true}
-{"test":"Pages preview restored A","restored":"https://53f1811e.qians-day.pages.dev","aRevision":"ab56ccb56a75844a45a6","waiting":true,"oldLazyChunk":true,"searchRestored":true,"sameDocument":true}

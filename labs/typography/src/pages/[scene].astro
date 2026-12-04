@@ -2,6 +2,7 @@
 import { Content as Essay } from '../samples/essay.md';
 import { Content as Tech } from '../samples/tech.md';
 import Life from '../samples/life.astro';
+import { fontPrefix } from '../../../../scripts/font-assets.mjs';
 import '../styles/reading.css';
 
 export function getStaticPaths() {
@@ -21,7 +22,7 @@ const { Body, title, section } = Astro.props;
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <meta name="robots" content="noindex" />
   <title>{title} · 排版实验</title>
-  <link rel="stylesheet" crossorigin="anonymous" href="http://127.0.0.1:4602/fonts/v1.530/faces.css" />
+  <link rel="stylesheet" crossorigin="anonymous" href={`http://127.0.0.1:4602/${fontPrefix}/faces.css`} />
   <script is:inline>
     const params = new URLSearchParams(location.search);
     const root = document.documentElement;

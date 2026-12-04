@@ -21,6 +21,10 @@ const port = Number(values.port);
 if (!values.work || !variants.includes(values.variant) || !experiments.includes(values.experiment) ||
     !Number.isInteger(port) || port < 1024 || port > 65_400) throw new Error('Pass --work, a valid --port, --variant and --experiment');
 const work = resolve(values.work);
+await readFile(join(work, values.variant, 'faces.css')).catch(error => {
+  if (error.code !== 'ENOENT') throw error;
+  throw new Error(`Missing ${values.variant} fonts in ${work}. See scripts/performance/README.md.`, { cause: error });
+});
 const project = join(work, values.published ? 'published-site' : 'fixture-site');
 if (values.build) {
   await mkdir(project);
@@ -81,7 +85,7 @@ async function handleFonts(req, res) {
   const name = pathname.split('/').at(-1);
   const variant = variants.find(v => pathname === `/${prefixes[v]}/${name}`);
   if (!variant || !/^(?:[a-f0-9]{20}\.woff2|faces\.css|OFL\.txt)$/.test(name)) return res.writeHead(404).end();
-  const dir = variant === 'baseline' ? baselineFont.directory : join(work, variant);
+  const dir = join(work, variant);
   if (!fontBytes.has(pathname)) {
     let bytes = await readFile(join(dir, name));
     if (name === 'faces.css' && variant === values.variant) {
@@ -114,7 +118,7 @@ async function handleSite(req, res) {
   if (!pageBytes.has(cacheKey)) {
     let bytes = await readFile(path);
     if (extension === '.html') {
-      let html = bytes.toString().replace(/href="\/fonts\/lxgw-wenkai\/[^/"?]+\/faces\.css"/g, `href="${css}"`);
+      let html = bytes.toString().replace(/href="\/fonts\/lxgw-wenkai\/[^/"?]+\/faces(?:\.[a-f0-9]{16})?\.css"/g, `href="${css}"`);
       if (values.experiment === 'preload' || values.experiment === 'priority') {
         const first = JSON.parse(await readFile(join(work, variant + '.json'), 'utf8')).assets[0].file;
         const priority = values.experiment === 'priority' ? ' fetchpriority="high"' : '';

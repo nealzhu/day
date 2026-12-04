@@ -4,18 +4,20 @@ import { join } from 'node:path';
 import { parseArgs } from 'node:util';
 import { gzipSync } from 'node:zlib';
 import { chromium } from 'playwright-core';
-import { fontDirectory, fontPrefix } from '../font-assets.mjs';
+import { fontDirectory, fontPrefix, fontStylesheet } from '../font-assets.mjs';
 import { origins, profiles } from './config.mjs';
 
-const { values: { candidate, desktop } } = parseArgs({ options: {
-  candidate: { type: 'string' }, desktop: { type: 'boolean' },
+const { values: { candidate, baseline, desktop } } = parseArgs({ options: {
+  candidate: { type: 'string' }, baseline: { type: 'string' }, desktop: { type: 'boolean' },
 } });
 const { width, height, hasTouch, isMobile } = profiles[desktop ? 'desktop' : 'mobile'];
 const paths = ['/', '/posts/m2-smoke-test/', '/posts/m2-smoke-no-image-test/',
   '/posts/lab-tech/', '/posts/lab-life/', '/posts/lab-essay/', '/posts/lab-markdown/'];
 const prefix = `${origins.local}/${fontPrefix}/`;
-const styles = await readFile(join(candidate ?? fontDirectory, 'faces.css'));
+const source = baseline ?? fontDirectory;
+const styles = await readFile(join(candidate ?? source, 'faces.css'));
 const candidateFiles = new Set(candidate ? await readdir(candidate) : []);
+const assetPath = name => join(candidateFiles.has(name) ? candidate : source, name);
 const results = {};
 const browser = await chromium.launch({ channel: 'chrome' });
 
@@ -24,12 +26,12 @@ try {
     const context = await browser.newContext({ viewport: { width, height }, hasTouch, isMobile });
     try {
       const page = await context.newPage();
-      if (candidate) {
+      if (candidate || baseline) {
         await page.route(`${prefix}*`, async route => {
           const name = route.request().url().slice(prefix.length);
-          if (name === 'faces.css') return route.fulfill({ contentType: 'text/css', body: styles });
-          if (!candidateFiles.has(name) || !name.endsWith('.woff2')) return route.continue();
-          return route.fulfill({ contentType: 'font/woff2', body: await readFile(join(candidate, name)) });
+          if (name === 'faces.css' || name === fontStylesheet) return route.fulfill({ contentType: 'text/css', body: styles });
+          if (!/^[a-f0-9]{20}\.woff2$/.test(name) || (!baseline && !candidateFiles.has(name))) return route.continue();
+          return route.fulfill({ contentType: 'font/woff2', body: await readFile(assetPath(name)) });
         });
       }
       const requested = new Set();
@@ -74,7 +76,7 @@ try {
       }
       const downloads = {};
       for (const name of [...requested].sort()) {
-        downloads[name] = (await stat(join(candidateFiles.has(name) ? candidate : fontDirectory, name))).size;
+        downloads[name] = (await stat(assetPath(name))).size;
       }
       if (!requested.size || dom.fontErrors || failed.length) throw new Error(`${path}: missing font downloads or errors ${failed.join(', ')}`);
       results[path] = { ...dom, glyphs, downloads,

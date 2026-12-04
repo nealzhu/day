@@ -22,6 +22,6 @@
 仓库目前尚未为站点源代码指定统一许可证。作者确认后，可选择 MIT 许可覆盖自有站点代码与工程脚本。若更重视明确的专利授权条款，可选 Apache-2.0。正式许可应明确代码适用范围以及原创文章、图片和第三方素材的权利边界。 [MIT 正文](https://opensource.org/license/mit) · [Apache-2.0 正文](https://www.apache.org/licenses/LICENSE-2.0)
 
 - 原创文章和照片的使用依作者或相应权利人的授权。媒体上传前确认发布与再分发权利。代码许可应明确排除未授权的原创内容。
-- 霞鹜文楷使用 SIL Open Font License 1.1。分发子集时保留原版 OFL 和版权声明，沿用 OFL 及上游关于字体名称、Web 子集化和单独销售限制的说明。 [当前修订 OFL](../labs/typography/fonts/v1.530-r1/OFL.txt) · [旧修订 OFL](../labs/typography/fonts/v1.530/OFL.txt) · [上游 v1.530](https://github.com/lxgw/LxgwWenKai/tree/v1.530)
+- 霞鹜文楷使用 SIL Open Font License 1.1。分发子集时保留原版 OFL 和版权声明，沿用 OFL 及上游关于字体名称、Web 子集化和单独销售限制的说明。 [当前修订 OFL](../labs/typography/fonts/v1.530-r1/OFL.txt) · [旧修订 OFL](https://github.com/nealzhu/day/blob/a1ba771a9a04925145d78058df4a374745a83b49/labs/typography/fonts/v1.530/OFL.txt) · [上游 v1.530](https://github.com/lxgw/LxgwWenKai/tree/v1.530)
 - GitHub Octicons 沿用仓库内的 MIT 通知。排版实验室两张 CC0 照片来自 scikit-image 0.25.2，咖啡照片作者为 Rachel Michetti，Chelsea 照片作者为 Stefan van der Walt。 [图标许可](../public/licenses/octicons.txt) · [照片来源](https://github.com/scikit-image/scikit-image/blob/v0.25.2/skimage/data/_fetchers.py)
 - 直接依赖使用 MIT、Apache-2.0 或二者择一，Giscus 为外部服务。升级或独立再分发时按锁文件及发行包核对具体依赖、传递依赖和保留通知的要求。 [依赖声明](../package.json) · [锁文件](../pnpm-lock.yaml)

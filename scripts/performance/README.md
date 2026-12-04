@@ -29,3 +29,18 @@ uv run --python 3.12 --no-project --with fonttools==4.68.0 --with brotli==1.2.1 
 ```
 
 `font-outline-audit.py` 比较上游与分包轮廓和度量。`pnpm run verify:media` 则核对正式清单的样式、许可、子集签名和内容哈希。两者分别覆盖生成候选和已选发布版本。 [分包策略及变体](https://github.com/nealzhu/day/blob/a1ba771a9a04925145d78058df4a374745a83b49/docs/acceptance/m6/FONT-OPTIMIZATION.md) · [字体运维](../../docs/OPERATIONS.md#部署和-r2)
+
+## 复现旧版字体对照
+
+排版实验室默认使用正式字体。需要复跑 M6.2 或 M6.3 旧版对照时，将 Git 快照中的 `v1.530` 恢复到测试工作目录的 `baseline/` 下。这个目录包含 321 个 WOFF2、样式表与 OFL。若浅克隆缺少该提交，先用 `git fetch origin a1ba771a9a04925145d78058df4a374745a83b49` 取回。 [固定快照](https://github.com/nealzhu/day/tree/a1ba771a9a04925145d78058df4a374745a83b49/labs/typography/fonts/v1.530)
+
+```sh
+set -o pipefail
+font_work=$(mktemp -d)
+mkdir "$font_work/baseline"
+git archive a1ba771a9a04925145d78058df4a374745a83b49:labs/typography/fonts/v1.530 \
+  | tar -xf - -C "$font_work/baseline"
+```
+
+- **M6.2 分包。** 如已按上节生成候选，将旧版解包到同一个 `font_work`。运行 `node scripts/performance/font-staging.mjs --work "$font_work" --build --variant baseline`。在另一个终端用 `browser.mjs --site=local --font-cases` 采样。将 `frequency/`、`cooccurrence/` 放在同目录后，`font-results.py "$font_work"` 可汇总三组。旧版码点核对使用 `font-cmaps.py --directory "$font_work/baseline" --expected-subsets 321`。复跑早期分包试验时，`font-pilot.py` 和 `font-pilot.mjs` 均用 `--baseline "$font_work/baseline"` 指定旧版输入。
+- **M6.3 交付。** 运行 `node scripts/performance/resource-fixtures.mjs --sizes 2 --work "$font_work"` 构建临时站点，再用 `node scripts/performance/resource-browser.mjs --suite versions --work "$font_work" --port 4742 --out "$font_work/versions.jsonl"` 比较版本。其他仅测正式字体的组可直接运行。 [历史方法](https://github.com/nealzhu/day/blob/a1ba771a9a04925145d78058df4a374745a83b49/docs/acceptance/m6/RESOURCE-DELIVERY.md#复现)

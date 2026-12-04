@@ -120,7 +120,7 @@ if __name__ == '__main__':
     cli.add_argument('work', type=Path)
     args = cli.parse_args()
     work = args.work
-    directories = {'baseline': Path('labs/typography/fonts/v1.530'),
+    directories = {'baseline': work / 'baseline',
                    'frequency': work / 'frequency', 'cooccurrence': work / 'cooccurrence'}
     material = {key: font_stats(directory) for key, directory in directories.items()}
     result = {'assets': {key: stats for key, (_, stats) in material.items()}, 'runs': {}}

@@ -15,7 +15,7 @@ from fontTools.ttLib import TTFont
 UPSTREAM = '2d73eea94ad808999d90c0000c239a84a33b09d4bc6ab6c5b8bbf1eda8a7fc8b'
 ROOT = Path(__file__).resolve().parents[2]
 CORPUS = ROOT / 'tests/fixtures/font-corpus'
-LICENSE = ROOT / 'labs/typography/fonts/v1.530/OFL.txt'
+LICENSE = ROOT / 'labs/typography/fonts/v1.530-r1/OFL.txt'
 M4_TRAINING = ('lab-code', 'lab-depth')
 
 

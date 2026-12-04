@@ -3,6 +3,7 @@ import { createHash } from 'node:crypto';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { fontDirectory } from '../../scripts/font-assets.mjs';
 
 const [inputs, destination] = process.argv.slice(2).map(arg => resolve(arg));
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
@@ -16,7 +17,7 @@ if (hash(font) !== '2d73eea94ad808999d90c0000c239a84a33b09d4bc6ab6c5b8bbf1eda8a7
     hash(wasm) !== '05a88dcb9a0b0d1e14daf0f429d9af6e2ac8d94d9e574523a76d3e9f440dccc9') {
   throw Error('Input differs from LXGW WenKai Regular v1.530 or split core 7.6.8');
 }
-const license = await readFile(new URL('./fonts/v1.530/OFL.txt', import.meta.url));
+const license = await readFile(new URL(`../../${fontDirectory}/OFL.txt`, import.meta.url));
 const files = await fontSplit({
   input: font, outDir: './out', testHtml: false, reporter: false,
   renameOutputFont: '[hash:12].[ext]',

@@ -1,6 +1,6 @@
 // Reuse M6.1 profiles, observers, network capture and CLS scoring.
 import { appendFile, mkdir, readFile } from 'node:fs/promises';
-import { dirname } from 'node:path';
+import { dirname, join } from 'node:path';
 import { parseArgs } from 'node:util';
 import { chromium } from 'playwright-core';
 import { networks, profiles, rolePaths } from './config.mjs';
@@ -45,6 +45,13 @@ const cases = {
     label: [size, role, batch ? 'batches' : 'ssr'].join('/'), size, role, batch, style: 'async',
   })))),
 }[suite].filter(item => new RegExp(values.filter).test(item.label));
+
+if (cases.some(item => item.style === 'blocking-legacy')) {
+  await readFile(join(work, 'baseline', 'faces.css')).catch(error => {
+    if (error.code !== 'ENOENT') throw error;
+    throw new Error(`Missing v1.530 fonts in ${work}/baseline. See scripts/performance/README.md.`, { cause: error });
+  });
+}
 
 const liveHtml = suite === 'live-style'
   ? (await readFile(values['live-html'], 'utf8')).replace(/<script\b[^>]*cloudflareinsights[^>]*><\/script>/g, '')

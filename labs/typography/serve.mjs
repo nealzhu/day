@@ -5,15 +5,16 @@ import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { gzipSync } from 'node:zlib';
 import { preview } from 'astro';
+import { fontDirectory, fontPrefix } from '../../scripts/font-assets.mjs';
 
 const root = new URL('./', import.meta.url);
-const fontRoot = new URL('fonts/v1.530/', root);
+const fontRoot = new URL(`../../${fontDirectory}/`, import.meta.url);
+const prefix = `/${fontPrefix}/`;
 const pageOrigin = 'http://127.0.0.1:4601';
 const fonts = createServer(async (req, res) => {
-  const match = /^\/fonts\/v1\.530\/([0-9a-f]{20}\.woff2|faces\.css|OFL\.txt)$/.exec(req.url);
-  if (!match) { res.writeHead(404).end(); return; }
+  const name = req.url.startsWith(prefix) ? req.url.slice(prefix.length) : '';
+  if (!/^(?:[0-9a-f]{20}\.woff2|faces\.css|OFL\.txt)$/.test(name)) { res.writeHead(404).end(); return; }
   try {
-    const name = match[1];
     const isFont = name.endsWith('.woff2');
     let body = await readFile(new URL(name, fontRoot));
     res.setHeader('Access-Control-Allow-Origin', pageOrigin);

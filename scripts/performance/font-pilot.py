@@ -118,9 +118,10 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('capture', type=Path)
     parser.add_argument('output', type=Path)
+    parser.add_argument('--baseline', type=Path, required=True, help='Directory of the restored v1.530 font baseline')
     args = parser.parse_args()
     capture = json.loads(args.capture.read_text(encoding='utf-8'))
-    source = Path('labs/typography/fonts/v1.530')
+    source = args.baseline
     args.output.mkdir(exist_ok=True)
     make_candidate(source, args.output / 'home', set(capture['/']['codepoints']))
     training = ['/', '/posts/lab-tech/', '/posts/lab-life/']

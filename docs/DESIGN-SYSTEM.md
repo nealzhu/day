@@ -25,4 +25,4 @@
 - 分类索引用书签式导航。搜索使用可关闭的对话框，并显示搜索、空结果和错误状态。灯箱保留图注、关闭和键盘交互。评论使用同一主题，加载与失败状态留在评论区。 [站点组件](../src/components)
 - 保留跳到正文链接、可见键盘焦点、按钮可访问名称、图片替代文字和浮层关闭后的焦点恢复。触屏操作须有可见入口，减少动态效果偏好须禁用非必要过渡与滚动动画。日常以 390 px 移动视口与桌面对照，兼容性范围以验收记录为准。 [M6 验收](logs/M6.md)
 
-排版及照片样稿由 `pnpm run lab:typography` 或 `node scripts/performance/preview.mjs` 在本地预览。 [工具与许可](CONTRIBUTING.md)
+排版及照片样稿由 `pnpm run lab:typography` 或 `node scripts/performance/preview.mjs` 在本地预览，默认使用正式字体修订。 [工具与许可](CONTRIBUTING.md)

@@ -7,8 +7,8 @@ from pathlib import Path
 from fontTools.ttLib import TTFont
 
 parser = argparse.ArgumentParser(description=__doc__)
-parser.add_argument("--directory", type=Path, default=Path("labs/typography/fonts/v1.530"))
-parser.add_argument("--expected-subsets", type=int, default=321)
+parser.add_argument("--directory", type=Path, default=Path("labs/typography/fonts/v1.530-r1"))
+parser.add_argument("--expected-subsets", type=int, default=575)
 parser.add_argument("--output", type=Path, default=Path(".artifacts/performance/font-cmaps.json"))
 args = parser.parse_args()
 css = (args.directory / "faces.css").read_text(encoding="utf-8")
